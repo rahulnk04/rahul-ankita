@@ -17,7 +17,6 @@ export const components: Components<Theme> = {
         margin: 0,
         backgroundColor: `var(--page-background, ${brandTokens.warmIvory})`,
         color: brandTokens.darkWarm,
-        overflowX: 'hidden',
       },
       '::selection': {
         backgroundColor: brandTokens.champagne,
