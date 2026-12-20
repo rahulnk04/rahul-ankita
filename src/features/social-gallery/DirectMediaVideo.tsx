@@ -34,6 +34,11 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasTriggeredAutoplayRef = useRef(false);
   const { pauseForVideo, resumeAfterVideo } = useAudio();
+  const resumeAfterVideoRef = useRef(resumeAfterVideo);
+
+  useEffect(() => {
+    resumeAfterVideoRef.current = resumeAfterVideo;
+  }, [resumeAfterVideo]);
 
   const [status, setStatus] = useState<VideoStatus>(() =>
     videoUrl ? 'idle' : 'unavailable'
@@ -108,7 +113,7 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
     }
   }, [shouldAutoplay, status]);
 
-  // Clean up media playback and buffers on unmount.
+  // Clean up media playback and buffers ONLY on actual unmount.
   useEffect(() => {
     const video = videoRef.current;
     return () => {
@@ -117,9 +122,9 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
         video.removeAttribute('src');
         video.load();
       }
-      resumeAfterVideo();
+      resumeAfterVideoRef.current();
     };
-  }, [resumeAfterVideo]);
+  }, []);
 
   const handleManualPlay = useCallback(() => {
     const video = videoRef.current;
@@ -392,6 +397,8 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
           onWaiting={handleWaiting}
           onCanPlay={handleCanPlay}
           onPlaying={handlePlaying}
+          onPause={handleVideoPauseOrEnded}
+          onEnded={handleVideoPauseOrEnded}
           onError={handleError}
           style={{
             width: '100%',

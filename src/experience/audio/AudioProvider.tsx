@@ -67,6 +67,7 @@ export interface AudioContextValue {
   pause: () => void;
   pauseForVideo: () => void;
   resumeAfterVideo: () => void;
+  verifyPlaybackAfterTransition: () => void;
   setMuted: (muted: boolean) => void;
   setVolume: (volume: number) => void;
   selectTrack: (track: AudioTrack) => void;
@@ -143,6 +144,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const ytReadyRef = useRef(false);
   const pendingYTPlayRef = useRef(false);
   const isAttemptingPlayRef = useRef(false);
+  const intendedToPlayRef = useRef(false);
   const fadeIntervalRef = useRef<number | null>(null);
   const wasPlayingBeforeVideoRef = useRef(false);
   const videoActiveRef = useRef(false);
@@ -206,6 +208,22 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     }, 150);
     return () => window.clearInterval(timer);
   }, [isPlaying, currentTrack]);
+
+  const isPlayerActuallyPlaying = useCallback((): boolean => {
+    const track = currentTrackRef.current;
+    if (track?.src && audioRef.current) {
+      return !audioRef.current.paused && !audioRef.current.ended;
+    }
+    if (track?.youtubeVideoId && ytPlayerRef.current && ytReadyRef.current) {
+      const playerWithState = ytPlayerRef.current as YTPlayer & {
+        getPlayerState?: () => number;
+      };
+      if (typeof playerWithState.getPlayerState === 'function') {
+        return playerWithState.getPlayerState() === 1;
+      }
+    }
+    return isPlayingRef.current;
+  }, []);
 
   const clearFadeTimer = useCallback(() => {
     if (fadeIntervalRef.current !== null) {
@@ -279,9 +297,15 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
 
       const handlePlay = () => {
         isAttemptingPlayRef.current = false;
+        wasPlayingBeforeVideoRef.current = false;
         setIsPlaying(true);
       };
       const handlePause = () => {
+        console.info('[AudioDebug] HTMLAudio paused', {
+          videoActive: videoActiveRef.current,
+          intendedToPlay: intendedToPlayRef.current,
+          manuallyPaused: manuallyPausedRef.current,
+        });
         isAttemptingPlayRef.current = false;
         setIsPlaying(false);
       };
@@ -418,8 +442,14 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
               console.info('[AudioDebug] YouTube onStateChange', { state });
               if (state === 1) {
                 isAttemptingPlayRef.current = false;
+                wasPlayingBeforeVideoRef.current = false;
                 setIsPlaying(true);
               } else if (state === 2) {
+                console.info('[AudioDebug] YouTube paused (state=2)', {
+                  videoActive: videoActiveRef.current,
+                  intendedToPlay: intendedToPlayRef.current,
+                  manuallyPaused: manuallyPausedRef.current,
+                });
                 isAttemptingPlayRef.current = false;
                 setIsPlaying(false);
               } else if (state === 0) {
@@ -503,6 +533,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       if (!track || hasError || videoActiveRef.current || isAttemptingPlayRef.current) {
         return;
       }
+      clearFadeTimer();
 
       if (track.src) {
         const audio = getOrCreateAudio();
@@ -571,16 +602,67 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         isAttemptingPlayRef.current = false;
       }
     },
-    [getOrCreateAudio, hasError]
+    [clearFadeTimer, getOrCreateAudio, hasError]
   );
+
+  const attachGestureListeners = useCallback(() => {
+    if (typeof window === 'undefined' || activationCleanupRef.current) {
+      return;
+    }
+
+    const events: Array<keyof WindowEventMap> = [
+      'click',
+      'touchend',
+      'pointerup',
+      'keydown',
+      'scroll',
+      'mousemove',
+      'wheel',
+    ];
+
+    let loggedFirstGesture = false;
+    const handleGesture = (event: Event) => {
+      if (!loggedFirstGesture) {
+        loggedFirstGesture = true;
+        console.info('[AudioDebug] User interaction trigger', {
+          type: event.type,
+          ytReady: ytReadyRef.current,
+          isPlaying: isPlayingRef.current,
+          wasPlayingBeforeVideo: wasPlayingBeforeVideoRef.current,
+        });
+      }
+      setHasUserInteracted(true);
+      if (isPlayerActuallyPlaying()) {
+        activationCleanupRef.current?.();
+        activationCleanupRef.current = null;
+        return;
+      }
+      if (manuallyPausedRef.current || videoActiveRef.current) {
+        return;
+      }
+      void startPlaybackSync(!hasStartedFromOffsetRef.current);
+    };
+
+    const cleanup = () => {
+      events.forEach((evt) =>
+        window.removeEventListener(evt, handleGesture, { capture: true })
+      );
+    };
+
+    activationCleanupRef.current = cleanup;
+    events.forEach((evt) =>
+      window.addEventListener(evt, handleGesture, { capture: true, passive: true })
+    );
+  }, [isPlayerActuallyPlaying, startPlaybackSync]);
 
   const startCelebrationMusic = useCallback(async () => {
     setHasUserInteracted(true);
-    if (isPlayingRef.current || manuallyPausedRef.current || videoActiveRef.current) {
+    intendedToPlayRef.current = true;
+    if (isPlayerActuallyPlaying() || manuallyPausedRef.current || videoActiveRef.current) {
       return;
     }
-    await startPlaybackSync(true);
-  }, [startPlaybackSync]);
+    await startPlaybackSync(!hasStartedFromOffsetRef.current);
+  }, [isPlayerActuallyPlaying, startPlaybackSync]);
 
   const pause = useCallback(() => {
     pendingYTPlayRef.current = false;
@@ -611,36 +693,90 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   }, [fadeHtmlAudio, fadeYTVolume]);
 
   const pauseForVideo = useCallback(() => {
+    console.info('[AudioDebug] pauseForVideo called', {
+      actuallyPlaying: isPlayerActuallyPlaying(),
+      intendedToPlay: intendedToPlayRef.current,
+      manuallyPaused: manuallyPausedRef.current,
+    });
     videoActiveRef.current = true;
     pendingYTPlayRef.current = false;
-    if (!isPlayingRef.current && !isAttemptingPlayRef.current) {
+    clearFadeTimer();
+    if (
+      !isPlayerActuallyPlaying() &&
+      !isAttemptingPlayRef.current &&
+      !intendedToPlayRef.current
+    ) {
       return;
     }
-    wasPlayingBeforeVideoRef.current = true;
+    if (!manuallyPausedRef.current) {
+      wasPlayingBeforeVideoRef.current = true;
+    }
     pause();
-  }, [pause]);
+  }, [clearFadeTimer, isPlayerActuallyPlaying, pause]);
 
   const resumeAfterVideo = useCallback(() => {
+    const shouldResume =
+      (wasPlayingBeforeVideoRef.current || intendedToPlayRef.current) &&
+      !manuallyPausedRef.current;
+    console.info('[AudioDebug] resumeAfterVideo called', {
+      videoActive: videoActiveRef.current,
+      wasPlayingBeforeVideo: wasPlayingBeforeVideoRef.current,
+      intendedToPlay: intendedToPlayRef.current,
+      manuallyPaused: manuallyPausedRef.current,
+      actuallyPlaying: isPlayerActuallyPlaying(),
+      shouldResume,
+    });
     videoActiveRef.current = false;
-    if (!wasPlayingBeforeVideoRef.current || manuallyPausedRef.current) {
+    if (!shouldResume) {
       return;
     }
-    wasPlayingBeforeVideoRef.current = false;
+    if (isPlayerActuallyPlaying()) {
+      wasPlayingBeforeVideoRef.current = false;
+      return;
+    }
+    clearFadeTimer();
     void startPlaybackSync(false);
-  }, [startPlaybackSync]);
+  }, [clearFadeTimer, isPlayerActuallyPlaying, startPlaybackSync]);
+
+  const verifyPlaybackAfterTransition = useCallback(() => {
+    if (manuallyPausedRef.current || videoActiveRef.current) {
+      return;
+    }
+    const shouldBePlaying =
+      wasPlayingBeforeVideoRef.current || intendedToPlayRef.current;
+    if (!shouldBePlaying) {
+      return;
+    }
+    const actuallyPlaying = isPlayerActuallyPlaying();
+    console.info('[AudioDebug] verifyPlaybackAfterTransition', {
+      actuallyPlaying,
+      wasPlayingBeforeVideo: wasPlayingBeforeVideoRef.current,
+      intendedToPlay: intendedToPlayRef.current,
+    });
+    if (!actuallyPlaying) {
+      clearFadeTimer();
+      void startPlaybackSync(false);
+      attachGestureListeners();
+    } else {
+      wasPlayingBeforeVideoRef.current = false;
+    }
+  }, [attachGestureListeners, clearFadeTimer, isPlayerActuallyPlaying, startPlaybackSync]);
 
   const togglePlay = useCallback(async () => {
     setHasUserInteracted(true);
-    if (isPlayingRef.current) {
+    if (isPlayerActuallyPlaying()) {
       manuallyPausedRef.current = true;
+      intendedToPlayRef.current = false;
+      wasPlayingBeforeVideoRef.current = false;
       activationCleanupRef.current?.();
       activationCleanupRef.current = null;
       pause();
       return;
     }
     manuallyPausedRef.current = false;
-    await startPlaybackSync(true);
-  }, [pause, startPlaybackSync]);
+    intendedToPlayRef.current = true;
+    await startPlaybackSync(!hasStartedFromOffsetRef.current);
+  }, [isPlayerActuallyPlaying, pause, startPlaybackSync]);
 
   // Attempt autoplay once when the audio provider/player becomes ready.
   // If blocked by browser policy, existing gesture triggers remain active.
@@ -667,57 +803,13 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     }
 
     void startPlaybackSync(true);
-
-    const events: Array<keyof WindowEventMap> = [
-      'click',
-      'touchend',
-      'pointerup',
-      'keydown',
-      'scroll',
-      'mousemove',
-      'wheel',
-    ];
-
-    let loggedFirstGesture = false;
-    const handleGesture = (event: Event) => {
-      if (!loggedFirstGesture) {
-        loggedFirstGesture = true;
-        console.info('[AudioDebug] First user interaction', {
-          type: event.type,
-          ytReady: ytReadyRef.current,
-          isPlaying: isPlayingRef.current,
-        });
-      }
-      setHasUserInteracted(true);
-      if (isPlayingRef.current) {
-        activationCleanupRef.current?.();
-        activationCleanupRef.current = null;
-        return;
-      }
-      if (manuallyPausedRef.current || videoActiveRef.current) {
-        return;
-      }
-      void startPlaybackSync(true);
-    };
-
-    const cleanup = () => {
-      events.forEach((evt) =>
-        window.removeEventListener(evt, handleGesture, { capture: true })
-      );
-    };
-
-    activationCleanupRef.current = cleanup;
-    events.forEach((evt) =>
-      window.addEventListener(evt, handleGesture, { capture: true, passive: true })
-    );
+    attachGestureListeners();
 
     return () => {
-      cleanup();
-      if (activationCleanupRef.current === cleanup) {
-        activationCleanupRef.current = null;
-      }
+      activationCleanupRef.current?.();
+      activationCleanupRef.current = null;
     };
-  }, [currentTrack, startPlaybackSync]);
+  }, [attachGestureListeners, currentTrack, startPlaybackSync]);
 
   const setMuted = useCallback((muted: boolean) => {
     setHasUserInteracted(true);
@@ -767,6 +859,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       pause,
       pauseForVideo,
       resumeAfterVideo,
+      verifyPlaybackAfterTransition,
       setMuted,
       setVolume,
       selectTrack,
@@ -784,6 +877,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       pause,
       pauseForVideo,
       resumeAfterVideo,
+      verifyPlaybackAfterTransition,
       setMuted,
       setVolume,
       selectTrack,

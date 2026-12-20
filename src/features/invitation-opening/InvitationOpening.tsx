@@ -1,4 +1,4 @@
-import React, { lazy, useCallback, useEffect, useState } from "react";
+import React, { lazy, useCallback, useEffect, useRef, useState } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Sparkles } from "lucide-react";
@@ -36,7 +36,23 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const { isCoarsePointer } = useDeviceCapabilities();
   const prefersReducedMotion = useReducedMotionPreference();
-  const { startCelebrationMusic } = useAudio();
+  const containerRef = useRef<HTMLElement | null>(null);
+  const { startCelebrationMusic, resumeAfterVideo } = useAudio();
+
+  const stopInvitationVideo = useCallback(() => {
+    const videos = containerRef.current?.querySelectorAll("video");
+    videos?.forEach((video) => {
+      if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, []);
+
+  const handleExitInvitation = useCallback(() => {
+    stopInvitationVideo();
+    resumeAfterVideo();
+    onComplete();
+  }, [onComplete, resumeAfterVideo, stopInvitationVideo]);
 
   // Dynamically set --page-background and theme-color to #20342C while the
   // cinematic introduction is active (including replay), restoring #F8F5EF on exit.
@@ -108,7 +124,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onComplete();
+        handleExitInvitation();
       } else if (
         (event.key === "Enter" || event.key === " ") &&
         stage === "landing" &&
@@ -120,13 +136,14 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleActivate, onComplete, stage]);
+  }, [handleActivate, handleExitInvitation, stage]);
 
   const showFilmCanvas = stage === "reel-revealed";
   const showEnvelopeStage = stage !== "landing" && !showFilmCanvas;
 
   return (
     <motion.section
+      ref={containerRef}
       aria-label="Wedding Invitation Opening"
       initial={false}
       exit={{
@@ -253,7 +270,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
 
             <Button
               variant="text"
-              onClick={onComplete}
+              onClick={handleExitInvitation}
               aria-label="Skip invitation intro and enter website"
               sx={{
                 px: 1.5,
@@ -707,7 +724,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                   <Button
                     variant="contained"
                     size="large"
-                    onClick={onComplete}
+                    onClick={handleExitInvitation}
                     endIcon={<ArrowRight size={17} />}
                     sx={{
                       px: { xs: 3, md: 4 },

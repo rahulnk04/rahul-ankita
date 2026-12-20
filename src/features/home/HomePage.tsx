@@ -31,7 +31,11 @@ function shouldShowOpeningInitially(): boolean {
  * Stage B — Continuous single-page editorial wedding story with sticky smooth navigation.
  */
 export const HomePage: React.FC = () => {
-  const { startCelebrationMusic } = useAudio();
+  const {
+    startCelebrationMusic,
+    resumeAfterVideo,
+    verifyPlaybackAfterTransition,
+  } = useAudio();
   const [showOpening, setShowOpening] = useState<boolean>(shouldShowOpeningInitially);
 
   useEffect(() => {
@@ -51,8 +55,14 @@ export const HomePage: React.FC = () => {
     if (typeof window !== 'undefined') {
       window.scrollTo(0, 0);
     }
+    resumeAfterVideo();
     void startCelebrationMusic();
-  }, [startCelebrationMusic]);
+    if (typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        verifyPlaybackAfterTransition();
+      }, 780);
+    }
+  }, [resumeAfterVideo, startCelebrationMusic, verifyPlaybackAfterTransition]);
 
   const handleReplayOpening = useCallback(() => {
     if (typeof window !== 'undefined') {
