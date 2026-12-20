@@ -10,10 +10,10 @@ export const MainLayout: React.FC = () => {
   return (
     <Box
       sx={{
-        minHeight: '100vh',
+        minHeight: '100dvh',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: 'background.default',
+        bgcolor: 'var(--page-background, #F8F5EF)',
         color: 'text.primary',
       }}
     >
