@@ -48,10 +48,16 @@ export const HomePage: React.FC = () => {
   const handleCompleteOpening = useCallback(() => {
     hasCompletedOpeningInMemory = true;
     setShowOpening(false);
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
     void startCelebrationMusic();
   }, [startCelebrationMusic]);
 
   const handleReplayOpening = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
     setShowOpening(true);
   }, []);
 
@@ -67,29 +73,27 @@ export const HomePage: React.FC = () => {
         <>
           <StickyNavbar onReplayOpening={handleReplayOpening} />
           <FloatingPetals />
+
+          <HeroSection />
+          <CoupleSection />
+          <StoryPreviewSection />
+          <FamiliesPreviewSection />
+          <MediaPreviewSection />
+          <SocialMemoryPreviewSection />
+          <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
+
+          {/* Floating Soundtrack Control */}
+          <Box
+            sx={{
+              position: 'fixed',
+              bottom: { xs: 'calc(18px + env(safe-area-inset-bottom))', md: 24 },
+              right: { xs: 16, md: 24 },
+              zIndex: 1100,
+            }}
+          >
+            <MusicControl floating />
+          </Box>
         </>
-      ) : null}
-
-      <HeroSection />
-      <CoupleSection />
-      <StoryPreviewSection />
-      <FamiliesPreviewSection />
-      <MediaPreviewSection />
-      <SocialMemoryPreviewSection />
-      <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
-
-      {/* Floating Soundtrack Control */}
-      {!showOpening ? (
-        <Box
-          sx={{
-            position: 'fixed',
-            bottom: { xs: 'calc(18px + env(safe-area-inset-bottom))', md: 24 },
-            right: { xs: 16, md: 24 },
-            zIndex: 1100,
-          }}
-        >
-          <MusicControl floating />
-        </Box>
       ) : null}
     </Box>
   );

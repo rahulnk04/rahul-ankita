@@ -149,7 +149,8 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          overflow: "hidden",
+          overflowX: "hidden",
+          overflowY: "auto",
         }}
       >
         {/* Full-screen Background Photograph (Stages: landing -> card-revealed) */}
