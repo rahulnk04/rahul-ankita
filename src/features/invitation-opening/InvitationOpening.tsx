@@ -8,6 +8,7 @@ import {
   WEDDING_META,
 } from "../../content";
 import { SceneBoundary } from "../../experience/three/SceneBoundary";
+import { useAudio } from "../../experience/audio/AudioProvider";
 import { useDeviceCapabilities } from "../../hooks/useDeviceCapabilities";
 import { useReducedMotionPreference } from "../../hooks/useReducedMotionPreference";
 import { MusicControl } from "../music/MusicControl";
@@ -35,6 +36,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const { isCoarsePointer } = useDeviceCapabilities();
   const prefersReducedMotion = useReducedMotionPreference();
+  const { startCelebrationMusic } = useAudio();
 
   // Preload 3D scene chunk and invitation card image on initial landing mount.
   useEffect(() => {
@@ -53,8 +55,9 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
       setStage("reel-revealed");
       return;
     }
+    void startCelebrationMusic();
     setStage("envelope-entering");
-  }, [prefersReducedMotion, stage]);
+  }, [prefersReducedMotion, stage, startCelebrationMusic]);
 
   // One-click automatic choreography:
   // envelope-entering (750ms) -> opening (950ms) -> card-revealed (1550ms) -> reel-revealed
