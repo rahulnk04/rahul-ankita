@@ -1,30 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Box,
-  Button,
   Container,
   Dialog,
   IconButton,
   Stack,
   Typography,
-} from '@mui/material';
-import { Play, X } from 'lucide-react';
+} from "@mui/material";
+import { Play, X } from "lucide-react";
 import {
   EXPERIMENTAL_INVITATION_REEL_POC,
   GALLERY_ITEMS,
   SECTION_IDS,
   type GalleryItem,
-} from '../../../content';
-import { DirectMediaVideo } from '../../social-gallery/DirectMediaVideo';
-import { BotanicalDivider } from '../components/BotanicalDivider';
-import { EditorialReveal } from '../components/EditorialReveal';
+} from "../../../content";
+import { DirectMediaVideo } from "../../social-gallery/DirectMediaVideo";
+import { BotanicalDivider } from "../components/BotanicalDivider";
+import { EditorialReveal } from "../components/EditorialReveal";
 
 export const MediaPreviewSection: React.FC = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
   const [isFilmOpen, setIsFilmOpen] = useState(false);
 
   const readyPhotos = GALLERY_ITEMS.filter(
-    (item) => !item.isPending && item.thumbnailUrl
+    (item) => !item.isPending && item.thumbnailUrl,
   );
 
   return (
@@ -34,33 +33,28 @@ export const MediaPreviewSection: React.FC = () => {
       aria-label="Gallery and Film Preview"
       sx={{
         py: { xs: 9, md: 14 },
-        bgcolor: 'background.default',
-        borderBottom: '1px solid',
-        borderColor: 'divider',
+        bgcolor: "background.default",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
       <Container maxWidth="lg">
         <EditorialReveal>
           <Stack
-            direction={{ xs: 'column', md: 'row' }}
-            spacing={2}
+            spacing={1}
             sx={{
-              justifyContent: 'space-between',
-              alignItems: { xs: 'flex-start', md: 'flex-end' },
+              alignItems: "center",
+              textAlign: "center",
               mb: { xs: 5, md: 7 },
             }}
           >
-            <Stack spacing={1}>
-              <Typography variant="decorative" color="primary.main">
-                Captured Memories
-              </Typography>
-              <Typography variant="h2" component="h2">
-                Photographs &amp; Films
-              </Typography>
-              <Box sx={{ width: 'fit-content' }}>
-                <BotanicalDivider tone="gold" />
-              </Box>
-            </Stack>
+            <Typography variant="decorative" color="primary.main">
+              Captured Memories
+            </Typography>
+            <Typography variant="h2" component="h2">
+              Photographs &amp; Films
+            </Typography>
+            <BotanicalDivider tone="gold" />
           </Stack>
         </EditorialReveal>
 
@@ -68,14 +62,14 @@ export const MediaPreviewSection: React.FC = () => {
         <Box
           sx={{
             columnCount: { xs: 2, md: 3 },
-            columnGap: { xs: '16px', md: '26px' },
+            columnGap: { xs: "16px", md: "26px" },
           }}
         >
           {readyPhotos.map((item, index) => (
             <Box
               key={item.id}
               sx={{
-                breakInside: 'avoid',
+                breakInside: "avoid",
                 mb: { xs: 2, md: 3.25 },
               }}
             >
@@ -86,22 +80,22 @@ export const MediaPreviewSection: React.FC = () => {
                   aria-label={`View ${item.title} full screen`}
                   onClick={() => setSelectedPhoto(item)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
+                    if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
                       setSelectedPhoto(item);
                     }
                   }}
                   sx={{
-                    position: 'relative',
+                    position: "relative",
                     p: 0.75,
-                    bgcolor: 'background.paper',
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    cursor: 'pointer',
-                    overflow: 'hidden',
-                    boxShadow: '0 10px 28px rgba(41, 37, 31, 0.06)',
-                    '&:hover img': { transform: 'scale(1.03)' },
-                    '&:hover .photo-caption': { opacity: 1 },
+                    bgcolor: "background.paper",
+                    border: "1px solid",
+                    borderColor: "divider",
+                    cursor: "pointer",
+                    overflow: "hidden",
+                    boxShadow: "0 10px 28px rgba(41, 37, 31, 0.06)",
+                    "&:hover img": { transform: "scale(1.03)" },
+                    "&:hover .photo-caption": { opacity: 1 },
                   }}
                 >
                   <Box
@@ -110,29 +104,32 @@ export const MediaPreviewSection: React.FC = () => {
                     src={`${process.env.PUBLIC_URL}${item.thumbnailUrl}`}
                     alt={item.alt}
                     sx={{
-                      width: '100%',
-                      height: 'auto',
-                      aspectRatio: index % 2 === 0 ? '4 / 5' : '3 / 4',
-                      objectFit: 'cover',
-                      display: 'block',
-                      transition: 'transform 550ms ease',
+                      width: "100%",
+                      height: "auto",
+                      aspectRatio: index % 2 === 0 ? "4 / 5" : "3 / 4",
+                      objectFit: "cover",
+                      display: "block",
+                      transition: "transform 550ms ease",
                     }}
                   />
                   <Box
                     className="photo-caption"
                     sx={{
-                      position: 'absolute',
+                      position: "absolute",
                       inset: 6,
                       background:
-                        'linear-gradient(180deg, rgba(25,22,18,0) 60%, rgba(25,22,18,0.68) 100%)',
-                      display: 'flex',
-                      alignItems: 'flex-end',
+                        "linear-gradient(180deg, rgba(25,22,18,0) 60%, rgba(25,22,18,0.68) 100%)",
+                      display: "flex",
+                      alignItems: "flex-end",
                       p: 2,
                       opacity: 0,
-                      transition: 'opacity 300ms ease',
+                      transition: "opacity 300ms ease",
                     }}
                   >
-                    <Typography variant="caption" sx={{ color: '#FFF8ED', letterSpacing: '0.1em' }}>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "#FFF8ED", letterSpacing: "0.1em" }}
+                    >
                       {item.title}
                     </Typography>
                   </Box>
@@ -151,23 +148,23 @@ export const MediaPreviewSection: React.FC = () => {
               aria-label="Play Wedding Celebration Film"
               onClick={() => setIsFilmOpen(true)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   setIsFilmOpen(true);
                 }
               }}
               sx={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                aspectRatio: { xs: '16 / 9', md: '21 / 8' },
-                bgcolor: '#1F2A22',
-                overflow: 'hidden',
-                border: '1px solid',
-                borderColor: 'divider',
-                cursor: 'pointer',
-                '&:hover img': { transform: 'scale(1.03)' },
+                position: "relative",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                aspectRatio: { xs: "16 / 9", md: "21 / 8" },
+                bgcolor: "#1F2A22",
+                overflow: "hidden",
+                border: "1px solid",
+                borderColor: "divider",
+                cursor: "pointer",
+                "&:hover img": { transform: "scale(1.03)" },
               }}
             >
               <Box
@@ -176,22 +173,22 @@ export const MediaPreviewSection: React.FC = () => {
                 src={EXPERIMENTAL_INVITATION_REEL_POC.posterUrl}
                 alt="Wedding Film Highlights Preview"
                 sx={{
-                  position: 'absolute',
+                  position: "absolute",
                   inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
                   opacity: 0.55,
-                  transition: 'transform 600ms ease',
+                  transition: "transform 600ms ease",
                 }}
               />
               <Stack
                 spacing={1.5}
                 sx={{
-                  position: 'relative',
+                  position: "relative",
                   zIndex: 2,
-                  alignItems: 'center',
-                  textAlign: 'center',
+                  alignItems: "center",
+                  textAlign: "center",
                   px: 3,
                 }}
               >
@@ -199,22 +196,25 @@ export const MediaPreviewSection: React.FC = () => {
                   sx={{
                     width: 60,
                     height: 60,
-                    borderRadius: '50%',
-                    bgcolor: 'rgba(170, 122, 50, 0.92)',
-                    color: '#FFF8ED',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid rgba(232, 217, 188, 0.65)',
-                    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)',
+                    borderRadius: "50%",
+                    bgcolor: "rgba(170, 122, 50, 0.92)",
+                    color: "#FFF8ED",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    border: "1px solid rgba(232, 217, 188, 0.65)",
+                    boxShadow: "0 10px 28px rgba(0, 0, 0, 0.35)",
                   }}
                 >
                   <Play size={22} />
                 </Box>
-                <Typography variant="overline" sx={{ color: 'champagne.main', letterSpacing: '0.2em' }}>
+                <Typography
+                  variant="overline"
+                  sx={{ color: "champagne.main", letterSpacing: "0.2em" }}
+                >
                   Wedding Film &amp; Reels
                 </Typography>
-                <Typography variant="h4" sx={{ color: '#FFF8ED' }}>
+                <Typography variant="h4" sx={{ color: "#FFF8ED" }}>
                   Watch Our Celebration Film
                 </Typography>
               </Stack>
@@ -231,21 +231,21 @@ export const MediaPreviewSection: React.FC = () => {
         slotProps={{
           paper: {
             sx: {
-              bgcolor: 'rgba(22, 31, 24, 0.96)',
-              color: '#FFF8ED',
+              bgcolor: "rgba(22, 31, 24, 0.96)",
+              color: "#FFF8ED",
             },
           },
         }}
       >
         <Box
           sx={{
-            position: 'relative',
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
+            position: "relative",
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
             p: { xs: 2, md: 5 },
           }}
         >
@@ -253,30 +253,36 @@ export const MediaPreviewSection: React.FC = () => {
             onClick={() => setSelectedPhoto(null)}
             aria-label="Close full-screen photo"
             sx={{
-              position: 'absolute',
+              position: "absolute",
               top: 20,
               right: 20,
-              color: '#FFF8ED',
-              border: '1px solid rgba(232, 217, 188, 0.35)',
+              color: "#FFF8ED",
+              border: "1px solid rgba(232, 217, 188, 0.35)",
             }}
           >
             <X size={20} />
           </IconButton>
 
           {selectedPhoto?.fullUrl ? (
-            <Stack spacing={2} sx={{ alignItems: 'center', maxWidth: '90vw', maxHeight: '85vh' }}>
+            <Stack
+              spacing={2}
+              sx={{ alignItems: "center", maxWidth: "90vw", maxHeight: "85vh" }}
+            >
               <Box
                 component="img"
                 src={`${process.env.PUBLIC_URL}${selectedPhoto.fullUrl}`}
                 alt={selectedPhoto.alt}
                 sx={{
-                  maxWidth: '100%',
-                  maxHeight: '78vh',
-                  objectFit: 'contain',
-                  display: 'block',
+                  maxWidth: "100%",
+                  maxHeight: "78vh",
+                  objectFit: "contain",
+                  display: "block",
                 }}
               />
-              <Typography variant="overline" sx={{ color: 'champagne.main', letterSpacing: '0.18em' }}>
+              <Typography
+                variant="overline"
+                sx={{ color: "champagne.main", letterSpacing: "0.18em" }}
+              >
                 {selectedPhoto.title}
               </Typography>
             </Stack>
@@ -293,24 +299,24 @@ export const MediaPreviewSection: React.FC = () => {
         slotProps={{
           paper: {
             sx: {
-              bgcolor: 'transparent',
-              boxShadow: 'none',
-              overflow: 'visible',
+              bgcolor: "transparent",
+              boxShadow: "none",
+              overflow: "visible",
             },
           },
         }}
       >
-        <Box sx={{ position: 'relative' }}>
+        <Box sx={{ position: "relative" }}>
           <IconButton
             onClick={() => setIsFilmOpen(false)}
             aria-label="Close celebration film"
             sx={{
-              position: 'absolute',
+              position: "absolute",
               top: -44,
               right: 0,
-              color: '#FFF8ED',
-              bgcolor: 'rgba(25, 22, 18, 0.65)',
-              border: '1px solid rgba(232, 217, 188, 0.35)',
+              color: "#FFF8ED",
+              bgcolor: "rgba(25, 22, 18, 0.65)",
+              border: "1px solid rgba(232, 217, 188, 0.35)",
             }}
           >
             <X size={18} />

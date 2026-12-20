@@ -68,6 +68,7 @@ export interface CousinCouple {
   cousin: string;
   spouse: string;
   photoUrl?: string;
+  spousePhotoUrl?: string;
 }
 
 export interface PetMember {
@@ -88,6 +89,7 @@ export interface FamilyDirectory {
   unclesAndAunts?: FamilyMember[];
   directCousinsWithSpouses?: CousinCouple[];
   otherCousins: string[];
+  cousinsChildren?: FamilyMember[];
   otherExtendedFamily?: string[];
   pets?: PetMember[];
   pendingItems: string[];

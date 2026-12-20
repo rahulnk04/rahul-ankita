@@ -138,6 +138,7 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
   const hasExtended =
     Boolean(directory.directCousinsWithSpouses?.length) ||
     directory.otherCousins.length > 0 ||
+    Boolean(directory.cousinsChildren?.length) ||
     Boolean(directory.otherExtendedFamily?.length);
 
   return (
@@ -225,12 +226,20 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
               directory.directCousinsWithSpouses.length > 0 ? (
                 <MemberPortraitGroup
                   title="Cousins & Spouses"
-                  members={directory.directCousinsWithSpouses.map((pair) => ({
-                    id: pair.id,
-                    name: pair.cousin,
-                    relationship: `Spouse: ${pair.spouse}`,
-                    photoUrl: pair.photoUrl,
-                  }))}
+                  members={directory.directCousinsWithSpouses.flatMap((pair) => [
+                    {
+                      id: `${pair.id}-cousin`,
+                      name: pair.cousin,
+                      relationship: 'Cousin',
+                      photoUrl: pair.photoUrl,
+                    },
+                    {
+                      id: `${pair.id}-spouse`,
+                      name: pair.spouse,
+                      relationship: `Spouse of ${pair.cousin}`,
+                      photoUrl: pair.spousePhotoUrl,
+                    },
+                  ])}
                   compact
                   columns={{ xs: 6, sm: 3, md: 2 }}
                 />
@@ -244,6 +253,16 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
                     name,
                     relationship: 'Cousin',
                   }))}
+                  compact
+                  columns={{ xs: 6, sm: 3, md: 2 }}
+                />
+              ) : null}
+
+              {directory.cousinsChildren &&
+              directory.cousinsChildren.length > 0 ? (
+                <MemberPortraitGroup
+                  title="Kids — Daughters & Sons of Cousins"
+                  members={directory.cousinsChildren}
                   compact
                   columns={{ xs: 6, sm: 3, md: 2 }}
                 />
