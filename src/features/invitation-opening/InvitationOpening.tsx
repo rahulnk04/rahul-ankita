@@ -128,29 +128,26 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
   return (
     <motion.section
       aria-label="Wedding Invitation Opening"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={false}
       exit={{
         opacity: 0,
         transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
       }}
       style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 1300,
+        position: "relative",
+        width: "100%",
+        minHeight: "100dvh",
       }}
     >
       <Box
         sx={{
           position: "relative",
           width: "100%",
-          height: "100%",
+          minHeight: "100dvh",
           bgcolor: "#20342C",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          overflowX: "hidden",
-          overflowY: "auto",
         }}
       >
         {/* Full-screen Background Photograph (Stages: landing -> card-revealed) */}

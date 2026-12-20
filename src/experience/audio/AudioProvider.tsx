@@ -373,10 +373,11 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           height: 1,
           width: 1,
           videoId,
-          playerVars: {
+  playerVars: {
             autoplay: 0,
             controls: 0,
             disablekb: 1,
+            enablejsapi: 1,
             fs: 0,
             modestbranding: 1,
             playsinline: 1,
@@ -386,6 +387,10 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           },
           events: {
             onReady: (e) => {
+              console.info('[AudioDebug] YouTube player ready', {
+                origin: window.location.origin,
+                pendingPlay: pendingYTPlayRef.current,
+              });
               ytReadyRef.current = true;
               setIsPlayerReady(true);
               const iframe = e.target.getIframe?.();
@@ -404,11 +409,13 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
                   hasStartedFromOffsetRef.current = true;
                   e.target.seekTo(startAt, true);
                 }
+                console.info('[AudioDebug] Autoplay attempted (onReady pending)');
                 e.target.playVideo();
               }
             },
             onStateChange: (e) => {
               const state = e.data;
+              console.info('[AudioDebug] YouTube onStateChange', { state });
               if (state === 1) {
                 isAttemptingPlayRef.current = false;
                 setIsPlaying(true);
@@ -424,17 +431,28 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
                 e.target.playVideo();
               }
             },
-            onAutoplayBlocked: () => {
+            onAutoplayBlocked: (e) => {
+              console.warn('[AudioDebug] YouTube onAutoplayBlocked', e);
               isAttemptingPlayRef.current = false;
               pendingYTPlayRef.current = false;
               setIsPlaying(false);
             },
-            onError: () => {
+            onError: (e?: unknown) => {
+              console.error('[AudioDebug] YouTube onError', e);
               isAttemptingPlayRef.current = false;
               setIsPlaying(false);
               setHasError(true);
             },
           },
+        });
+        const createdIframe = ytContainerRef.current?.querySelector('iframe');
+        if (createdIframe) {
+          createdIframe.setAttribute('allow', 'autoplay; encrypted-media');
+        }
+        console.info('[AudioDebug] YouTube player initialized', {
+          videoId,
+          origin: window.location.origin,
+          hasIframeAllow: Boolean(createdIframe?.getAttribute('allow')),
         });
       })
       .catch(() => {
@@ -548,6 +566,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           player.unMute();
         }
         player.setVolume(Math.round(volumeRef.current * 100));
+        console.info('[AudioDebug] Autoplay/play attempted (YouTube playVideo)');
         player.playVideo();
         isAttemptingPlayRef.current = false;
       }
@@ -659,7 +678,16 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       'wheel',
     ];
 
-    const handleGesture = () => {
+    let loggedFirstGesture = false;
+    const handleGesture = (event: Event) => {
+      if (!loggedFirstGesture) {
+        loggedFirstGesture = true;
+        console.info('[AudioDebug] First user interaction', {
+          type: event.type,
+          ytReady: ytReadyRef.current,
+          isPlaying: isPlayingRef.current,
+        });
+      }
       setHasUserInteracted(true);
       if (isPlayingRef.current) {
         activationCleanupRef.current?.();
