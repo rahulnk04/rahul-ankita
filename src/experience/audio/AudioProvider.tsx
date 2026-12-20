@@ -17,6 +17,7 @@ interface YTPlayer {
   setVolume: (volume: number) => void;
   mute: () => void;
   unMute: () => void;
+  getIframe?: () => HTMLIFrameElement;
   destroy: () => void;
 }
 
@@ -38,6 +39,7 @@ declare global {
           events?: {
             onReady?: (event: YTPlayerEvent) => void;
             onStateChange?: (event: YTPlayerEvent) => void;
+            onAutoplayBlocked?: (event: YTPlayerEvent) => void;
             onError?: () => void;
           };
         }
@@ -386,6 +388,10 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
             onReady: (e) => {
               ytReadyRef.current = true;
               setIsPlayerReady(true);
+              const iframe = e.target.getIframe?.();
+              if (iframe) {
+                iframe.setAttribute('allow', 'autoplay; encrypted-media');
+              }
               e.target.setVolume(Math.round(volumeRef.current * 100));
               if (isMutedRef.current) {
                 e.target.mute();
@@ -417,6 +423,11 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
                 e.target.seekTo(loopAt, true);
                 e.target.playVideo();
               }
+            },
+            onAutoplayBlocked: () => {
+              isAttemptingPlayRef.current = false;
+              pendingYTPlayRef.current = false;
+              setIsPlaying(false);
             },
             onError: () => {
               isAttemptingPlayRef.current = false;
@@ -538,9 +549,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         }
         player.setVolume(Math.round(volumeRef.current * 100));
         player.playVideo();
-        window.setTimeout(() => {
-          isAttemptingPlayRef.current = false;
-        }, 400);
+        isAttemptingPlayRef.current = false;
       }
     },
     [getOrCreateAudio, hasError]
@@ -605,6 +614,8 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     setHasUserInteracted(true);
     if (isPlayingRef.current) {
       manuallyPausedRef.current = true;
+      activationCleanupRef.current?.();
+      activationCleanupRef.current = null;
       pause();
       return;
     }
@@ -644,6 +655,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       'pointerup',
       'keydown',
       'scroll',
+      'mousemove',
       'wheel',
     ];
 

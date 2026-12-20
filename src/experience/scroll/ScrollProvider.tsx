@@ -4,10 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
-  useRef,
-  useState,
 } from 'react';
-import Lenis from 'lenis';
 import { useLocation } from 'react-router-dom';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
 
@@ -24,53 +21,16 @@ export interface ScrollProviderProps {
 }
 
 /**
- * Centralized smooth-scrolling lifecycle manager powered by Lenis.
- * Automatically disables smooth interpolation when prefers-reduced-motion is enabled
- * and resets scroll position cleanly on route changes.
+ * Centralized scrolling lifecycle manager.
+ * Lenis initialization and RAF loop are temporarily disabled for Safari compatibility testing;
+ * native window.scrollTo handles top, target, and hash navigation.
  */
 export const ScrollProvider: React.FC<ScrollProviderProps> = ({ children }) => {
   const { pathname, hash } = useLocation();
   const prefersReducedMotion = useReducedMotionPreference();
-  const lenisRef = useRef<Lenis | null>(null);
-  const [isSmoothScrollActive, setIsSmoothScrollActive] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || prefersReducedMotion) {
-      lenisRef.current?.destroy();
-      lenisRef.current = null;
-      setIsSmoothScrollActive(false);
-      return undefined;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      touchMultiplier: 1.2,
-    });
-    lenisRef.current = lenis;
-    setIsSmoothScrollActive(true);
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
-    };
-    rafId = window.requestAnimationFrame(raf);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-      setIsSmoothScrollActive(false);
-    };
-  }, [prefersReducedMotion]);
 
   const scrollToTop = useCallback(
     (immediate = true) => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { immediate: immediate || prefersReducedMotion });
-        return;
-      }
       if (typeof window !== 'undefined') {
         window.scrollTo({
           top: 0,
@@ -84,13 +44,6 @@ export const ScrollProvider: React.FC<ScrollProviderProps> = ({ children }) => {
 
   const scrollToTarget = useCallback(
     (target: string | HTMLElement, offset = 0) => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, {
-          offset,
-          immediate: prefersReducedMotion,
-        });
-        return;
-      }
       if (typeof window === 'undefined') {
         return;
       }
@@ -120,11 +73,11 @@ export const ScrollProvider: React.FC<ScrollProviderProps> = ({ children }) => {
 
   const value = useMemo<ScrollContextValue>(
     () => ({
-      isSmoothScrollActive,
+      isSmoothScrollActive: false,
       scrollToTop,
       scrollToTarget,
     }),
-    [isSmoothScrollActive, scrollToTop, scrollToTarget]
+    [scrollToTop, scrollToTarget]
   );
 
   return <ScrollContext.Provider value={value}>{children}</ScrollContext.Provider>;
