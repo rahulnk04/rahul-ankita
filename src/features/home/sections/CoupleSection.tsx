@@ -1,8 +1,6 @@
 import React from 'react';
-import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
-import { ArrowRight } from 'lucide-react';
-import { Link as RouterLink } from 'react-router-dom';
-import { COUPLE_PROFILES, ROUTES } from '../../../content';
+import { Box, Container, Grid, Stack, Typography } from '@mui/material';
+import { COUPLE_PROFILES, SECTION_IDS } from '../../../content';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
 
@@ -11,6 +9,7 @@ export const CoupleSection: React.FC = () => {
 
   return (
     <Box
+      id={SECTION_IDS.couple}
       component="section"
       aria-label="Meet the Couple"
       sx={{
@@ -162,17 +161,6 @@ export const CoupleSection: React.FC = () => {
           </Grid>
         </Grid>
 
-        <Box sx={{ mt: { xs: 6, md: 8 }, textAlign: 'center' }}>
-          <Button
-            component={RouterLink}
-            to={ROUTES.couple}
-            variant="outlined"
-            color="primary"
-            endIcon={<ArrowRight size={16} />}
-          >
-            Couple Introductions
-          </Button>
-        </Box>
       </Container>
     </Box>
   );

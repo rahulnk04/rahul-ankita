@@ -159,21 +159,25 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     isPlayingRef.current = isPlaying;
   }, [isPlaying]);
 
-  // Enforce endAtSeconds (e.g. 1:53 = 113s) loop boundary for YouTube IFrame Player
+  // Enforce 50-second segment loop (63s -> 113s -> 63s) for YouTube IFrame Player
   useEffect(() => {
     if (!isPlaying || !currentTrack?.youtubeVideoId || !currentTrack.endAtSeconds) {
       return undefined;
     }
     const endAt = currentTrack.endAtSeconds;
-    const loopAt = currentTrack.loopFromSeconds ?? 60;
+    const loopAt = currentTrack.loopFromSeconds ?? currentTrack.startAtSeconds ?? 63;
+    let lastSeekAt = 0;
+
     const timer = window.setInterval(() => {
       const player = ytPlayerRef.current;
       if (player && ytReadyRef.current && player.getCurrentTime) {
-        if (player.getCurrentTime() >= endAt) {
+        const now = Date.now();
+        if (now - lastSeekAt > 500 && player.getCurrentTime() >= endAt) {
+          lastSeekAt = now;
           player.seekTo(loopAt, true);
         }
       }
-    }, 250);
+    }, 150);
     return () => window.clearInterval(timer);
   }, [isPlaying, currentTrack]);
 
@@ -355,21 +359,25 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     return audioRef.current;
   }, [isMuted]);
 
-  // Enforce endAtSeconds (e.g. 1:53 = 113s) loop boundary for YouTube IFrame Player
+  // Enforce 50-second segment loop (63s -> 113s -> 63s) for YouTube IFrame Player
   useEffect(() => {
     if (!isPlaying || !currentTrack?.youtubeVideoId || !currentTrack.endAtSeconds) {
       return undefined;
     }
     const endAt = currentTrack.endAtSeconds;
-    const loopAt = currentTrack.loopFromSeconds ?? 60;
+    const loopAt = currentTrack.loopFromSeconds ?? currentTrack.startAtSeconds ?? 63;
+    let lastSeekAt = 0;
+
     const timer = window.setInterval(() => {
       const player = ytPlayerRef.current;
       if (player && ytReadyRef.current && player.getCurrentTime) {
-        if (player.getCurrentTime() >= endAt) {
+        const now = Date.now();
+        if (now - lastSeekAt > 500 && player.getCurrentTime() >= endAt) {
+          lastSeekAt = now;
           player.seekTo(loopAt, true);
         }
       }
-    }, 250);
+    }, 150);
     return () => window.clearInterval(timer);
   }, [isPlaying, currentTrack]);
 
@@ -383,21 +391,25 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     }
   }, [isMuted]);
 
-  // Enforce endAtSeconds (e.g. 1:53 = 113s) loop boundary for YouTube IFrame Player
+  // Enforce 50-second segment loop (63s -> 113s -> 63s) for YouTube IFrame Player
   useEffect(() => {
     if (!isPlaying || !currentTrack?.youtubeVideoId || !currentTrack.endAtSeconds) {
       return undefined;
     }
     const endAt = currentTrack.endAtSeconds;
-    const loopAt = currentTrack.loopFromSeconds ?? 60;
+    const loopAt = currentTrack.loopFromSeconds ?? currentTrack.startAtSeconds ?? 63;
+    let lastSeekAt = 0;
+
     const timer = window.setInterval(() => {
       const player = ytPlayerRef.current;
       if (player && ytReadyRef.current && player.getCurrentTime) {
-        if (player.getCurrentTime() >= endAt) {
+        const now = Date.now();
+        if (now - lastSeekAt > 500 && player.getCurrentTime() >= endAt) {
+          lastSeekAt = now;
           player.seekTo(loopAt, true);
         }
       }
-    }, 250);
+    }, 150);
     return () => window.clearInterval(timer);
   }, [isPlaying, currentTrack]);
 

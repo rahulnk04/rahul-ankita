@@ -14,6 +14,7 @@ import { MusicControl } from "../music/MusicControl";
 import { DirectMediaVideo } from "../social-gallery/DirectMediaVideo";
 import { EnvelopeFallback } from "./components/EnvelopeFallback";
 import { StationeryBackdrop } from "./components/StationeryBackdrop";
+import { WeddingCountdown } from "./components/WeddingCountdown";
 import type { OpeningStage } from "./scene/EnvelopeScene";
 
 const loadEnvelopeScene = () => import("./scene/EnvelopeScene");
@@ -151,6 +152,20 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
               title="Rahul & Ankita — Wedding Invitation Film"
               shouldAutoplay={showFilmCanvas}
             />
+            {/* Subtle lower gradient over video for countdown & CTA readability */}
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: { xs: "46%", md: "40%" },
+                background:
+                  "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.62) 100%)",
+                pointerEvents: "none",
+              }}
+            />
           </motion.div>
         ) : null}
 
@@ -234,6 +249,91 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
           </Stack>
         </Container>
 
+        {/* Sacred Invocation — Upper Center below Navigation Controls (Landing only) */}
+        <AnimatePresence>
+          {stage === "landing" ? (
+            <Box
+              sx={{
+                position: "relative",
+                zIndex: 4,
+                pt: { xs: 0.25, md: 1 },
+                px: 2,
+                textAlign: "center",
+                pointerEvents: "none",
+              }}
+            >
+              <motion.div
+                key="sacred-invocation"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8, transition: { duration: 0.3 } }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Stack spacing={0.4} sx={{ alignItems: "center" }}>
+                  <Typography
+                    sx={{
+                      fontFamily: '"Noto Sans Devanagari", "Cormorant Garamond", serif',
+                      fontWeight: 500,
+                      color: "#F5E3BC",
+                      fontSize: { xs: "0.92rem", sm: "1.02rem", md: "1.14rem" },
+                      letterSpacing: "0.04em",
+                      lineHeight: 1.35,
+                      textShadow: "0 2px 12px rgba(0, 0, 0, 0.7)",
+                    }}
+                  >
+                    ॐ नमो भगवते वासुदेवाय
+                  </Typography>
+
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center", justifyContent: "center" }}
+                  >
+                    <Box
+                      sx={{
+                        width: { xs: 28, md: 40 },
+                        height: "1px",
+                        background:
+                          "linear-gradient(to right, transparent, #F5E3BC)",
+                      }}
+                    />
+                    <Box
+                      sx={{
+                        width: 4,
+                        height: 4,
+                        transform: "rotate(45deg)",
+                        bgcolor: "#F5E3BC",
+                      }}
+                    />
+                    <Box
+                      sx={{
+                        width: { xs: 28, md: 40 },
+                        height: "1px",
+                        background:
+                          "linear-gradient(to left, transparent, #F5E3BC)",
+                      }}
+                    />
+                  </Stack>
+
+                  <Typography
+                    sx={{
+                      fontFamily: '"Cormorant Garamond", Georgia, serif',
+                      fontStyle: "italic",
+                      fontWeight: 600,
+                      color: "#F5E3BC",
+                      fontSize: { xs: "0.8rem", sm: "0.86rem", md: "0.94rem" },
+                      letterSpacing: "0.14em",
+                      textShadow: "0 2px 12px rgba(0, 0, 0, 0.68)",
+                    }}
+                  >
+                    Om Namo Bhagavate Vasudevaya
+                  </Typography>
+                </Stack>
+              </motion.div>
+            </Box>
+          ) : null}
+        </AnimatePresence>
+
         {/* Mobile-only Upper Landing Composition (below top bar, above couple's faces) */}
         <AnimatePresence>
           {stage === "landing" ? (
@@ -261,10 +361,11 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                   <Typography
                     variant="overline"
                     sx={{
-                      color: "rgba(255, 248, 237, 0.85)",
-                      fontSize: "0.62rem",
+                      color: "#FFF8ED",
+                      fontWeight: 600,
+                      fontSize: "0.64rem",
                       letterSpacing: "0.2em",
-                      textShadow: "0 1px 8px rgba(0, 0, 0, 0.5)",
+                      textShadow: "0 2px 10px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     Together with our families
@@ -274,10 +375,10 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                     variant="decorative"
                     sx={{
                       fontFamily: '"Great Vibes", cursive',
-                      color: "champagne.main",
+                      color: "#F5E3BC",
                       fontSize: "clamp(1.35rem, 5.2vw, 1.75rem)",
                       lineHeight: 1.15,
-                      textShadow: "0 1px 10px rgba(0, 0, 0, 0.5)",
+                      textShadow: "0 2px 12px rgba(0, 0, 0, 0.68)",
                     }}
                   >
                     Our Forever Begins Here
@@ -292,7 +393,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                       lineHeight: 1.04,
                       letterSpacing: "0.02em",
                       color: "#FFF8ED",
-                      textShadow: "0 2px 14px rgba(0, 0, 0, 0.45)",
+                      textShadow: "0 2px 16px rgba(0, 0, 0, 0.65)",
                       pt: 0.25,
                     }}
                   >
@@ -305,7 +406,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                       sx={{
                         display: "block",
                         fontFamily: '"Great Vibes", cursive',
-                        color: "champagne.main",
+                        color: "#F5E3BC",
                         fontSize: "1.05em",
                         lineHeight: 0.9,
                         my: 0.2,
@@ -324,11 +425,12 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                     variant="caption"
                     sx={{
                       fontFamily: '"Manrope", sans-serif',
-                      color: "champagne.main",
-                      fontSize: "0.72rem",
+                      fontWeight: 600,
+                      color: "#F5E3BC",
+                      fontSize: "0.74rem",
                       letterSpacing: "0.16em",
                       pt: 0.5,
-                      textShadow: "0 1px 8px rgba(0, 0, 0, 0.5)",
+                      textShadow: "0 2px 10px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     {WEDDING_META.weddingDateDisplay} ·{" "}
@@ -437,9 +539,10 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                     sx={{
                       display: { xs: "none", md: "block" },
                       fontFamily: '"Manrope", sans-serif',
-                      color: "rgba(255, 248, 237, 0.88)",
+                      fontWeight: 600,
+                      color: "#FFF8ED",
                       letterSpacing: "0.22em",
-                      textShadow: "0 1px 10px rgba(0, 0, 0, 0.48)",
+                      textShadow: "0 2px 12px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     Together with our families
@@ -450,10 +553,10 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                     sx={{
                       display: { xs: "none", md: "block" },
                       fontFamily: '"Great Vibes", cursive',
-                      color: "champagne.main",
+                      color: "#F5E3BC",
                       fontSize: "2.15rem",
                       lineHeight: 1.1,
-                      textShadow: "0 2px 14px rgba(0, 0, 0, 0.45)",
+                      textShadow: "0 2px 14px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     Our Forever Begins Here
@@ -470,7 +573,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                       lineHeight: 1.1,
                       letterSpacing: "0.02em",
                       color: "#FFF8ED",
-                      textShadow: "0 2px 16px rgba(0, 0, 0, 0.45)",
+                      textShadow: "0 2px 18px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     {COUPLE_PROFILES.groom.name.replace("Sri ", "")} (
@@ -479,7 +582,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                       component="span"
                       sx={{
                         fontFamily: '"Great Vibes", cursive',
-                        color: "champagne.main",
+                        color: "#F5E3BC",
                         fontSize: "1.12em",
                         mx: 1.5,
                         fontWeight: 400,
@@ -496,10 +599,11 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                     sx={{
                       display: { xs: "none", md: "block" },
                       fontFamily: '"Manrope", sans-serif',
-                      color: "champagne.main",
-                      fontSize: "0.82rem",
+                      fontWeight: 600,
+                      color: "#F5E3BC",
+                      fontSize: "0.84rem",
                       letterSpacing: "0.18em",
-                      textShadow: "0 1px 10px rgba(0, 0, 0, 0.48)",
+                      textShadow: "0 2px 12px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     {WEDDING_META.weddingDateDisplay} ·{" "}
@@ -511,13 +615,17 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
                       fontStyle: "italic",
-                      color: "rgba(255, 248, 237, 0.92)",
-                      fontSize: { xs: "1.05rem", md: "1.22rem" },
-                      textShadow: "0 1px 10px rgba(0, 0, 0, 0.5)",
+                      fontWeight: 500,
+                      color: "#FFF8ED",
+                      fontSize: { xs: "1.06rem", md: "1.24rem" },
+                      textShadow: "0 2px 12px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     Two hearts, one promise, a lifetime of love.
                   </Typography>
+
+                  {/* Dynamic IST Wedding Countdown / Forever Begins Transition */}
+                  <WeddingCountdown />
 
                   <Box sx={{ pt: 0.75 }}>
                     <Button
@@ -559,17 +667,21 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
                 }}
                 style={{ pointerEvents: "auto" }}
               >
-                <Stack spacing={2} sx={{ alignItems: "center" }}>
+                <Stack spacing={{ xs: 1.5, md: 1.75 }} sx={{ alignItems: "center" }}>
                   <Typography
                     variant="decorative"
                     sx={{
-                      color: "champagne.main",
-                      fontSize: { xs: "1.9rem", md: "2.5rem" },
-                      textShadow: "0 2px 16px rgba(0,0,0,0.55)",
+                      color: "#F5E3BC",
+                      fontSize: { xs: "1.85rem", md: "2.45rem" },
+                      lineHeight: 1.1,
+                      textShadow: "0 2px 16px rgba(0, 0, 0, 0.65)",
                     }}
                   >
                     Together with our families
                   </Typography>
+
+                  <WeddingCountdown />
+
                   <Button
                     variant="contained"
                     size="large"

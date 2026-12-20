@@ -130,7 +130,8 @@ export const AUDIO_TRACKS: AudioTrack[] = [
     title: "Wedding Celebration Theme",
     youtubeVideoId: "ZQPhPyAb324",
     startAtSeconds: 63,
-    loopFromSeconds: 60,
+    endAtSeconds: 113,
+    loopFromSeconds: 63,
     isPending: false,
   },
 ];

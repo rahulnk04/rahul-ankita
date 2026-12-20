@@ -29,7 +29,7 @@ export interface ScrollProviderProps {
  * and resets scroll position cleanly on route changes.
  */
 export const ScrollProvider: React.FC<ScrollProviderProps> = ({ children }) => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const prefersReducedMotion = useReducedMotionPreference();
   const lenisRef = useRef<Lenis | null>(null);
   const [isSmoothScrollActive, setIsSmoothScrollActive] = useState(false);
@@ -108,8 +108,15 @@ export const ScrollProvider: React.FC<ScrollProviderProps> = ({ children }) => {
   );
 
   useEffect(() => {
+    if (hash) {
+      const timer = window.setTimeout(() => {
+        scrollToTarget(hash, -72);
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
     scrollToTop(true);
-  }, [pathname, scrollToTop]);
+    return undefined;
+  }, [pathname, hash, scrollToTop, scrollToTarget]);
 
   const value = useMemo<ScrollContextValue>(
     () => ({

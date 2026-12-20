@@ -8,12 +8,11 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { ArrowRight, Play, X } from 'lucide-react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Play, X } from 'lucide-react';
 import {
   EXPERIMENTAL_INVITATION_REEL_POC,
   GALLERY_ITEMS,
-  ROUTES,
+  SECTION_IDS,
   type GalleryItem,
 } from '../../../content';
 import { DirectMediaVideo } from '../../social-gallery/DirectMediaVideo';
@@ -30,6 +29,7 @@ export const MediaPreviewSection: React.FC = () => {
 
   return (
     <Box
+      id={SECTION_IDS.gallery}
       component="section"
       aria-label="Gallery and Film Preview"
       sx={{
@@ -60,26 +60,6 @@ export const MediaPreviewSection: React.FC = () => {
               <Box sx={{ width: 'fit-content' }}>
                 <BotanicalDivider tone="gold" />
               </Box>
-            </Stack>
-            <Stack direction="row" spacing={1.5}>
-              <Button
-                component={RouterLink}
-                to={ROUTES.gallery}
-                variant="outlined"
-                color="primary"
-                endIcon={<ArrowRight size={16} />}
-              >
-                Full Gallery
-              </Button>
-              <Button
-                component={RouterLink}
-                to={ROUTES.films}
-                variant="text"
-                color="primary"
-                endIcon={<ArrowRight size={16} />}
-              >
-                Films
-              </Button>
             </Stack>
           </Stack>
         </EditorialReveal>

@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { Box } from '@mui/material';
 import { AnimatePresence } from 'motion/react';
+import { StickyNavbar } from '../../components/navigation/StickyNavbar';
 import { useAudio } from '../../experience/audio/AudioProvider';
 import { InvitationOpening } from '../invitation-opening/InvitationOpening';
 import { MusicControl } from '../music/MusicControl';
 import { FloatingPetals } from './components/FloatingPetals';
-import { CelebrationsPreviewSection } from './sections/CelebrationsPreviewSection';
 import { ClosingInvitationSection } from './sections/ClosingInvitationSection';
 import { CoupleSection } from './sections/CoupleSection';
 import { FamiliesPreviewSection } from './sections/FamiliesPreviewSection';
@@ -14,20 +14,25 @@ import { MediaPreviewSection } from './sections/MediaPreviewSection';
 import { SocialMemoryPreviewSection } from './sections/SocialMemoryPreviewSection';
 import { StoryPreviewSection } from './sections/StoryPreviewSection';
 
-// In-memory flag resets on every browser page load/reload while preserving
-// normal client-side navigation without replaying the intro.
+// In-memory flag resets on every fresh browser page load/reload of `/`
+// while preserving normal client-side navigation without replaying the intro.
 let hasCompletedOpeningInMemory = false;
 
+function shouldShowOpeningInitially(): boolean {
+  if (typeof window !== 'undefined' && window.location.hash) {
+    return false;
+  }
+  return !hasCompletedOpeningInMemory;
+}
+
 /**
- * Phase 5.3 Luxury Editorial Wedding Homepage:
- * Stage A — Frozen 3D Invitation Opening (shown on every fresh page load or replay).
- * Stage B — Fine-Art Editorial Wedding Experience.
+ * Phase 6 Unified Single-Page Wedding Experience:
+ * Stage A — Frozen 3D Invitation Opening (shown on fresh `/` load or replay).
+ * Stage B — Continuous single-page editorial wedding story with sticky smooth navigation.
  */
 export const HomePage: React.FC = () => {
   const { startCelebrationMusic } = useAudio();
-  const [showOpening, setShowOpening] = useState<boolean>(
-    () => !hasCompletedOpeningInMemory
-  );
+  const [showOpening, setShowOpening] = useState<boolean>(shouldShowOpeningInitially);
 
   const handleCompleteOpening = useCallback(() => {
     hasCompletedOpeningInMemory = true;
@@ -47,12 +52,16 @@ export const HomePage: React.FC = () => {
         ) : null}
       </AnimatePresence>
 
-      {!showOpening ? <FloatingPetals /> : null}
+      {!showOpening ? (
+        <>
+          <StickyNavbar onReplayOpening={handleReplayOpening} />
+          <FloatingPetals />
+        </>
+      ) : null}
 
-      <HeroSection onReplayOpening={handleReplayOpening} />
+      <HeroSection />
       <CoupleSection />
       <StoryPreviewSection />
-      <CelebrationsPreviewSection />
       <FamiliesPreviewSection />
       <MediaPreviewSection />
       <SocialMemoryPreviewSection />

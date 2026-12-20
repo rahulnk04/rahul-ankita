@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
 import { ArrowRight, Camera, ExternalLink } from 'lucide-react';
-import { Link as RouterLink } from 'react-router-dom';
-import { ROUTES, SOCIAL_MEDIA_ITEMS } from '../../../content';
+import { SECTION_IDS, SOCIAL_MEDIA_ITEMS } from '../../../content';
+import { useScrollController } from '../../../experience/scroll/ScrollProvider';
 import { EditorialReveal } from '../components/EditorialReveal';
 import { InstagramEmbed } from '../../social-gallery/InstagramEmbed';
 
@@ -13,6 +13,7 @@ import { InstagramEmbed } from '../../social-gallery/InstagramEmbed';
  */
 export const SocialMemoryPreviewSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const { scrollToTarget } = useScrollController();
   const [shouldMountEmbed, setShouldMountEmbed] = useState(false);
 
   const featuredReel = SOCIAL_MEDIA_ITEMS[0];
@@ -52,6 +53,7 @@ export const SocialMemoryPreviewSection: React.FC = () => {
 
   return (
     <Box
+      id={SECTION_IDS.memories}
       ref={sectionRef}
       component="section"
       aria-label="Social Memory Wall Preview"
@@ -101,13 +103,12 @@ export const SocialMemoryPreviewSection: React.FC = () => {
 
                 <Stack direction="row" spacing={2} sx={{ pt: 1, flexWrap: 'wrap' }}>
                   <Button
-                    component={RouterLink}
-                    to={ROUTES.gallery}
                     variant="outlined"
                     color="primary"
+                    onClick={() => scrollToTarget(`#${SECTION_IDS.gallery}`, -72)}
                     endIcon={<ArrowRight size={16} />}
                   >
-                    Open Full Gallery
+                    Explore Photo Gallery
                   </Button>
                   {featuredReel ? (
                     <Button

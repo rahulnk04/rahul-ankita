@@ -2,7 +2,8 @@ import React from 'react';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { RotateCcw } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { HERO_MEDIA, ROUTES, WEDDING_META } from '../../../content';
+import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META } from '../../../content';
+import { useScrollController } from '../../../experience/scroll/ScrollProvider';
 import { EditorialReveal } from '../components/EditorialReveal';
 
 export interface ClosingInvitationSectionProps {
@@ -12,8 +13,11 @@ export interface ClosingInvitationSectionProps {
 export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> = ({
   onReplayOpening,
 }) => {
+  const { scrollToTarget } = useScrollController();
+
   return (
     <Box
+      id={SECTION_IDS.invitation}
       component="section"
       aria-label="Closing Invitation"
       sx={{
@@ -87,7 +91,7 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
               </Button>
               <Button
                 component={RouterLink}
-                to={ROUTES.events}
+                to={ROUTES.inviteGroom}
                 variant="outlined"
                 sx={{
                   color: '#FFF8ED',
@@ -95,11 +99,11 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
                   '&:hover': { borderColor: 'champagne.main', bgcolor: 'rgba(255, 248, 237, 0.1)' },
                 }}
               >
-                Wedding Events
+                Groom&apos;s Invitation
               </Button>
               <Button
                 component={RouterLink}
-                to={ROUTES.venues}
+                to={ROUTES.inviteBride}
                 variant="outlined"
                 sx={{
                   color: '#FFF8ED',
@@ -107,15 +111,14 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
                   '&:hover': { borderColor: 'champagne.main', bgcolor: 'rgba(255, 248, 237, 0.1)' },
                 }}
               >
-                Venues &amp; Maps
+                Bride&apos;s Invitation
               </Button>
               <Button
-                component={RouterLink}
-                to={ROUTES.rsvp}
                 variant="text"
+                onClick={() => scrollToTarget(`#${SECTION_IDS.ourStory}`, -72)}
                 sx={{ color: 'champagne.main' }}
               >
-                RSVP
+                Wedding Schedule
               </Button>
             </Stack>
 

@@ -33,21 +33,35 @@ export const StationeryBackdrop: React.FC = () => {
         }}
       />
 
-      {/* Subtle 25% cinematic dark base overlay + localized dark gradients behind text */}
+      {/* 40% cinematic dark base overlay */}
       <Box
         sx={{
           position: 'absolute',
           inset: 0,
-          bgcolor: 'rgba(0, 0, 0, 0.25)',
+          bgcolor: 'rgba(0, 0, 0, 0.40)',
         }}
       />
+
+      {/* Soft radial gradient behind central/lower-third landing text (60% at darkest) */}
       <Box
         sx={{
           position: 'absolute',
           inset: 0,
           background: {
-            xs: 'linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.22) 24%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.48) 100%)',
-            md: 'linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.56) 100%)',
+            xs: 'radial-gradient(ellipse 90% 42% at 50% 78%, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%)',
+            md: 'radial-gradient(ellipse 68% 42% at 50% 76%, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%)',
+          },
+        }}
+      />
+
+      {/* Subtle top gradient behind sacred mantra + bottom readability gradient */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          background: {
+            xs: 'linear-gradient(180deg, rgba(0, 0, 0, 0.50) 0%, rgba(0, 0, 0, 0.24) 24%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, 0.45) 100%)',
+            md: 'linear-gradient(180deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.14) 20%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.45) 100%)',
           },
         }}
       />

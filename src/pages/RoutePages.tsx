@@ -1,85 +1,85 @@
 import React from 'react';
-import { INVITATION_JOURNEYS, WEDDING_META } from '../content';
-import { RoutePlaceholder } from './RoutePlaceholder';
+import { Button, Container, Stack, Typography } from '@mui/material';
+import { ArrowLeft } from 'lucide-react';
+import { Link as RouterLink } from 'react-router-dom';
+import { INVITATION_JOURNEYS, ROUTES, WEDDING_META } from '../content';
 
-export const HomePage: React.FC = () => (
-  <RoutePlaceholder
-    title={WEDDING_META.coupleDisplayName}
-    subtitle={WEDDING_META.tagline}
-  />
+interface InvitationShellProps {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  actions?: React.ReactNode;
+}
+
+const InvitationShell: React.FC<InvitationShellProps> = ({
+  eyebrow,
+  title,
+  subtitle,
+  actions,
+}) => (
+  <Container maxWidth="md" sx={{ py: { xs: 10, md: 14 }, textAlign: 'center' }}>
+    <Stack spacing={2.5} sx={{ alignItems: 'center' }}>
+      <Typography variant="overline" color="primary.main">
+        {eyebrow}
+      </Typography>
+      <Typography variant="h2" component="h1">
+        {title}
+      </Typography>
+      <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560 }}>
+        {subtitle}
+      </Typography>
+      {actions}
+      <Button
+        component={RouterLink}
+        to={ROUTES.home}
+        variant="text"
+        color="primary"
+        startIcon={<ArrowLeft size={15} />}
+        sx={{ mt: 2 }}
+      >
+        Back to Wedding Celebration
+      </Button>
+    </Stack>
+  </Container>
 );
 
 export const InviteSelectorPage: React.FC = () => (
-  <RoutePlaceholder
+  <InvitationShell
+    eyebrow={`${WEDDING_META.coupleDisplayName} · ${WEDDING_META.weddingDateDisplay}`}
     title="Choose Your Invitation"
-    subtitle="Select the Groom's or Bride's family invitation journey."
+    subtitle="Select either the Groom's side or Bride's side wedding invitation."
+    actions={
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ pt: 1 }}>
+        <Button component={RouterLink} to={ROUTES.inviteGroom} variant="contained" color="primary">
+          Groom&apos;s Invitation
+        </Button>
+        <Button component={RouterLink} to={ROUTES.inviteBride} variant="outlined" color="primary">
+          Bride&apos;s Invitation
+        </Button>
+      </Stack>
+    }
   />
 );
 
 export const GroomInvitePage: React.FC = () => (
-  <RoutePlaceholder
-    title={INVITATION_JOURNEYS.groom.eyebrow}
+  <InvitationShell
+    eyebrow={INVITATION_JOURNEYS.groom.eyebrow}
+    title={INVITATION_JOURNEYS.groom.headline}
     subtitle={INVITATION_JOURNEYS.groom.subheadline}
   />
 );
 
 export const BrideInvitePage: React.FC = () => (
-  <RoutePlaceholder
-    title={INVITATION_JOURNEYS.bride.eyebrow}
+  <InvitationShell
+    eyebrow={INVITATION_JOURNEYS.bride.eyebrow}
+    title={INVITATION_JOURNEYS.bride.headline}
     subtitle={INVITATION_JOURNEYS.bride.subheadline}
   />
 );
 
-export const CouplePage: React.FC = () => (
-  <RoutePlaceholder title="Meet the Couple" />
-);
-
-export const OurStoryPage: React.FC = () => (
-  <RoutePlaceholder title="Our Story" />
-);
-
-export const FamiliesPage: React.FC = () => (
-  <RoutePlaceholder title="Our Families" />
-);
-
-export const GroomFamilyPage: React.FC = () => (
-  <RoutePlaceholder title="Groom's Family Directory" />
-);
-
-export const BrideFamilyPage: React.FC = () => (
-  <RoutePlaceholder title="Bride's Family Directory" />
-);
-
-export const EventsPage: React.FC = () => (
-  <RoutePlaceholder title="Wedding Events" />
-);
-
-export const VenuesPage: React.FC = () => (
-  <RoutePlaceholder title="Venues & Directions" />
-);
-
-export const GalleryPage: React.FC = () => (
-  <RoutePlaceholder title="Photo Gallery" />
-);
-
-export const FilmsPage: React.FC = () => (
-  <RoutePlaceholder title="Wedding Films & Reels" />
-);
-
-export const RsvpPage: React.FC = () => (
-  <RoutePlaceholder title="RSVP" />
-);
-
-export const FaqPage: React.FC = () => (
-  <RoutePlaceholder title="Frequently Asked Questions" />
-);
-
-export const ThankYouPage: React.FC = () => (
-  <RoutePlaceholder title="Thank You" />
-);
-
 export const NotFoundPage: React.FC = () => (
-  <RoutePlaceholder
+  <InvitationShell
+    eyebrow={WEDDING_META.coupleDisplayName}
     title="Page Not Found"
     subtitle="The requested page could not be found."
   />

@@ -1,33 +1,90 @@
-import React from 'react';
-import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
-import { ArrowRight } from 'lucide-react';
-import { Link as RouterLink } from 'react-router-dom';
-import { BRIDE_FAMILY, GROOM_FAMILY, HERO_MEDIA, ROUTES } from '../../../content';
+import React, { useState } from 'react';
+import {
+  Box,
+  Button,
+  Collapse,
+  Container,
+  Divider,
+  Grid,
+  Stack,
+  Typography,
+} from '@mui/material';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  BRIDE_FAMILY,
+  GROOM_FAMILY,
+  HERO_MEDIA,
+  SECTION_IDS,
+  type FamilyDirectory,
+} from '../../../content';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
 
+interface DirectoryGroupProps {
+  title: string;
+  items: Array<{ label: string; value?: string }>;
+}
+
+const DirectoryGroup: React.FC<DirectoryGroupProps> = ({ title, items }) => {
+  if (items.length === 0) return null;
+  return (
+    <Box>
+      <Typography variant="overline" color="primary.dark" sx={{ letterSpacing: '0.16em' }}>
+        {title}
+      </Typography>
+      <Stack spacing={0.6} sx={{ mt: 0.75 }}>
+        {items.map((item, idx) => (
+          <Stack
+            key={`${title}-${idx}`}
+            direction="row"
+            sx={{
+              justifyContent: 'space-between',
+              gap: 2,
+              py: 0.5,
+              borderBottom: '1px solid rgba(41, 37, 31, 0.06)',
+            }}
+          >
+            <Typography variant="body2" color="text.secondary">
+              {item.label}
+            </Typography>
+            {item.value ? (
+              <Typography variant="body2" sx={{ fontWeight: 500, textAlign: 'right' }}>
+                {item.value}
+              </Typography>
+            ) : null}
+          </Stack>
+        ))}
+      </Stack>
+    </Box>
+  );
+};
+
 export const FamiliesPreviewSection: React.FC = () => {
-  const albums = [
+  const [expandedSide, setExpandedSide] = useState<'groom' | 'bride' | null>(null);
+
+  const albums: Array<{
+    directory: FamilyDirectory;
+    subtitle: string;
+    photoUrl: string;
+    toneBg: string;
+  }> = [
     {
       directory: GROOM_FAMILY,
-      route: ROUTES.familyGroom,
       subtitle: 'Bhubaneswar, Odisha',
       photoUrl: HERO_MEDIA.familiesAccentUrl,
       toneBg: '#E9EFE9',
-      highlights: GROOM_FAMILY.coreFamily.slice(0, 4),
     },
     {
       directory: BRIDE_FAMILY,
-      route: ROUTES.familyBride,
       subtitle: 'Jajpur, Odisha',
       photoUrl: '/images/dhhdhyoe4fz/slide-2.jpg',
       toneBg: '#F3EBD9',
-      highlights: BRIDE_FAMILY.coreFamily,
     },
   ];
 
   return (
     <Box
+      id={SECTION_IDS.families}
       component="section"
       aria-label="Families Introduction"
       sx={{
@@ -53,98 +110,160 @@ export const FamiliesPreviewSection: React.FC = () => {
           </Stack>
         </EditorialReveal>
 
-        <Grid container spacing={{ xs: 4, md: 6 }}>
-          {albums.map((album, idx) => (
-            <Grid key={album.directory.side} size={{ xs: 12, md: 6 }}>
-              <EditorialReveal delay={idx * 0.1}>
-                <Box
-                  sx={{
-                    p: { xs: 3, md: 4 },
-                    bgcolor: album.toneBg,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <Stack spacing={3}>
-                    <Box
-                      sx={{
-                        p: 1,
-                        bgcolor: 'background.paper',
-                        boxShadow: '0 14px 32px rgba(41, 37, 31, 0.08)',
-                      }}
-                    >
+        <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'flex-start' }}>
+          {albums.map((album, idx) => {
+            const { directory } = album;
+            const isExpanded = expandedSide === directory.side;
+
+            return (
+              <Grid key={directory.side} size={{ xs: 12, md: 6 }}>
+                <EditorialReveal delay={idx * 0.1}>
+                  <Box
+                    sx={{
+                      p: { xs: 3, md: 4 },
+                      bgcolor: album.toneBg,
+                      border: '1px solid',
+                      borderColor: 'divider',
+                    }}
+                  >
+                    <Stack spacing={3}>
                       <Box
-                        component="img"
-                        loading="lazy"
-                        src={`${process.env.PUBLIC_URL}${album.photoUrl}`}
-                        alt={album.directory.title}
                         sx={{
-                          width: '100%',
-                          aspectRatio: '16 / 10',
-                          objectFit: 'cover',
-                          objectPosition: '50% 28%',
-                          display: 'block',
+                          p: 1,
+                          bgcolor: 'background.paper',
+                          boxShadow: '0 14px 32px rgba(41, 37, 31, 0.08)',
                         }}
-                      />
-                    </Box>
-
-                    <Box sx={{ textAlign: 'center' }}>
-                      <Typography variant="overline" color="primary.dark">
-                        {album.subtitle}
-                      </Typography>
-                      <Typography variant="h3" component="h3" sx={{ mt: 0.5 }}>
-                        {album.directory.title}
-                      </Typography>
-                    </Box>
-
-                    <Stack spacing={1}>
-                      {album.highlights.map((member) => (
-                        <Stack
-                          key={member.id}
-                          direction="row"
+                      >
+                        <Box
+                          component="img"
+                          loading="lazy"
+                          src={`${process.env.PUBLIC_URL}${album.photoUrl}`}
+                          alt={directory.title}
                           sx={{
-                            justifyContent: 'space-between',
-                            py: 0.75,
-                            borderBottom: '1px solid rgba(41, 37, 31, 0.08)',
+                            width: '100%',
+                            aspectRatio: '16 / 10',
+                            objectFit: 'cover',
+                            objectPosition: '50% 28%',
+                            display: 'block',
                           }}
-                        >
-                          <Typography variant="body2" color="text.secondary">
-                            {member.relationship}
-                          </Typography>
-                          <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                            {member.name}
-                          </Typography>
+                        />
+                      </Box>
+
+                      <Box sx={{ textAlign: 'center' }}>
+                        <Typography variant="overline" color="primary.dark">
+                          {album.subtitle}
+                        </Typography>
+                        <Typography variant="h3" component="h3" sx={{ mt: 0.5 }}>
+                          {directory.title}
+                        </Typography>
+                      </Box>
+
+                      <DirectoryGroup
+                        title="Core Family"
+                        items={directory.coreFamily.map((m) => ({
+                          label: m.relationship,
+                          value: m.name,
+                        }))}
+                      />
+
+                      <Collapse in={isExpanded} timeout="auto" unmountOnExit>
+                        <Stack spacing={2.5} sx={{ pt: 1 }}>
+                          <Divider />
+                          {directory.pets && directory.pets.length > 0 ? (
+                            <DirectoryGroup
+                              title="Pet Family"
+                              items={directory.pets.map((p) => ({
+                                label: p.notes ? `${p.relationship} (${p.notes})` : p.relationship,
+                                value: p.name,
+                              }))}
+                            />
+                          ) : null}
+
+                          <DirectoryGroup
+                            title="Grandparents"
+                            items={directory.grandparents.map((g) => ({
+                              label: g.relationship,
+                              value: g.name,
+                            }))}
+                          />
+
+                          {directory.paternalExtended ? (
+                            <DirectoryGroup
+                              title="Paternal Extended Family"
+                              items={directory.paternalExtended.map((m) => ({
+                                label: m.relationship,
+                                value: m.name,
+                              }))}
+                            />
+                          ) : null}
+
+                          {directory.maternalExtended ? (
+                            <DirectoryGroup
+                              title="Mother's Extended Parental Family"
+                              items={directory.maternalExtended.map((m) => ({
+                                label: m.relationship,
+                                value: m.name,
+                              }))}
+                            />
+                          ) : null}
+
+                          {directory.unclesAndAunts ? (
+                            <DirectoryGroup
+                              title="Uncles & Aunts"
+                              items={directory.unclesAndAunts.map((m) => ({
+                                label: m.relationship,
+                                value: m.name,
+                              }))}
+                            />
+                          ) : null}
+
+                          {directory.directCousinsWithSpouses ? (
+                            <DirectoryGroup
+                              title="Direct Cousins & Spouses"
+                              items={directory.directCousinsWithSpouses.map((c) => ({
+                                label: c.cousin,
+                                value: c.spouse,
+                              }))}
+                            />
+                          ) : null}
+
+                          {directory.otherCousins.length > 0 ? (
+                            <DirectoryGroup
+                              title="Cousins"
+                              items={directory.otherCousins.map((name) => ({ label: name }))}
+                            />
+                          ) : null}
+
+                          {directory.otherExtendedFamily && directory.otherExtendedFamily.length > 0 ? (
+                            <DirectoryGroup
+                              title="Extended Family"
+                              items={directory.otherExtendedFamily.map((name) => ({ label: name }))}
+                            />
+                          ) : null}
                         </Stack>
-                      ))}
+                      </Collapse>
+
+                      <Box sx={{ textAlign: 'center', pt: 1 }}>
+                        <Button
+                          variant="outlined"
+                          color="primary"
+                          onClick={() =>
+                            setExpandedSide(isExpanded ? null : directory.side)
+                          }
+                          endIcon={
+                            isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />
+                          }
+                        >
+                          {isExpanded ? 'Hide Full Directory' : 'View Complete Family Directory'}
+                        </Button>
+                      </Box>
                     </Stack>
-                  </Stack>
-
-                  <Box sx={{ pt: 3, textAlign: 'center' }}>
-                    <Button
-                      component={RouterLink}
-                      to={album.route}
-                      variant="outlined"
-                      color="primary"
-                      endIcon={<ArrowRight size={16} />}
-                    >
-                      Explore Family Directory
-                    </Button>
                   </Box>
-                </Box>
-              </EditorialReveal>
-            </Grid>
-          ))}
+                </EditorialReveal>
+              </Grid>
+            );
+          })}
         </Grid>
-
-        <Box sx={{ mt: 6, textAlign: 'center' }}>
-          <Button component={RouterLink} to={ROUTES.families} variant="text" color="primary">
-            View Both Families Overview
-          </Button>
-        </Box>
       </Container>
     </Box>
   );
