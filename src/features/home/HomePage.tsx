@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { AnimatePresence } from 'motion/react';
 import { StickyNavbar } from '../../components/navigation/StickyNavbar';
@@ -33,6 +33,17 @@ function shouldShowOpeningInitially(): boolean {
 export const HomePage: React.FC = () => {
   const { startCelebrationMusic } = useAudio();
   const [showOpening, setShowOpening] = useState<boolean>(shouldShowOpeningInitially);
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || showOpening) {
+      return;
+    }
+    document.documentElement.style.setProperty('--page-background', '#F8F5EF');
+    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', '#F8F5EF');
+    }
+  }, [showOpening]);
 
   const handleCompleteOpening = useCallback(() => {
     hasCompletedOpeningInMemory = true;

@@ -8,13 +8,14 @@ export const components: Components<Theme> = {
         boxSizing: 'border-box',
       },
       html: {
+        backgroundColor: `var(--page-background, ${brandTokens.warmIvory})`,
         WebkitFontSmoothing: 'antialiased',
         MozOsxFontSmoothing: 'grayscale',
         textRendering: 'optimizeLegibility',
       },
       body: {
         margin: 0,
-        backgroundColor: brandTokens.warmIvory,
+        backgroundColor: `var(--page-background, ${brandTokens.warmIvory})`,
         color: brandTokens.darkWarm,
         overflowX: 'hidden',
       },

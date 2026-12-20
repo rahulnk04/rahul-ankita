@@ -38,6 +38,28 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
   const prefersReducedMotion = useReducedMotionPreference();
   const { startCelebrationMusic } = useAudio();
 
+  // Dynamically set --page-background and theme-color to #20342C while the
+  // cinematic introduction is active (including replay), restoring #F8F5EF on exit.
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return undefined;
+    }
+    const htmlEl = document.documentElement;
+    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+    htmlEl.style.setProperty("--page-background", "#20342C");
+    if (themeMeta) {
+      themeMeta.setAttribute("content", "#20342C");
+    }
+
+    return () => {
+      htmlEl.style.setProperty("--page-background", "#F8F5EF");
+      if (themeMeta) {
+        themeMeta.setAttribute("content", "#F8F5EF");
+      }
+    };
+  }, []);
+
   // Preload 3D scene chunk and invitation card image on initial landing mount.
   useEffect(() => {
     void loadEnvelopeScene();
@@ -121,10 +143,10 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
       <Box
         sx={{
           position: "relative",
-          width: "100vw",
-          height: "100dvh",
-          minHeight: "100vh",
-          bgcolor: "transparent",
+          width: "100%",
+          height: "100%",
+          minHeight: "100dvh",
+          bgcolor: "#20342C",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",

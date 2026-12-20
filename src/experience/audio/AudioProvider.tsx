@@ -151,10 +151,12 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const volumeRef = useRef(DEFAULT_VOLUME);
   const currentTrackRef = useRef<AudioTrack | null>(AUDIO_TRACKS[0] ?? null);
   const activationCleanupRef = useRef<(() => void) | null>(null);
+  const hasAttemptedReadyAutoplayRef = useRef(false);
 
   const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(
     AUDIO_TRACKS[0] ?? null
   );
+  const [isPlayerReady, setIsPlayerReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMutedState] = useState(false);
   const [volume, setVolumeState] = useState(DEFAULT_VOLUME);
@@ -307,12 +309,16 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         setIsPlaying(false);
         setHasError(true);
       };
+      const handleCanPlay = () => {
+        setIsPlayerReady(true);
+      };
 
       audio.addEventListener('play', handlePlay);
       audio.addEventListener('pause', handlePause);
       audio.addEventListener('timeupdate', handleTimeUpdate);
       audio.addEventListener('ended', handleEnded);
       audio.addEventListener('error', handleError);
+      audio.addEventListener('canplay', handleCanPlay);
 
       (audio as HTMLAudioElement & { _cleanupListeners?: () => void })._cleanupListeners = () => {
         audio.removeEventListener('play', handlePlay);
@@ -320,6 +326,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         audio.removeEventListener('timeupdate', handleTimeUpdate);
         audio.removeEventListener('ended', handleEnded);
         audio.removeEventListener('error', handleError);
+        audio.removeEventListener('canplay', handleCanPlay);
       };
 
       audioRef.current = audio;
@@ -378,6 +385,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           events: {
             onReady: (e) => {
               ytReadyRef.current = true;
+              setIsPlayerReady(true);
               e.target.setVolume(Math.round(volumeRef.current * 100));
               if (isMutedRef.current) {
                 e.target.mute();
@@ -604,6 +612,23 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     await startPlaybackSync(true);
   }, [pause, startPlaybackSync]);
 
+  // Attempt autoplay once when the audio provider/player becomes ready.
+  // If blocked by browser policy, existing gesture triggers remain active.
+  useEffect(() => {
+    if (
+      !isPlayerReady ||
+      hasAttemptedReadyAutoplayRef.current ||
+      isPlayingRef.current ||
+      manuallyPausedRef.current ||
+      videoActiveRef.current ||
+      isMutedRef.current
+    ) {
+      return;
+    }
+    hasAttemptedReadyAutoplayRef.current = true;
+    void startPlaybackSync(true);
+  }, [isPlayerReady, startPlaybackSync]);
+
   // Attempt autoplay on initial page load, then fall back to earliest valid user gesture
   // and remove listeners ONLY after playback is actually confirmed.
   useEffect(() => {
@@ -673,6 +698,8 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const selectTrack = useCallback((track: AudioTrack) => {
     setCurrentTrack(track);
     setHasError(false);
+    setIsPlayerReady(false);
+    hasAttemptedReadyAutoplayRef.current = false;
     hasStartedFromOffsetRef.current = false;
     if (audioRef.current) {
       audioRef.current.pause();

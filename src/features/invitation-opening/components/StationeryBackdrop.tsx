@@ -15,7 +15,7 @@ export const StationeryBackdrop: React.FC = () => {
         zIndex: 0,
         pointerEvents: 'none',
         overflow: 'hidden',
-        bgcolor: '#EFE8DC',
+        bgcolor: '#20342C',
       }}
     >
       <Box
