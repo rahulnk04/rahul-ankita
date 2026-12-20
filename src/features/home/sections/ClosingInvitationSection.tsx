@@ -19,7 +19,7 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
       sx={{
         position: 'relative',
         py: { xs: 11, md: 15 },
-        bgcolor: '#29251F',
+        bgcolor: '#1F2A22',
         color: '#FFF8ED',
         textAlign: 'center',
         overflow: 'hidden',

@@ -1,19 +1,20 @@
 import React from 'react';
-import { Box, Button, Container, Divider, Grid, Stack, Typography } from '@mui/material';
+import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
 import { ArrowRight } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { COUPLE_PROFILES, ROUTES } from '../../../content';
+import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
 
 export const CoupleSection: React.FC = () => {
-  const coupleList = [COUPLE_PROFILES.groom, COUPLE_PROFILES.bride];
+  const { groom, bride } = COUPLE_PROFILES;
 
   return (
     <Box
       component="section"
       aria-label="Meet the Couple"
       sx={{
-        py: { xs: 9, md: 13 },
+        py: { xs: 9, md: 14 },
         bgcolor: 'background.default',
         borderBottom: '1px solid',
         borderColor: 'divider',
@@ -21,48 +22,119 @@ export const CoupleSection: React.FC = () => {
     >
       <Container maxWidth="lg">
         <EditorialReveal>
-          <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 8 } }}>
-            <Typography variant="overline" color="primary.main">
-              The Couple
+          <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 9 } }}>
+            <Typography variant="decorative" color="primary.main">
+              Two Hearts, One Promise
             </Typography>
             <Typography variant="h2" component="h2">
               Meet Rahul &amp; Ankita
             </Typography>
+            <BotanicalDivider tone="sage" />
           </Stack>
         </EditorialReveal>
 
-        <Grid container spacing={{ xs: 5, md: 8 }} sx={{ alignItems: 'stretch' }}>
-          {coupleList.map((person, index) => (
-            <Grid key={person.id} size={{ xs: 12, md: 6 }}>
-              <EditorialReveal delay={index * 0.12}>
-                <Stack
-                  spacing={3}
+        {/* Asymmetrical Editorial Spread */}
+        <Grid container spacing={{ xs: 6, md: 8 }} sx={{ alignItems: 'center' }}>
+          {/* Groom Spread (left-weighted with sage accent mat) */}
+          <Grid size={{ xs: 12, md: 6 }}>
+            <EditorialReveal>
+              <Box sx={{ position: 'relative', pl: { xs: 2, md: 3 }, pb: 3 }}>
+                <Box
+                  aria-hidden="true"
                   sx={{
-                    height: '100%',
-                    pt: { md: index === 1 ? 6 : 0 },
+                    position: 'absolute',
+                    left: 0,
+                    top: 24,
+                    bottom: 0,
+                    width: '82%',
+                    bgcolor: '#E9EFE9',
+                    border: '1px solid rgba(95, 113, 97, 0.25)',
                   }}
-                >
-                  {person.photoUrl ? (
+                />
+                {groom.photoUrl ? (
+                  <Box
+                    sx={{
+                      position: 'relative',
+                      zIndex: 1,
+                      p: 1,
+                      bgcolor: 'background.paper',
+                      boxShadow: '0 20px 48px rgba(41, 37, 31, 0.1)',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <Box
+                      component="img"
+                      loading="lazy"
+                      src={`${process.env.PUBLIC_URL}${groom.photoUrl}`}
+                      alt={`${groom.name} (${groom.nickname})`}
+                      sx={{
+                        width: '100%',
+                        aspectRatio: '4 / 5',
+                        objectFit: 'cover',
+                        objectPosition: '50% 30%',
+                        display: 'block',
+                        transition: 'transform 600ms ease',
+                        '&:hover': { transform: 'scale(1.02)' },
+                      }}
+                    />
+                  </Box>
+                ) : null}
+              </Box>
+              <Stack spacing={1} sx={{ mt: 2.5, pl: { xs: 2, md: 3 } }}>
+                <Typography variant="overline" sx={{ color: '#5F7161', letterSpacing: '0.2em' }}>
+                  {groom.roleTitle}
+                </Typography>
+                <Typography variant="h3" component="h3">
+                  {groom.name}{' '}
+                  <Box component="span" sx={{ fontStyle: 'italic', color: 'text.secondary', fontWeight: 400 }}>
+                    ({groom.nickname})
+                  </Box>
+                </Typography>
+                <Typography variant="body1" color="text.secondary">
+                  {groom.profession}
+                </Typography>
+              </Stack>
+            </EditorialReveal>
+          </Grid>
+
+          {/* Bride Spread (offset vertical cadence + champagne arch detail) */}
+          <Grid size={{ xs: 12, md: 6 }}>
+            <EditorialReveal delay={0.14}>
+              <Box sx={{ pt: { md: 10 } }}>
+                <Box sx={{ position: 'relative', pr: { xs: 2, md: 3 }, pb: 3 }}>
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      position: 'absolute',
+                      right: 0,
+                      top: 24,
+                      bottom: 0,
+                      width: '82%',
+                      bgcolor: 'champagne.light',
+                      border: '1px solid rgba(170, 122, 50, 0.25)',
+                    }}
+                  />
+                  {bride.photoUrl ? (
                     <Box
                       sx={{
-                        p: 1.25,
+                        position: 'relative',
+                        zIndex: 1,
+                        p: 1,
                         bgcolor: 'background.paper',
-                        border: '1px solid',
-                        borderColor: 'divider',
-                        boxShadow: '0 16px 40px rgba(41, 37, 31, 0.08)',
+                        boxShadow: '0 20px 48px rgba(41, 37, 31, 0.1)',
                         overflow: 'hidden',
                       }}
                     >
                       <Box
                         component="img"
                         loading="lazy"
-                        src={`${process.env.PUBLIC_URL}${person.photoUrl}`}
-                        alt={`${person.name} (${person.nickname})`}
+                        src={`${process.env.PUBLIC_URL}${bride.photoUrl}`}
+                        alt={`${bride.name} (${bride.nickname})`}
                         sx={{
                           width: '100%',
                           aspectRatio: '4 / 5',
                           objectFit: 'cover',
-                          objectPosition: index === 0 ? '50% 35%' : '50% 25%',
+                          objectPosition: '50% 22%',
                           display: 'block',
                           transition: 'transform 600ms ease',
                           '&:hover': { transform: 'scale(1.02)' },
@@ -70,29 +142,24 @@ export const CoupleSection: React.FC = () => {
                       />
                     </Box>
                   ) : null}
-
-                  <Stack spacing={1}>
-                    <Typography variant="overline" color="primary.main">
-                      {person.roleTitle}
-                    </Typography>
-                    <Typography variant="h3" component="h3">
-                      {person.name}{' '}
-                      <Box
-                        component="span"
-                        sx={{ color: 'text.secondary', fontStyle: 'italic', fontWeight: 400 }}
-                      >
-                        ({person.nickname})
-                      </Box>
-                    </Typography>
-                    <Divider sx={{ my: 1, maxWidth: 72, borderColor: 'primary.main' }} />
-                    <Typography variant="body1" color="text.secondary">
-                      {person.profession}
-                    </Typography>
-                  </Stack>
+                </Box>
+                <Stack spacing={1} sx={{ mt: 2.5, pr: { xs: 2, md: 3 } }}>
+                  <Typography variant="overline" color="primary.main" sx={{ letterSpacing: '0.2em' }}>
+                    {bride.roleTitle}
+                  </Typography>
+                  <Typography variant="h3" component="h3">
+                    {bride.name}{' '}
+                    <Box component="span" sx={{ fontStyle: 'italic', color: 'text.secondary', fontWeight: 400 }}>
+                      ({bride.nickname})
+                    </Box>
+                  </Typography>
+                  <Typography variant="body1" color="text.secondary">
+                    {bride.profession}
+                  </Typography>
                 </Stack>
-              </EditorialReveal>
-            </Grid>
-          ))}
+              </Box>
+            </EditorialReveal>
+          </Grid>
         </Grid>
 
         <Box sx={{ mt: { xs: 6, md: 8 }, textAlign: 'center' }}>

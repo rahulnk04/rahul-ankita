@@ -4,9 +4,9 @@ import { AnimatePresence } from 'motion/react';
 import { useAudio } from '../../experience/audio/AudioProvider';
 import { InvitationOpening } from '../invitation-opening/InvitationOpening';
 import { MusicControl } from '../music/MusicControl';
+import { FloatingPetals } from './components/FloatingPetals';
 import { CelebrationsPreviewSection } from './sections/CelebrationsPreviewSection';
 import { ClosingInvitationSection } from './sections/ClosingInvitationSection';
-import { CountdownSection } from './sections/CountdownSection';
 import { CoupleSection } from './sections/CoupleSection';
 import { FamiliesPreviewSection } from './sections/FamiliesPreviewSection';
 import { HeroSection } from './sections/HeroSection';
@@ -19,9 +19,9 @@ import { StoryPreviewSection } from './sections/StoryPreviewSection';
 let hasCompletedOpeningInMemory = false;
 
 /**
- * Phase 4 Hybrid Homepage:
- * Stage A — Interactive 3D Invitation Opening (shown on every fresh page load or replay).
- * Stage B — Editorial Cinematic Homepage.
+ * Phase 5.3 Luxury Editorial Wedding Homepage:
+ * Stage A — Frozen 3D Invitation Opening (shown on every fresh page load or replay).
+ * Stage B — Fine-Art Editorial Wedding Experience.
  */
 export const HomePage: React.FC = () => {
   const { startCelebrationMusic } = useAudio();
@@ -47,8 +47,9 @@ export const HomePage: React.FC = () => {
         ) : null}
       </AnimatePresence>
 
+      {!showOpening ? <FloatingPetals /> : null}
+
       <HeroSection onReplayOpening={handleReplayOpening} />
-      <CountdownSection />
       <CoupleSection />
       <StoryPreviewSection />
       <CelebrationsPreviewSection />
