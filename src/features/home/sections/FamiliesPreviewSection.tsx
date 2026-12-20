@@ -1,270 +1,301 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Box,
-  Button,
-  Collapse,
   Container,
-  Divider,
   Grid,
   Stack,
   Typography,
 } from '@mui/material';
-import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
   BRIDE_FAMILY,
   GROOM_FAMILY,
-  HERO_MEDIA,
   SECTION_IDS,
   type FamilyDirectory,
+  type FamilyMember,
 } from '../../../content';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
+import { FamilyMemberCard } from '../components/FamilyMemberCard';
 
-interface DirectoryGroupProps {
+interface MemberGroupProps {
   title: string;
-  items: Array<{ label: string; value?: string }>;
+  subtitle?: string;
+  members: Array<{
+    id: string;
+    name: string;
+    relationship: string;
+    photoUrl?: string;
+    notes?: string;
+    status?: 'late' | 'living';
+  }>;
+  prominent?: boolean;
+  compact?: boolean;
+  columns?: { xs: number; sm: number; md: number };
+  maxWidth?: number;
 }
 
-const DirectoryGroup: React.FC<DirectoryGroupProps> = ({ title, items }) => {
-  if (items.length === 0) return null;
+const MemberPortraitGroup: React.FC<MemberGroupProps> = ({
+  title,
+  subtitle,
+  members,
+  prominent = false,
+  compact = false,
+  columns = { xs: 6, sm: 4, md: 3 },
+  maxWidth,
+}) => {
+  if (members.length === 0) return null;
+
   return (
-    <Box>
-      <Typography variant="overline" color="primary.dark" sx={{ letterSpacing: '0.16em' }}>
-        {title}
-      </Typography>
-      <Stack spacing={0.6} sx={{ mt: 0.75 }}>
-        {items.map((item, idx) => (
-          <Stack
-            key={`${title}-${idx}`}
-            direction="row"
-            sx={{
-              justifyContent: 'space-between',
-              gap: 2,
-              py: 0.5,
-              borderBottom: '1px solid rgba(41, 37, 31, 0.06)',
-            }}
-          >
-            <Typography variant="body2" color="text.secondary">
-              {item.label}
-            </Typography>
-            {item.value ? (
-              <Typography variant="body2" sx={{ fontWeight: 500, textAlign: 'right' }}>
-                {item.value}
-              </Typography>
-            ) : null}
-          </Stack>
-        ))}
+    <Stack spacing={3} sx={{ alignItems: 'center' }}>
+      <Stack spacing={0.5} sx={{ textAlign: 'center', alignItems: 'center' }}>
+        <Typography
+          variant="overline"
+          sx={{
+            color: 'primary.dark',
+            letterSpacing: '0.2em',
+            fontWeight: 600,
+          }}
+        >
+          {title}
+        </Typography>
+        {subtitle ? (
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 480 }}>
+            {subtitle}
+          </Typography>
+        ) : null}
       </Stack>
-    </Box>
+
+      <Box sx={{ width: '100%', maxWidth: maxWidth ?? '100%' }}>
+        <Grid
+          container
+          spacing={compact ? { xs: 2, sm: 2.25, md: 2.5 } : { xs: 2.5, sm: 3, md: 3.5 }}
+          sx={{ justifyContent: 'center' }}
+        >
+          {members.map((member, index) => (
+            <Grid
+              key={member.id}
+              size={{ xs: columns.xs, sm: columns.sm, md: columns.md }}
+            >
+              <EditorialReveal delay={Math.min(index * 0.04, 0.24)} yOffset={16}>
+                <FamilyMemberCard
+                  name={member.name}
+                  relationship={member.relationship}
+                  photoUrl={member.photoUrl}
+                  notes={member.notes}
+                  status={member.status}
+                  prominent={prominent}
+                  compact={compact}
+                />
+              </EditorialReveal>
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    </Stack>
   );
 };
 
-export const FamiliesPreviewSection: React.FC = () => {
-  const [expandedSide, setExpandedSide] = useState<'groom' | 'bride' | null>(null);
+interface FamilySideBlockProps {
+  directory: FamilyDirectory;
+  eyebrow: string;
+  heading: string;
+  locationLabel: string;
+  bgcolor: string;
+  dividerTone: 'gold' | 'sage';
+}
 
-  const albums: Array<{
-    directory: FamilyDirectory;
-    subtitle: string;
-    photoUrl: string;
-    toneBg: string;
-  }> = [
-    {
-      directory: GROOM_FAMILY,
-      subtitle: 'Bhubaneswar, Odisha',
-      photoUrl: HERO_MEDIA.familiesAccentUrl,
-      toneBg: '#E9EFE9',
-    },
-    {
-      directory: BRIDE_FAMILY,
-      subtitle: 'Jajpur, Odisha',
-      photoUrl: '/images/dhhdhyoe4fz/slide-2.jpg',
-      toneBg: '#F3EBD9',
-    },
+const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
+  directory,
+  eyebrow,
+  heading,
+  locationLabel,
+  bgcolor,
+  dividerTone,
+}) => {
+  const topElderIds = new Set(['gf-uncle', 'gf-aunt']);
+  const parentsAndElders = directory.coreFamily.filter(
+    (m) =>
+      m.relationship === 'Father' ||
+      m.relationship === 'Mother' ||
+      (directory.side === 'groom' && topElderIds.has(m.id))
+  );
+  const siblings = directory.coreFamily.filter(
+    (m) => m.relationship === 'Brother' || m.relationship === 'Sister'
+  );
+  const coreUnclesAunts = directory.coreFamily.filter(
+    (m) =>
+      (m.relationship === 'Uncle' || m.relationship === 'Aunt') &&
+      !(directory.side === 'groom' && topElderIds.has(m.id))
+  );
+
+  const unclesAndAunts: FamilyMember[] = [
+    ...coreUnclesAunts,
+    ...(directory.unclesAndAunts ?? []),
+    ...(directory.paternalExtended ?? []),
+    ...(directory.maternalExtended ?? []),
   ];
+
+  const hasExtended =
+    Boolean(directory.directCousinsWithSpouses?.length) ||
+    directory.otherCousins.length > 0 ||
+    Boolean(directory.otherExtendedFamily?.length);
 
   return (
     <Box
-      id={SECTION_IDS.families}
       component="section"
-      aria-label="Families Introduction"
+      aria-label={heading}
       sx={{
-        py: { xs: 9, md: 14 },
-        bgcolor: 'background.paper',
+        py: { xs: 8, md: 12 },
+        bgcolor,
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
       <Container maxWidth="lg">
         <EditorialReveal>
-          <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 8 } }}>
-            <Typography variant="decorative" color="primary.main">
-              With Love &amp; Blessings
+          <Stack
+            spacing={1}
+            sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 7 } }}
+          >
+            <Typography
+              variant="overline"
+              sx={{ color: 'primary.dark', letterSpacing: '0.22em' }}
+            >
+              {eyebrow} · {locationLabel}
             </Typography>
             <Typography variant="h2" component="h2">
-              Our Family Album
+              {heading}
             </Typography>
-            <BotanicalDivider tone="sage" />
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 540, pt: 1 }}>
-              Honoring the parents, grandparents, siblings, and loved ones who bring our two families together.
-            </Typography>
+            <BotanicalDivider tone={dividerTone} />
           </Stack>
         </EditorialReveal>
 
-        <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'flex-start' }}>
-          {albums.map((album, idx) => {
-            const { directory } = album;
-            const isExpanded = expandedSide === directory.side;
+        <Stack spacing={{ xs: 6, md: 8 }}>
+          {/* 1. Parents (plus Biraja Prasad & Sulagna on Groom's side) */}
+          <MemberPortraitGroup
+            title={directory.side === 'groom' ? 'Parents, Uncle & Aunt' : 'Parents'}
+            members={parentsAndElders}
+            prominent
+            columns={
+              parentsAndElders.length > 2
+                ? { xs: 6, sm: 6, md: 3 }
+                : { xs: 6, sm: 6, md: 6 }
+            }
+            maxWidth={parentsAndElders.length > 2 ? undefined : 680}
+          />
 
-            return (
-              <Grid key={directory.side} size={{ xs: 12, md: 6 }}>
-                <EditorialReveal delay={idx * 0.1}>
-                  <Box
-                    sx={{
-                      p: { xs: 3, md: 4 },
-                      bgcolor: album.toneBg,
-                      border: '1px solid',
-                      borderColor: 'divider',
-                    }}
-                  >
-                    <Stack spacing={3}>
-                      <Box
-                        sx={{
-                          p: 1,
-                          bgcolor: 'background.paper',
-                          boxShadow: '0 14px 32px rgba(41, 37, 31, 0.08)',
-                        }}
-                      >
-                        <Box
-                          component="img"
-                          loading="lazy"
-                          src={`${process.env.PUBLIC_URL}${album.photoUrl}`}
-                          alt={directory.title}
-                          sx={{
-                            width: '100%',
-                            aspectRatio: '16 / 10',
-                            objectFit: 'cover',
-                            objectPosition: '50% 28%',
-                            display: 'block',
-                          }}
-                        />
-                      </Box>
+          {/* 2. Brothers and Sisters (Rohan & Rohit next after Parents, Uncle & Aunt) */}
+          <MemberPortraitGroup
+            title="Brothers & Sisters"
+            members={siblings}
+            columns={{ xs: 6, sm: 4, md: 4 }}
+            maxWidth={720}
+          />
 
-                      <Box sx={{ textAlign: 'center' }}>
-                        <Typography variant="overline" color="primary.dark">
-                          {album.subtitle}
-                        </Typography>
-                        <Typography variant="h3" component="h3" sx={{ mt: 0.5 }}>
-                          {directory.title}
-                        </Typography>
-                      </Box>
+          {/* 3. Beloved Pets (right after Brothers & Sisters where applicable) */}
+          {directory.pets && directory.pets.length > 0 ? (
+            <MemberPortraitGroup
+              title="Beloved Pets"
+              subtitle="Cherished four-legged members of the family."
+              members={directory.pets}
+              columns={{ xs: 6, sm: 3, md: 3 }}
+            />
+          ) : null}
 
-                      <DirectoryGroup
-                        title="Core Family"
-                        items={directory.coreFamily.map((m) => ({
-                          label: m.relationship,
-                          value: m.name,
-                        }))}
-                      />
+          {/* 4. Grandparents (Compact) */}
+          <MemberPortraitGroup
+            title="Grandparents"
+            members={directory.grandparents}
+            compact
+            columns={{ xs: 6, sm: 3, md: 2 }}
+          />
 
-                      <Collapse in={isExpanded} timeout="auto" unmountOnExit>
-                        <Stack spacing={2.5} sx={{ pt: 1 }}>
-                          <Divider />
-                          {directory.pets && directory.pets.length > 0 ? (
-                            <DirectoryGroup
-                              title="Pet Family"
-                              items={directory.pets.map((p) => ({
-                                label: p.notes ? `${p.relationship} (${p.notes})` : p.relationship,
-                                value: p.name,
-                              }))}
-                            />
-                          ) : null}
+          {/* 5. Uncles and Aunts (Compact) */}
+          <MemberPortraitGroup
+            title="Uncles & Aunts"
+            members={unclesAndAunts}
+            compact
+            columns={{ xs: 6, sm: 3, md: 2 }}
+          />
 
-                          <DirectoryGroup
-                            title="Grandparents"
-                            items={directory.grandparents.map((g) => ({
-                              label: g.relationship,
-                              value: g.name,
-                            }))}
-                          />
+          {/* 6. Cousins and Extended Family (Always visible, Compact) */}
+          {hasExtended ? (
+            <Stack spacing={{ xs: 4, md: 5 }}>
+              {directory.directCousinsWithSpouses &&
+              directory.directCousinsWithSpouses.length > 0 ? (
+                <MemberPortraitGroup
+                  title="Cousins & Spouses"
+                  members={directory.directCousinsWithSpouses.map((pair) => ({
+                    id: pair.id,
+                    name: pair.cousin,
+                    relationship: `Spouse: ${pair.spouse}`,
+                    photoUrl: pair.photoUrl,
+                  }))}
+                  compact
+                  columns={{ xs: 6, sm: 3, md: 2 }}
+                />
+              ) : null}
 
-                          {directory.paternalExtended ? (
-                            <DirectoryGroup
-                              title="Paternal Extended Family"
-                              items={directory.paternalExtended.map((m) => ({
-                                label: m.relationship,
-                                value: m.name,
-                              }))}
-                            />
-                          ) : null}
+              {directory.otherCousins.length > 0 ? (
+                <MemberPortraitGroup
+                  title="Cousins"
+                  members={directory.otherCousins.map((name, idx) => ({
+                    id: `${directory.side}-cousin-${idx}`,
+                    name,
+                    relationship: 'Cousin',
+                  }))}
+                  compact
+                  columns={{ xs: 6, sm: 3, md: 2 }}
+                />
+              ) : null}
 
-                          {directory.maternalExtended ? (
-                            <DirectoryGroup
-                              title="Mother's Extended Parental Family"
-                              items={directory.maternalExtended.map((m) => ({
-                                label: m.relationship,
-                                value: m.name,
-                              }))}
-                            />
-                          ) : null}
-
-                          {directory.unclesAndAunts ? (
-                            <DirectoryGroup
-                              title="Uncles & Aunts"
-                              items={directory.unclesAndAunts.map((m) => ({
-                                label: m.relationship,
-                                value: m.name,
-                              }))}
-                            />
-                          ) : null}
-
-                          {directory.directCousinsWithSpouses ? (
-                            <DirectoryGroup
-                              title="Direct Cousins & Spouses"
-                              items={directory.directCousinsWithSpouses.map((c) => ({
-                                label: c.cousin,
-                                value: c.spouse,
-                              }))}
-                            />
-                          ) : null}
-
-                          {directory.otherCousins.length > 0 ? (
-                            <DirectoryGroup
-                              title="Cousins"
-                              items={directory.otherCousins.map((name) => ({ label: name }))}
-                            />
-                          ) : null}
-
-                          {directory.otherExtendedFamily && directory.otherExtendedFamily.length > 0 ? (
-                            <DirectoryGroup
-                              title="Extended Family"
-                              items={directory.otherExtendedFamily.map((name) => ({ label: name }))}
-                            />
-                          ) : null}
-                        </Stack>
-                      </Collapse>
-
-                      <Box sx={{ textAlign: 'center', pt: 1 }}>
-                        <Button
-                          variant="outlined"
-                          color="primary"
-                          onClick={() =>
-                            setExpandedSide(isExpanded ? null : directory.side)
-                          }
-                          endIcon={
-                            isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />
-                          }
-                        >
-                          {isExpanded ? 'Hide Full Directory' : 'View Complete Family Directory'}
-                        </Button>
-                      </Box>
-                    </Stack>
-                  </Box>
-                </EditorialReveal>
-              </Grid>
-            );
-          })}
-        </Grid>
+              {directory.otherExtendedFamily &&
+              directory.otherExtendedFamily.length > 0 ? (
+                <MemberPortraitGroup
+                  title="Extended Family"
+                  members={directory.otherExtendedFamily.map((name, idx) => ({
+                    id: `${directory.side}-extended-${idx}`,
+                    name,
+                    relationship: 'Extended Family',
+                  }))}
+                  compact
+                  columns={{ xs: 6, sm: 3, md: 2 }}
+                />
+              ) : null}
+            </Stack>
+          ) : null}
+        </Stack>
       </Container>
+    </Box>
+  );
+};
+
+export const FamiliesPreviewSection: React.FC = () => {
+  return (
+    <Box
+      id={SECTION_IDS.families}
+      aria-label="Families Album"
+      sx={{ scrollMarginTop: { xs: '64px', md: '72px' } }}
+    >
+      {/* 1. Rahul's Family — Groom's Side */}
+      <FamilySideBlock
+        directory={GROOM_FAMILY}
+        eyebrow="Groom's Side"
+        heading="Rahul's Family"
+        locationLabel="Bhubaneswar, Odisha"
+        bgcolor="#F8F5EF"
+        dividerTone="gold"
+      />
+
+      {/* 2. Ankita's Family — Bride's Side */}
+      <FamilySideBlock
+        directory={BRIDE_FAMILY}
+        eyebrow="Bride's Side"
+        heading="Ankita's Family"
+        locationLabel="Jajpur, Odisha"
+        bgcolor="#F2F5F1"
+        dividerTone="sage"
+      />
     </Box>
   );
 };

@@ -67,6 +67,7 @@ export interface CousinCouple {
   id: string;
   cousin: string;
   spouse: string;
+  photoUrl?: string;
 }
 
 export interface PetMember {
