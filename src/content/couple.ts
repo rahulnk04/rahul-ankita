@@ -1,0 +1,37 @@
+import type { CoupleStoryMilestone, PersonProfile } from './types';
+
+export const COUPLE_PROFILES: Record<'groom' | 'bride', PersonProfile> = {
+  groom: {
+    id: 'rahul',
+    name: 'Sri Rahul',
+    nickname: 'Lucky',
+    side: 'groom',
+    roleTitle: 'The Groom',
+    profession: 'Software Engineer — OPTUM | TCS, Bhubaneswar',
+  },
+  bride: {
+    id: 'ankita',
+    name: 'Srimati Ankita',
+    nickname: 'Pooja',
+    side: 'bride',
+    roleTitle: 'The Bride',
+    profession: 'Teacher — Greenland Public School, Mangalpur, Jajpur',
+  },
+};
+
+export const STORY_MILESTONES: CoupleStoryMilestone[] = [
+  {
+    id: 'engagement',
+    title: 'The Engagement',
+    dateLabel: '10 December 2026',
+    description:
+      'Celebrated with both families at Prakash Mandap and Conference Hall, Odisha.',
+  },
+  {
+    id: 'story-pending',
+    title: 'Our Journey Together',
+    dateLabel: 'Pending',
+    description: 'Additional story milestones and photographs will be added with family approval.',
+    isPending: true,
+  },
+];
