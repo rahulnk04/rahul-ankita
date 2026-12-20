@@ -1,7 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { Box } from '@mui/material';
 import { AnimatePresence } from 'motion/react';
+import { useAudio } from '../../experience/audio/AudioProvider';
 import { InvitationOpening } from '../invitation-opening/InvitationOpening';
+import { MusicControl } from '../music/MusicControl';
 import { CelebrationsPreviewSection } from './sections/CelebrationsPreviewSection';
 import { ClosingInvitationSection } from './sections/ClosingInvitationSection';
 import { CountdownSection } from './sections/CountdownSection';
@@ -22,6 +24,7 @@ let hasCompletedOpeningInMemory = false;
  * Stage B — Editorial Cinematic Homepage.
  */
 export const HomePage: React.FC = () => {
+  const { startCelebrationMusic } = useAudio();
   const [showOpening, setShowOpening] = useState<boolean>(
     () => !hasCompletedOpeningInMemory
   );
@@ -29,7 +32,8 @@ export const HomePage: React.FC = () => {
   const handleCompleteOpening = useCallback(() => {
     hasCompletedOpeningInMemory = true;
     setShowOpening(false);
-  }, []);
+    void startCelebrationMusic();
+  }, [startCelebrationMusic]);
 
   const handleReplayOpening = useCallback(() => {
     setShowOpening(true);
@@ -52,6 +56,20 @@ export const HomePage: React.FC = () => {
       <MediaPreviewSection />
       <SocialMemoryPreviewSection />
       <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
+
+      {/* Floating Soundtrack Control */}
+      {!showOpening ? (
+        <Box
+          sx={{
+            position: 'fixed',
+            bottom: { xs: 'calc(18px + env(safe-area-inset-bottom))', md: 24 },
+            right: { xs: 16, md: 24 },
+            zIndex: 1100,
+          }}
+        >
+          <MusicControl floating />
+        </Box>
+      ) : null}
     </Box>
   );
 };

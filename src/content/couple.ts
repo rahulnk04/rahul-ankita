@@ -8,6 +8,7 @@ export const COUPLE_PROFILES: Record<'groom' | 'bride', PersonProfile> = {
     side: 'groom',
     roleTitle: 'The Groom',
     profession: 'Software Engineer — OPTUM | TCS, Bhubaneswar',
+    photoUrl: '/images/dhhdhyoe4fz/slide-4.jpg',
   },
   bride: {
     id: 'ankita',
@@ -16,6 +17,7 @@ export const COUPLE_PROFILES: Record<'groom' | 'bride', PersonProfile> = {
     side: 'bride',
     roleTitle: 'The Bride',
     profession: 'Teacher — Greenland Public School, Mangalpur, Jajpur',
+    photoUrl: '/images/dhivsejk70/slide-2.jpg',
   },
 };
 

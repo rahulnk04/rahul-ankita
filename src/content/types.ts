@@ -128,6 +128,10 @@ export interface AudioTrack {
   title: string;
   artist?: string;
   src?: string;
+  youtubeVideoId?: string;
+  startAtSeconds?: number;
+  endAtSeconds?: number;
+  loopFromSeconds?: number;
   isPending: boolean;
 }
 

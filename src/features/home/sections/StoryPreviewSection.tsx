@@ -2,9 +2,8 @@ import React from 'react';
 import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
 import { ArrowRight } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { ROUTES, STORY_MILESTONES } from '../../../content';
+import { HERO_MEDIA, ROUTES, STORY_MILESTONES } from '../../../content';
 import { EditorialReveal } from '../components/EditorialReveal';
-import { MediaPlaceholderFrame } from '../components/MediaPlaceholderFrame';
 
 export const StoryPreviewSection: React.FC = () => {
   return (
@@ -20,17 +19,64 @@ export const StoryPreviewSection: React.FC = () => {
     >
       <Container maxWidth="lg">
         <Grid container spacing={{ xs: 5, md: 8 }} sx={{ alignItems: 'center' }}>
-          <Grid size={{ xs: 12, md: 5 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <EditorialReveal>
-              <MediaPlaceholderFrame
-                label="Engagement Memory Pending"
-                caption="Engagement & story photographs will appear here."
-                aspectRatio="3 / 4"
-              />
+              <Box sx={{ position: 'relative', pb: { xs: 4, md: 6 }, pr: { xs: 3, md: 5 } }}>
+                <Box
+                  sx={{
+                    p: 1,
+                    bgcolor: 'background.default',
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    boxShadow: '0 20px 50px rgba(41, 37, 31, 0.1)',
+                  }}
+                >
+                  <Box
+                    component="img"
+                    loading="lazy"
+                    src={`${process.env.PUBLIC_URL}${HERO_MEDIA.storyPrimaryUrl}`}
+                    alt="Rahul and Ankita by the waterfall"
+                    sx={{
+                      width: '100%',
+                      aspectRatio: '4 / 5',
+                      objectFit: 'cover',
+                      display: 'block',
+                    }}
+                  />
+                </Box>
+
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    right: 0,
+                    bottom: 0,
+                    width: { xs: '46%', md: '44%' },
+                    p: 0.75,
+                    bgcolor: 'background.paper',
+                    border: '1px solid',
+                    borderColor: 'champagne.dark',
+                    boxShadow: '0 16px 36px rgba(41, 37, 31, 0.16)',
+                  }}
+                >
+                  <Box
+                    component="img"
+                    loading="lazy"
+                    src={`${process.env.PUBLIC_URL}${HERO_MEDIA.storySecondaryUrl}`}
+                    alt="Rahul and Ankita forest story"
+                    sx={{
+                      width: '100%',
+                      aspectRatio: '4 / 5',
+                      objectFit: 'cover',
+                      objectPosition: '50% 45%',
+                      display: 'block',
+                    }}
+                  />
+                </Box>
+              </Box>
             </EditorialReveal>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 7 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <EditorialReveal delay={0.1}>
               <Stack spacing={3}>
                 <Typography variant="overline" color="primary.main">

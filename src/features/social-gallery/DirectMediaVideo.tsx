@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { AlertCircle, ExternalLink, Play, Volume2, VolumeX } from 'lucide-react';
+import { useAudio } from '../../experience/audio/AudioProvider';
 
 export interface DirectMediaVideoProps {
   videoUrl?: string;
@@ -32,6 +33,7 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasTriggeredAutoplayRef = useRef(false);
+  const { pauseForVideo, resumeAfterVideo } = useAudio();
 
   const [status, setStatus] = useState<VideoStatus>(() =>
     videoUrl ? 'idle' : 'unavailable'
@@ -58,7 +60,14 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
     setStatus('ready');
     setIsBuffering(false);
     setAutoplayBlocked(false);
-  }, []);
+    if (videoRef.current && !videoRef.current.muted) {
+      pauseForVideo();
+    }
+  }, [pauseForVideo]);
+
+  const handleVideoPauseOrEnded = useCallback(() => {
+    resumeAfterVideo();
+  }, [resumeAfterVideo]);
 
   const handleError = useCallback(() => {
     setStatus('error');
@@ -108,8 +117,9 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
         video.removeAttribute('src');
         video.load();
       }
+      resumeAfterVideo();
     };
-  }, []);
+  }, [resumeAfterVideo]);
 
   const handleManualPlay = useCallback(() => {
     const video = videoRef.current;
@@ -134,7 +144,12 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
     const nextMuted = !video.muted;
     video.muted = nextMuted;
     setIsMuted(nextMuted);
-  }, []);
+    if (!nextMuted && !video.paused) {
+      pauseForVideo();
+    } else if (nextMuted) {
+      resumeAfterVideo();
+    }
+  }, [pauseForVideo, resumeAfterVideo]);
 
   const showFallback = status === 'error' || status === 'unavailable';
 
@@ -231,6 +246,8 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
               onWaiting={handleWaiting}
               onCanPlay={handleCanPlay}
               onPlaying={handlePlaying}
+              onPause={handleVideoPauseOrEnded}
+              onEnded={handleVideoPauseOrEnded}
               onError={handleError}
               sx={{
                 position: 'absolute',

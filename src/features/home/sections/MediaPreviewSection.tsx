@@ -1,12 +1,19 @@
 import React from 'react';
 import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { FILM_ITEMS, GALLERY_ITEMS, ROUTES } from '../../../content';
+import {
+  EXPERIMENTAL_INVITATION_REEL_POC,
+  GALLERY_ITEMS,
+  ROUTES,
+} from '../../../content';
 import { EditorialReveal } from '../components/EditorialReveal';
-import { MediaPlaceholderFrame } from '../components/MediaPlaceholderFrame';
 
 export const MediaPreviewSection: React.FC = () => {
+  const readyPhotos = GALLERY_ITEMS.filter(
+    (item) => !item.isPending && item.thumbnailUrl
+  ).slice(0, 4);
+
   return (
     <Box
       component="section"
@@ -60,29 +67,107 @@ export const MediaPreviewSection: React.FC = () => {
           </Stack>
         </EditorialReveal>
 
-        <Grid container spacing={{ xs: 3, md: 4 }}>
-          {GALLERY_ITEMS.map((item, index) => (
-            <Grid key={item.id} size={{ xs: 12, sm: 4 }}>
+        <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
+          {readyPhotos.map((item, index) => (
+            <Grid key={item.id} size={{ xs: 6, md: 3 }}>
               <EditorialReveal delay={index * 0.08}>
-                <MediaPlaceholderFrame
-                  label={item.title}
-                  caption={item.alt}
-                  aspectRatio="4 / 5"
-                  kind="photo"
-                />
+                <Box
+                  sx={{
+                    p: 0.75,
+                    bgcolor: 'background.paper',
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <Box
+                    component="img"
+                    loading="lazy"
+                    src={`${process.env.PUBLIC_URL}${item.thumbnailUrl}`}
+                    alt={item.alt}
+                    sx={{
+                      width: '100%',
+                      aspectRatio: '4 / 5',
+                      objectFit: 'cover',
+                      display: 'block',
+                      transition: 'transform 550ms ease',
+                      '&:hover': { transform: 'scale(1.03)' },
+                    }}
+                  />
+                </Box>
               </EditorialReveal>
             </Grid>
           ))}
         </Grid>
 
+        {/* Featured Wedding Film Card */}
         <Box sx={{ mt: { xs: 4, md: 5 } }}>
           <EditorialReveal delay={0.15}>
-            <MediaPlaceholderFrame
-              label={FILM_ITEMS[0]?.title ?? 'Wedding Film Pending'}
-              caption="Poster image and on-demand wedding film playback will appear here once media assets are supplied."
-              aspectRatio="16 / 7"
-              kind="video"
-            />
+            <Box
+              component={RouterLink}
+              to={ROUTES.films}
+              sx={{
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                aspectRatio: { xs: '16 / 9', md: '21 / 8' },
+                bgcolor: '#29251F',
+                overflow: 'hidden',
+                border: '1px solid',
+                borderColor: 'divider',
+                textDecoration: 'none',
+                '&:hover img': { transform: 'scale(1.03)' },
+              }}
+            >
+              <Box
+                component="img"
+                loading="lazy"
+                src={EXPERIMENTAL_INVITATION_REEL_POC.posterUrl}
+                alt="Wedding Film Highlights Preview"
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  opacity: 0.55,
+                  transition: 'transform 600ms ease',
+                }}
+              />
+              <Stack
+                spacing={1.5}
+                sx={{
+                  position: 'relative',
+                  zIndex: 2,
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  px: 3,
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: '50%',
+                    bgcolor: 'rgba(170, 122, 50, 0.92)',
+                    color: '#FFF8ED',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid rgba(232, 217, 188, 0.65)',
+                  }}
+                >
+                  <Play size={22} />
+                </Box>
+                <Typography variant="overline" sx={{ color: 'champagne.main', letterSpacing: '0.2em' }}>
+                  Wedding Film &amp; Reels
+                </Typography>
+                <Typography variant="h4" sx={{ color: '#FFF8ED' }}>
+                  Watch Our Celebration Films
+                </Typography>
+              </Stack>
+            </Box>
           </EditorialReveal>
         </Box>
       </Container>

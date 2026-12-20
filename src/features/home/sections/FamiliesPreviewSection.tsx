@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Button, Card, CardContent, Container, Grid, Stack, Typography } from '@mui/material';
 import { ArrowRight } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { BRIDE_FAMILY, GROOM_FAMILY, ROUTES } from '../../../content';
+import { BRIDE_FAMILY, GROOM_FAMILY, HERO_MEDIA, ROUTES } from '../../../content';
 import { EditorialReveal } from '../components/EditorialReveal';
 
 export const FamiliesPreviewSection: React.FC = () => {
@@ -34,7 +34,7 @@ export const FamiliesPreviewSection: React.FC = () => {
     >
       <Container maxWidth="lg">
         <EditorialReveal>
-          <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 7 } }}>
+          <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 6 } }}>
             <Typography variant="overline" color="primary.main">
               With Love &amp; Blessings
             </Typography>
@@ -47,12 +47,46 @@ export const FamiliesPreviewSection: React.FC = () => {
           </Stack>
         </EditorialReveal>
 
+        <EditorialReveal>
+          <Box
+            sx={{
+              mb: { xs: 4, md: 5 },
+              p: 1,
+              bgcolor: 'background.default',
+              border: '1px solid',
+              borderColor: 'divider',
+            }}
+          >
+            <Box
+              component="img"
+              loading="lazy"
+              src={`${process.env.PUBLIC_URL}${HERO_MEDIA.familiesAccentUrl}`}
+              alt="Rahul and Ankita joyful moment"
+              sx={{
+                width: '100%',
+                aspectRatio: { xs: '16 / 9', md: '21 / 8' },
+                objectFit: 'cover',
+                objectPosition: '50% 25%',
+                display: 'block',
+              }}
+            />
+          </Box>
+        </EditorialReveal>
+
         <Grid container spacing={{ xs: 3, md: 4 }}>
           {families.map((item, idx) => (
             <Grid key={item.directory.side} size={{ xs: 12, md: 6 }}>
               <EditorialReveal delay={idx * 0.1}>
                 <Card sx={{ height: '100%' }}>
-                  <CardContent sx={{ p: { xs: 3.5, md: 4.5 }, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <CardContent
+                    sx={{
+                      p: { xs: 3.5, md: 4.5 },
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                    }}
+                  >
                     <Stack spacing={2.5}>
                       <Box>
                         <Typography variant="overline" color="primary.main">

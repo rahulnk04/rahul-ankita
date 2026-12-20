@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { COUPLE_PROFILES, ROUTES } from '../../../content';
 import { EditorialReveal } from '../components/EditorialReveal';
-import { MediaPlaceholderFrame } from '../components/MediaPlaceholderFrame';
 
 export const CoupleSection: React.FC = () => {
   const coupleList = [COUPLE_PROFILES.groom, COUPLE_PROFILES.bride];
@@ -22,7 +21,7 @@ export const CoupleSection: React.FC = () => {
     >
       <Container maxWidth="lg">
         <EditorialReveal>
-          <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+          <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 8 } }}>
             <Typography variant="overline" color="primary.main">
               The Couple
             </Typography>
@@ -40,14 +39,38 @@ export const CoupleSection: React.FC = () => {
                   spacing={3}
                   sx={{
                     height: '100%',
-                    pt: { md: index === 1 ? 5 : 0 },
+                    pt: { md: index === 1 ? 6 : 0 },
                   }}
                 >
-                  <MediaPlaceholderFrame
-                    label={`${person.roleTitle} Portrait Pending`}
-                    caption={`Individual portrait of ${person.name} (${person.nickname}).`}
-                    aspectRatio="4 / 5"
-                  />
+                  {person.photoUrl ? (
+                    <Box
+                      sx={{
+                        p: 1.25,
+                        bgcolor: 'background.paper',
+                        border: '1px solid',
+                        borderColor: 'divider',
+                        boxShadow: '0 16px 40px rgba(41, 37, 31, 0.08)',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <Box
+                        component="img"
+                        loading="lazy"
+                        src={`${process.env.PUBLIC_URL}${person.photoUrl}`}
+                        alt={`${person.name} (${person.nickname})`}
+                        sx={{
+                          width: '100%',
+                          aspectRatio: '4 / 5',
+                          objectFit: 'cover',
+                          objectPosition: index === 0 ? '50% 35%' : '50% 25%',
+                          display: 'block',
+                          transition: 'transform 600ms ease',
+                          '&:hover': { transform: 'scale(1.02)' },
+                        }}
+                      />
+                    </Box>
+                  ) : null}
+
                   <Stack spacing={1}>
                     <Typography variant="overline" color="primary.main">
                       {person.roleTitle}
