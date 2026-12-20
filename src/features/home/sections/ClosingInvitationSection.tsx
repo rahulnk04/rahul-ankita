@@ -4,6 +4,7 @@ import { RotateCcw } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META } from '../../../content';
 import { useScrollController } from '../../../experience/scroll/ScrollProvider';
+import { useCountdown } from '../../../hooks/useCountdown';
 import { EditorialReveal } from '../components/EditorialReveal';
 
 export interface ClosingInvitationSectionProps {
@@ -14,6 +15,14 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
   onReplayOpening,
 }) => {
   const { scrollToTarget } = useScrollController();
+  const countdown = useCountdown(WEDDING_META.weddingDateISO);
+
+  const countdownUnits = [
+    { label: 'Days', value: countdown.days },
+    { label: 'Hours', value: countdown.hours },
+    { label: 'Min', value: countdown.minutes },
+    { label: 'Sec', value: countdown.seconds },
+  ];
 
   return (
     <Box
@@ -74,6 +83,108 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
               {WEDDING_META.coupleDisplayName} · {WEDDING_META.weddingDateDisplay} ·{' '}
               {WEDDING_META.primaryLocation}
             </Typography>
+
+            {/* Big Centered Four-Column Footer Countdown */}
+            <Box
+              sx={{
+                width: '100%',
+                maxWidth: 820,
+                pt: { xs: 2, md: 3 },
+                pb: { xs: 1, md: 1.5 },
+                borderTop: '1px solid rgba(232, 217, 188, 0.28)',
+                borderBottom: '1px solid rgba(232, 217, 188, 0.28)',
+              }}
+            >
+              {countdown.hasPassed ? (
+                <Stack spacing={0.5} sx={{ alignItems: 'center', py: 1.5 }}>
+                  <Typography
+                    variant="decorative"
+                    sx={{ color: '#F5E3BC', fontSize: { xs: '1.8rem', md: '2.3rem' } }}
+                  >
+                    And Our Forever Begins…
+                  </Typography>
+                  <Typography
+                    variant="overline"
+                    sx={{
+                      color: '#FFF8ED',
+                      letterSpacing: '0.2em',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Together since 29 January 2027
+                  </Typography>
+                </Stack>
+              ) : (
+                <Stack spacing={{ xs: 2, md: 2.5 }} sx={{ alignItems: 'center', py: 1 }}>
+                  <Typography
+                    variant="overline"
+                    sx={{
+                      color: 'champagne.main',
+                      letterSpacing: { xs: '0.2em', md: '0.26em' },
+                      fontSize: { xs: '0.7rem', md: '0.8rem' },
+                      fontWeight: 600,
+                      textShadow: '0 2px 12px rgba(0, 0, 0, 0.55)',
+                    }}
+                  >
+                    Counting Down to Our Forever
+                  </Typography>
+                  <Box
+                    sx={{
+                      width: '100%',
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                      alignItems: 'center',
+                    }}
+                  >
+                    {countdownUnits.map((unit, index) => (
+                      <Stack
+                        key={unit.label}
+                        spacing={{ xs: 0.5, md: 0.75 }}
+                        sx={{
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          px: { xs: 0.75, sm: 2, md: 3 },
+                          py: { xs: 0.5, md: 0.75 },
+                          borderRight:
+                            index < countdownUnits.length - 1
+                              ? '1px solid rgba(232, 217, 188, 0.28)'
+                              : 'none',
+                        }}
+                      >
+                        <Typography
+                          component="p"
+                          sx={{
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            fontWeight: 500,
+                            fontSize: { xs: '2.35rem', sm: '3rem', md: '4.5rem' },
+                            lineHeight: 1,
+                            color: '#FFF8ED',
+                            fontVariantNumeric: 'tabular-nums lining-nums',
+                            fontFeatureSettings: '"tnum" 1, "lnum" 1',
+                            textShadow: '0 4px 18px rgba(0, 0, 0, 0.55)',
+                          }}
+                        >
+                          {String(unit.value).padStart(2, '0')}
+                        </Typography>
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            fontFamily: '"Manrope", sans-serif',
+                            fontWeight: 600,
+                            color: 'champagne.main',
+                            letterSpacing: { xs: '0.14em', md: '0.2em' },
+                            textTransform: 'uppercase',
+                            fontSize: { xs: '0.62rem', sm: '0.7rem', md: '0.75rem' },
+                          }}
+                        >
+                          {unit.label}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Box>
+                </Stack>
+              )}
+            </Box>
 
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
