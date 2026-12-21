@@ -1,25 +1,24 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Box } from '@mui/material';
-import { AnimatePresence } from 'motion/react';
-import { StickyNavbar } from '../../components/navigation/StickyNavbar';
-import { useAudio } from '../../experience/audio/AudioProvider';
-import { InvitationOpening } from '../invitation-opening/InvitationOpening';
-import { MusicControl } from '../music/MusicControl';
-import { FloatingPetals } from './components/FloatingPetals';
-import { ClosingInvitationSection } from './sections/ClosingInvitationSection';
-import { CoupleSection } from './sections/CoupleSection';
-import { FamiliesPreviewSection } from './sections/FamiliesPreviewSection';
-import { HeroSection } from './sections/HeroSection';
-import { MediaPreviewSection } from './sections/MediaPreviewSection';
-import { SocialMemoryPreviewSection } from './sections/SocialMemoryPreviewSection';
-import { StoryPreviewSection } from './sections/StoryPreviewSection';
+import React, { useCallback, useEffect, useState } from "react";
+import { Box } from "@mui/material";
+import { AnimatePresence } from "motion/react";
+import { StickyNavbar } from "../../components/navigation/StickyNavbar";
+import { useAudio } from "../../experience/audio/AudioProvider";
+import { InvitationOpening } from "../invitation-opening/InvitationOpening";
+import { MusicControl } from "../music/MusicControl";
+import { ClosingInvitationSection } from "./sections/ClosingInvitationSection";
+import { CoupleSection } from "./sections/CoupleSection";
+import { FamiliesPreviewSection } from "./sections/FamiliesPreviewSection";
+import { HeroSection } from "./sections/HeroSection";
+import { MediaPreviewSection } from "./sections/MediaPreviewSection";
+import { SocialMemoryPreviewSection } from "./sections/SocialMemoryPreviewSection";
+import { StoryPreviewSection } from "./sections/StoryPreviewSection";
 
 // In-memory flag resets on every fresh browser page load/reload of `/`
 // while preserving normal client-side navigation without replaying the intro.
 let hasCompletedOpeningInMemory = false;
 
 function shouldShowOpeningInitially(): boolean {
-  if (typeof window !== 'undefined' && window.location.hash) {
+  if (typeof window !== "undefined" && window.location.hash) {
     return false;
   }
   return !hasCompletedOpeningInMemory;
@@ -36,28 +35,33 @@ export const HomePage: React.FC = () => {
     resumeAfterVideo,
     verifyPlaybackAfterTransition,
   } = useAudio();
-  const [showOpening, setShowOpening] = useState<boolean>(shouldShowOpeningInitially);
+  const [showOpening, setShowOpening] = useState<boolean>(
+    shouldShowOpeningInitially,
+  );
 
   useEffect(() => {
-    if (typeof document === 'undefined' || showOpening) {
+    if (typeof document === "undefined" || showOpening) {
       return;
     }
-    document.documentElement.style.setProperty('--page-background', '#F8F5EF');
-    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeMeta) {
-      themeMeta.setAttribute('content', '#F8F5EF');
-    }
+    const heroEl = document.getElementById("top");
+    const isHeroInView = heroEl
+      ? heroEl.getBoundingClientRect().bottom > 72
+      : false;
+    document.documentElement.style.setProperty(
+      "--page-background",
+      isHeroInView ? "#1F2A22" : "#F8F5EF",
+    );
   }, [showOpening]);
 
   const handleCompleteOpening = useCallback(() => {
     hasCompletedOpeningInMemory = true;
     setShowOpening(false);
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       window.scrollTo(0, 0);
     }
     resumeAfterVideo();
     void startCelebrationMusic();
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       window.setTimeout(() => {
         verifyPlaybackAfterTransition();
       }, 780);
@@ -65,7 +69,7 @@ export const HomePage: React.FC = () => {
   }, [resumeAfterVideo, startCelebrationMusic, verifyPlaybackAfterTransition]);
 
   const handleReplayOpening = useCallback(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       window.scrollTo(0, 0);
     }
     setShowOpening(true);
@@ -75,14 +79,16 @@ export const HomePage: React.FC = () => {
     <Box>
       <AnimatePresence>
         {showOpening ? (
-          <InvitationOpening key="invitation-opening" onComplete={handleCompleteOpening} />
+          <InvitationOpening
+            key="invitation-opening"
+            onComplete={handleCompleteOpening}
+          />
         ) : null}
       </AnimatePresence>
 
       {!showOpening ? (
         <>
           <StickyNavbar onReplayOpening={handleReplayOpening} />
-          <FloatingPetals />
 
           <HeroSection />
           <CoupleSection />
@@ -95,8 +101,11 @@ export const HomePage: React.FC = () => {
           {/* Floating Soundtrack Control */}
           <Box
             sx={{
-              position: 'fixed',
-              bottom: { xs: 'calc(18px + env(safe-area-inset-bottom))', md: 24 },
+              position: "fixed",
+              bottom: {
+                xs: "calc(18px + env(safe-area-inset-bottom))",
+                md: 24,
+              },
               right: { xs: 16, md: 24 },
               zIndex: 1100,
             }}

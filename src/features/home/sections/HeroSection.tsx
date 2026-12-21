@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
       aria-label="Couple Hero"
       sx={{
         position: "relative",
-        minHeight: "100dvh",
+        minHeight: { xs: "120vh", md: "100dvh" },
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",

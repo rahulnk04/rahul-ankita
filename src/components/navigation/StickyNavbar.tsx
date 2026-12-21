@@ -39,12 +39,16 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
   useEffect(() => {
     const handleScroll = () => {
       const heroEl = document.getElementById(SECTION_IDS.top);
+      let scrolledPastHero = window.scrollY > 48;
       if (heroEl) {
         const heroBottom = heroEl.getBoundingClientRect().bottom;
-        setIsScrolled(heroBottom <= 72);
-      } else {
-        setIsScrolled(window.scrollY > 48);
+        scrolledPastHero = heroBottom <= 72;
       }
+      setIsScrolled(scrolledPastHero);
+      document.documentElement.style.setProperty(
+        "--page-background",
+        scrolledPastHero ? "#F8F5EF" : "#1F2A22",
+      );
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -52,6 +56,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
+      document.documentElement.style.setProperty("--page-background", "#F8F5EF");
     };
   }, []);
 

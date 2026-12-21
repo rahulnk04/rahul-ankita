@@ -31,7 +31,8 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
       aria-label="Closing Invitation"
       sx={{
         position: 'relative',
-        py: { xs: 11, md: 15 },
+        pt: { xs: 11, md: 15 },
+        pb: { xs: 'calc(100px + env(safe-area-inset-bottom))', md: 15 },
         bgcolor: '#1F2A22',
         color: '#FFF8ED',
         textAlign: 'center',
