@@ -211,7 +211,6 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
           border: isScrolled
             ? "1px solid rgba(170, 122, 50, 0.25)"
             : "1px solid rgba(255, 248, 237, 0.28)",
-          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)",
           py: 0.65,
           px: 1,
           justifyContent: "space-between",
