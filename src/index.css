@@ -1,7 +1,0 @@
-/* Global layout baseline; typography and color tokens are managed by MUI CssBaseline */
-html,
-body,
-#root {
-  min-height: 100%;
-  width: 100%;
-}

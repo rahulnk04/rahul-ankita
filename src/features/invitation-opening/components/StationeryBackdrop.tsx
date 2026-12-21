@@ -10,8 +10,12 @@ export const StationeryBackdrop: React.FC = () => {
     <Box
       aria-hidden="true"
       sx={{
-        position: 'absolute',
-        inset: 0,
+        position: 'fixed',
+        top: 'calc(-1 * env(safe-area-inset-top, 0px))',
+        bottom: 'calc(-1 * env(safe-area-inset-bottom, 0px))',
+        left: 0,
+        right: 0,
+        minHeight: '100lvh',
         zIndex: 0,
         pointerEvents: 'none',
         overflow: 'hidden',

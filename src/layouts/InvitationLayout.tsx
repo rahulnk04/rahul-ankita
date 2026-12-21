@@ -1,7 +1,7 @@
-import React from 'react';
-import { Box } from '@mui/material';
-import { Outlet } from 'react-router-dom';
-import type { FamilySide } from '../content';
+import React from "react";
+import { Box } from "@mui/material";
+import { Outlet } from "react-router-dom";
+import type { FamilySide } from "../content";
 
 export interface InvitationLayoutProps {
   side?: FamilySide;
@@ -14,14 +14,13 @@ export interface InvitationLayoutProps {
 export const InvitationLayout: React.FC<InvitationLayoutProps> = ({ side }) => {
   return (
     <Box
-      data-invitation-side={side ?? 'selector'}
+      data-invitation-side={side ?? "selector"}
       sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        bgcolor:
-          side === 'bride' ? 'champagne.light' : 'background.default',
-        color: 'text.primary',
+        // minHeight: '100vh',
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: side === "bride" ? "champagne.light" : "background.default",
+        color: "text.primary",
       }}
     >
       <Box component="main" sx={{ flex: 1 }}>

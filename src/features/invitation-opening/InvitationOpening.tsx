@@ -54,8 +54,10 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
     onComplete();
   }, [onComplete, resumeAfterVideo, stopInvitationVideo]);
 
-  // Dynamically set --page-background and theme-color to #20342C while the
-  // cinematic introduction is active (including replay), restoring #F8F5EF on exit.
+  // Dynamically set --page-background to #20342C while the cinematic introduction
+  // is active (including replay), restoring #F8F5EF on exit.
+  // Omit solid theme-color tinting during the opening so Safari lets the
+  // full-bleed fixed photo/video extend behind the Dynamic Island & bottom bar.
   useEffect(() => {
     if (typeof document === "undefined") {
       return undefined;
@@ -65,16 +67,37 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
 
     htmlEl.style.setProperty("--page-background", "#20342C");
     if (themeMeta) {
-      themeMeta.setAttribute("content", "#20342C");
+      themeMeta.remove();
     }
 
     return () => {
       htmlEl.style.setProperty("--page-background", "#F8F5EF");
-      if (themeMeta) {
-        themeMeta.setAttribute("content", "#F8F5EF");
-      }
     };
   }, []);
+
+  // Also apply the landing backdrop photograph to body during landing/envelope
+  // stages so iOS 26 Safari Liquid Glass bars sample the photo instead of solid #20342C.
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return undefined;
+    }
+    const bodyEl = document.body;
+    if (stage !== "reel-revealed") {
+      bodyEl.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("${process.env.PUBLIC_URL}/images/envelope-background.jpg")`;
+      bodyEl.style.backgroundSize = "cover";
+      bodyEl.style.backgroundPosition = "52% 48%";
+      bodyEl.style.backgroundRepeat = "no-repeat";
+    } else {
+      bodyEl.style.backgroundImage = "";
+    }
+
+    return () => {
+      bodyEl.style.backgroundImage = "";
+      bodyEl.style.backgroundSize = "";
+      bodyEl.style.backgroundPosition = "";
+      bodyEl.style.backgroundRepeat = "";
+    };
+  }, [stage]);
 
   // Preload 3D scene chunk and invitation card image on initial landing mount.
   useEffect(() => {
@@ -161,7 +184,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
           position: "relative",
           width: "100%",
           minHeight: "100dvh",
-          bgcolor: "#20342C",
+          bgcolor: "transparent",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",

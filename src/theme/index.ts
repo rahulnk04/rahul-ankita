@@ -1,7 +1,7 @@
-import { createTheme, responsiveFontSizes } from '@mui/material/styles';
-import { components } from './components';
-import { brandTokens, palette } from './palette';
-import { fontFamilies, typography } from './typography';
+import { createTheme, responsiveFontSizes } from "@mui/material/styles";
+import { components } from "./components";
+import { brandTokens, palette } from "./palette";
+import { fontFamilies, typography } from "./typography";
 
 const baseTheme = createTheme({
   palette,

@@ -1,6 +1,6 @@
-import React from 'react';
-import { Box } from '@mui/material';
-import { Outlet } from 'react-router-dom';
+import React from "react";
+import { Box } from "@mui/material";
+import { Outlet } from "react-router-dom";
 
 /**
  * Shared layout shell for the main wedding experience.
@@ -10,11 +10,11 @@ export const MainLayout: React.FC = () => {
   return (
     <Box
       sx={{
-        minHeight: '100dvh',
-        display: 'flex',
-        flexDirection: 'column',
-        bgcolor: 'var(--page-background, #F8F5EF)',
-        color: 'text.primary',
+        // minHeight: '100dvh',
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "var(--page-background, #F8F5EF)",
+        color: "text.primary",
       }}
     >
       <Box component="main" sx={{ flex: 1 }}>
