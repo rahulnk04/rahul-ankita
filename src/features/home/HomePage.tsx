@@ -103,7 +103,7 @@ export const HomePage: React.FC = () => {
             sx={{
               position: "fixed",
               bottom: {
-                xs: "calc(18px + env(safe-area-inset-bottom))",
+                xs: "calc(86px + env(safe-area-inset-bottom))",
                 md: 24,
               },
               right: { xs: 16, md: 24 },

@@ -11,7 +11,15 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { Menu, RotateCcw, X } from "lucide-react";
+import {
+  CalendarHeart,
+  Heart,
+  Image as ImageIcon,
+  Mail,
+  RotateCcw,
+  Users,
+  X,
+} from "lucide-react";
 import { Link as RouterLink } from "react-router-dom";
 import {
   NAVIGATION_ITEMS,
@@ -34,6 +42,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
 }) => {
   const { scrollToTarget } = useScrollController();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>(`#${SECTION_IDS.couple}`);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -66,15 +75,25 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
 
   const handleNavigateSection = (hashPath: string) => {
     setDrawerOpen(false);
-    scrollToTarget(hashPath, -72);
+    setActiveSection(hashPath);
+    scrollToTarget(hashPath, -24);
   };
+
+  const mobileTabs = [
+    { label: "Couple", path: `#${SECTION_IDS.couple}`, icon: <Heart size={20} /> },
+    { label: "Story", path: `#${SECTION_IDS.ourStory}`, icon: <CalendarHeart size={20} /> },
+    { label: "Families", path: `#${SECTION_IDS.families}`, icon: <Users size={20} /> },
+    { label: "Gallery", path: `#${SECTION_IDS.gallery}`, icon: <ImageIcon size={20} /> },
+  ];
 
   return (
     <>
+      {/* Desktop Sticky Top Navbar (hidden on mobile in favor of bottom navigation) */}
       <AppBar
         position="fixed"
         elevation={0}
         sx={{
+          display: { xs: "none", md: "block" },
           bgcolor: isScrolled ? "rgba(248, 245, 239, 0.96)" : "transparent",
           color: isScrolled ? "text.primary" : "#FFF8ED",
           borderBottom: isScrolled
@@ -166,36 +185,159 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
                 <RotateCcw size={15} />
               </IconButton>
             </Stack>
-
-            {/* Mobile Menu Trigger */}
-            <IconButton
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              sx={{
-                display: { xs: "inline-flex", md: "none" },
-                color: "inherit",
-              }}
-            >
-              <Menu size={22} />
-            </IconButton>
           </Toolbar>
         </Container>
       </AppBar>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Instagram-style Floating Glass Pill Mobile Bottom Navigation */}
+      <Box
+        component="nav"
+        aria-label="Mobile Bottom Navigation"
+        sx={{
+          display: { xs: "flex", md: "none" },
+          position: "fixed",
+          bottom: "calc(12px + env(safe-area-inset-bottom))",
+          left: 16,
+          right: 16,
+          maxWidth: 420,
+          mx: "auto",
+          zIndex: 1150,
+          borderRadius: "999px",
+          bgcolor: isScrolled
+            ? "rgba(248, 245, 239, 0.72)"
+            : "rgba(31, 42, 34, 0.45)",
+          backdropFilter: "blur(20px) saturate(180%)",
+          WebkitBackdropFilter: "blur(20px) saturate(180%)",
+          border: isScrolled
+            ? "1px solid rgba(170, 122, 50, 0.25)"
+            : "1px solid rgba(255, 248, 237, 0.28)",
+          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)",
+          py: 0.65,
+          px: 1,
+          justifyContent: "space-between",
+          alignItems: "center",
+          transition:
+            "background-color 260ms ease, border-color 260ms ease",
+        }}
+      >
+        {mobileTabs.map((tab) => {
+          const isActive = activeSection === tab.path && !drawerOpen;
+          return (
+            <Button
+              key={tab.path}
+              variant="text"
+              aria-label={tab.label}
+              onClick={() => handleNavigateSection(tab.path)}
+              sx={{
+                minWidth: 0,
+                flex: 1,
+                py: 1,
+                px: 0.5,
+                borderRadius: "999px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 0.25,
+                bgcolor: isActive
+                  ? isScrolled
+                    ? "rgba(170, 122, 50, 0.14)"
+                    : "rgba(255, 248, 237, 0.18)"
+                  : "transparent",
+                color: isActive
+                  ? isScrolled
+                    ? "primary.dark"
+                    : "#F5E3BC"
+                  : isScrolled
+                  ? "text.primary"
+                  : "#FFF8ED",
+                "&:hover": {
+                  bgcolor: isScrolled
+                    ? "rgba(170, 122, 50, 0.1)"
+                    : "rgba(255, 248, 237, 0.12)",
+                },
+              }}
+            >
+              {tab.icon}
+              <Typography
+                variant="caption"
+                sx={{
+                  fontSize: "0.58rem",
+                  fontWeight: isActive ? 700 : 500,
+                  letterSpacing: "0.03em",
+                  lineHeight: 1,
+                  color: "inherit",
+                  textTransform: "none",
+                }}
+              >
+                {tab.label}
+              </Typography>
+            </Button>
+          );
+        })}
+
+        <Button
+          variant="text"
+          aria-label="Invites"
+          onClick={() => setDrawerOpen(true)}
+          sx={{
+            minWidth: 0,
+            flex: 1,
+            py: 1,
+            px: 0.5,
+            borderRadius: "999px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 0.25,
+            bgcolor: drawerOpen
+              ? isScrolled
+                ? "rgba(170, 122, 50, 0.14)"
+                : "rgba(255, 248, 237, 0.18)"
+              : "transparent",
+            color: drawerOpen
+              ? isScrolled
+                ? "primary.dark"
+                : "#F5E3BC"
+              : isScrolled
+              ? "text.primary"
+              : "#FFF8ED",
+            "&:hover": {
+              bgcolor: isScrolled
+                ? "rgba(170, 122, 50, 0.1)"
+                : "rgba(255, 248, 237, 0.12)",
+            },
+          }}
+        >
+          <Mail size={20} />
+          <Typography
+            variant="caption"
+            sx={{
+              fontSize: "0.58rem",
+              fontWeight: drawerOpen ? 700 : 500,
+              letterSpacing: "0.03em",
+              lineHeight: 1,
+              color: "inherit",
+              textTransform: "none",
+            }}
+          >
+            Invites
+          </Typography>
+        </Button>
+      </Box>
+
+      {/* Mobile Invitations & More Bottom Sheet */}
       <Drawer
-        anchor="right"
+        anchor="bottom"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         slotProps={{
           paper: {
             sx: {
-              width: 280,
               bgcolor: "background.default",
+              borderTopLeftRadius: 16,
+              borderTopRightRadius: 16,
               p: 3,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
+              pb: "calc(24px + env(safe-area-inset-bottom))",
             },
           },
         }}
@@ -206,7 +348,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
             sx={{
               alignItems: "center",
               justifyContent: "space-between",
-              mb: 3,
+              mb: 2,
             }}
           >
             <Typography variant="overline" color="primary.main">
@@ -220,29 +362,16 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
             </IconButton>
           </Stack>
 
-          <Stack spacing={0.5}>
-            {sectionItems.map((item) => (
-              <Button
-                key={item.path}
-                variant="text"
-                onClick={() => handleNavigateSection(item.path)}
-                sx={{
-                  justifyContent: "flex-start",
-                  py: 1.25,
-                  color: "text.primary",
-                }}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </Stack>
-
-          <Divider sx={{ my: 2.5 }} />
-
           <Stack spacing={1}>
-            <Typography variant="overline" color="text.secondary">
-              Family Invitations
-            </Typography>
+            <Button
+              component={RouterLink}
+              to={ROUTES.invite}
+              variant="contained"
+              color="primary"
+              onClick={() => setDrawerOpen(false)}
+            >
+              Main Invitation
+            </Button>
             <Button
               component={RouterLink}
               to={ROUTES.inviteGroom}
@@ -262,20 +391,30 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
               Bride&apos;s Invitation
             </Button>
           </Stack>
-        </Box>
 
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => {
-            setDrawerOpen(false);
-            onReplayOpening();
-          }}
-          startIcon={<RotateCcw size={14} />}
-          sx={{ color: "text.secondary", justifyContent: "flex-start" }}
-        >
-          Replay 3D Invitation
-        </Button>
+          <Divider sx={{ my: 2 }} />
+
+          <Stack spacing={0.5}>
+            <Button
+              variant="text"
+              onClick={() => handleNavigateSection(`#${SECTION_IDS.memories}`)}
+              sx={{ justifyContent: "flex-start", color: "text.primary" }}
+            >
+              Social Memories
+            </Button>
+            <Button
+              variant="text"
+              onClick={() => {
+                setDrawerOpen(false);
+                onReplayOpening();
+              }}
+              startIcon={<RotateCcw size={14} />}
+              sx={{ color: "text.secondary", justifyContent: "flex-start" }}
+            >
+              Replay 3D Invitation
+            </Button>
+          </Stack>
+        </Box>
       </Drawer>
     </>
   );
