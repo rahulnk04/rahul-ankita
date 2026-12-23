@@ -5,6 +5,7 @@ import { StickyNavbar } from "../../components/navigation/StickyNavbar";
 import { useAudio } from "../../experience/audio/AudioProvider";
 import { InvitationOpening } from "../invitation-opening/InvitationOpening";
 import { MusicControl } from "../music/MusicControl";
+import { QuickLinksFab } from "./components/QuickLinksFab";
 import { ClosingInvitationSection } from "./sections/ClosingInvitationSection";
 import { CoupleSection } from "./sections/CoupleSection";
 import { FamiliesPreviewSection } from "./sections/FamiliesPreviewSection";
@@ -97,6 +98,9 @@ export const HomePage: React.FC = () => {
           <MediaPreviewSection />
           <SocialMemoryPreviewSection />
           <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
+
+          {/* Floating Quick Links (Insta, Countdown, Venues) */}
+          <QuickLinksFab />
 
           {/* Floating Soundtrack Control */}
           <Box

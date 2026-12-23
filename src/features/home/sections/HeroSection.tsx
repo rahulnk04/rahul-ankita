@@ -206,6 +206,68 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                     Explore Celebrations
                   </Button>
                 </Stack>
+
+                {/* Couple Instagram Profiles */}
+                <Stack
+                  direction="row"
+                  spacing={2.5}
+                  useFlexGap
+                  sx={{ pt: 0.5, flexWrap: "wrap", alignItems: "center" }}
+                >
+                  {[
+                    {
+                      handle: "@rahulnk04",
+                      label: "Rahul on Instagram",
+                      url: "https://www.instagram.com/rahulnk04/",
+                    },
+                    {
+                      handle: "@scarlett.ankita",
+                      label: "Ankita on Instagram",
+                      url: "https://www.instagram.com/scarlett.ankita/",
+                    },
+                  ].map((profile) => (
+                    <Button
+                      key={profile.handle}
+                      component="a"
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="text"
+                      size="small"
+                      aria-label={profile.label}
+                      startIcon={
+                        <Box
+                          component="svg"
+                          viewBox="0 0 24 24"
+                          sx={{ width: 15, height: 15 }}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                        </Box>
+                      }
+                      sx={{
+                        px: 0,
+                        py: 0.25,
+                        color: "champagne.main",
+                        fontSize: "0.78rem",
+                        letterSpacing: "0.08em",
+                        textTransform: "none",
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          color: "#FFF8ED",
+                        },
+                      }}
+                    >
+                      {profile.handle}
+                    </Button>
+                  ))}
+                </Stack>
               </Stack>
             </motion.div>
           </Grid>
