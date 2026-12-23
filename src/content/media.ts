@@ -5,20 +5,27 @@ import type {
   SocialMediaItem,
 } from "./types";
 
+export const ASSETS_BASE_URL =
+  "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main";
+
+export function resolveAssetUrl(path: string): string {
+  if (!path) return path;
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${ASSETS_BASE_URL}${normalized}`;
+}
+
 export const INVITATION_REEL_URL = "https://www.instagram.com/p/Dg7PJm2tgeT/";
 
 /**
- * EXPERIMENTAL PROOF OF CONCEPT ONLY (Phase 4.2):
- * Temporary, expiring CDN URLs extracted from user-supplied Indown.io HTML.
- * Do not treat as permanent production media assets.
+ * Permanent GitHub raw media asset configuration.
  */
 export const EXPERIMENTAL_INVITATION_REEL_POC = {
   isExperimental: false,
   isExpiring: false,
   originalUrl: INVITATION_REEL_URL,
-  posterUrl: "/images/envelope-reference.jpg",
-  videoUrl:
-    "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/AQP0Gcl3hF0ZQEBwec_MWv5PN5LCi7tsRJ52_DgGz9i4EIzpKAw58q56jRYHMcbUfR83UBOuZNzDiaH_RN7efhS07PFAaQ4Ryl_sjUA.mp4",
+  posterUrl: `${ASSETS_BASE_URL}/images/envelope-reference.jpg`,
+  videoUrl: `${ASSETS_BASE_URL}/AQP0Gcl3hF0ZQEBwec_MWv5PN5LCi7tsRJ52_DgGz9i4EIzpKAw58q56jRYHMcbUfR83UBOuZNzDiaH_RN7efhS07PFAaQ4Ryl_sjUA.mp4`,
 } as const;
 
 export const SOCIAL_MEDIA_ITEMS: SocialMediaItem[] = [

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box } from '@mui/material';
+import { resolveAssetUrl } from '../../../content';
 
 export interface CeremonyArtworkProps {
   eventId: string;
@@ -56,7 +57,7 @@ export const CeremonyArtwork: React.FC<CeremonyArtworkProps> = ({
       <Box
         component="img"
         loading="lazy"
-        src={`${process.env.PUBLIC_URL}${artwork.src}`}
+        src={resolveAssetUrl(artwork.src)}
         alt={subtitle ? `${artwork.alt} — ${subtitle}` : artwork.alt}
         sx={{
           width: '100%',

@@ -1,5 +1,6 @@
 import React from "react";
 import { Box } from "@mui/material";
+import { resolveAssetUrl } from "../../../content";
 
 /**
  * Full-viewport background layer using the local Slide 3 photograph
@@ -20,7 +21,7 @@ export const StationeryBackdrop: React.FC = () => {
     >
       <Box
         component="img"
-        src={`${process.env.PUBLIC_URL}/images/envelope-background.jpg`}
+        src={resolveAssetUrl("/images/envelope-background.jpg")}
         alt=""
         sx={{
           position: "absolute",

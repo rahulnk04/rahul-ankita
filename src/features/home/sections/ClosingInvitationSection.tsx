@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { RotateCcw } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META } from '../../../content';
+import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META, resolveAssetUrl } from '../../../content';
 import { useScrollController } from '../../../experience/scroll/ScrollProvider';
 import { useCountdown } from '../../../hooks/useCountdown';
 import { EditorialReveal } from '../components/EditorialReveal';
@@ -42,7 +42,7 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
       <Box
         component="img"
         loading="lazy"
-        src={`${process.env.PUBLIC_URL}${HERO_MEDIA.closingBackdropUrl}`}
+        src={resolveAssetUrl(HERO_MEDIA.closingBackdropUrl)}
         alt=""
         aria-hidden="true"
         sx={{

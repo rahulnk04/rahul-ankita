@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
+import { resolveAssetUrl } from '../../../content';
 import { brandTokens } from '../../../theme';
 
 export type OpeningStage =
@@ -70,7 +71,7 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
   useEffect(() => {
     let active = true;
     const loader = new THREE.TextureLoader();
-    const url = `${process.env.PUBLIC_URL}/images/envelope-reference.jpg`;
+    const url = resolveAssetUrl('/images/envelope-reference.jpg');
     loader.load(url, (tex) => {
       if (!active) {
         tex.dispose();

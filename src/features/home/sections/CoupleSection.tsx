@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Container, Grid, Stack, Typography } from '@mui/material';
-import { COUPLE_PROFILES, SECTION_IDS } from '../../../content';
+import { COUPLE_PROFILES, SECTION_IDS, resolveAssetUrl } from '../../../content';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
 
@@ -64,7 +64,7 @@ export const CoupleSection: React.FC = () => {
                     <Box
                       component="img"
                       loading="lazy"
-                      src={`${process.env.PUBLIC_URL}${groom.photoUrl}`}
+                      src={resolveAssetUrl(groom.photoUrl)}
                       alt={`${groom.name} (${groom.nickname})`}
                       sx={{
                         width: '100%',
@@ -127,7 +127,7 @@ export const CoupleSection: React.FC = () => {
                       <Box
                         component="img"
                         loading="lazy"
-                        src={`${process.env.PUBLIC_URL}${bride.photoUrl}`}
+                        src={resolveAssetUrl(bride.photoUrl)}
                         alt={`${bride.name} (${bride.nickname})`}
                         sx={{
                           width: '100%',

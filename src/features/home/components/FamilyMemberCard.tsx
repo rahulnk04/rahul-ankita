@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
+import { resolveAssetUrl } from '../../../content';
 
 export interface FamilyMemberCardProps {
   name: string;
@@ -87,7 +88,7 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
             <Box
               component="img"
               loading="lazy"
-              src={`${process.env.PUBLIC_URL}${photoUrl}`}
+              src={resolveAssetUrl(photoUrl ?? '')}
               alt={`${name} — ${relationship}`}
               onError={() => setImageFailed(true)}
               sx={{

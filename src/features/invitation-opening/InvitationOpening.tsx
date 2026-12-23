@@ -6,6 +6,7 @@ import {
   COUPLE_PROFILES,
   EXPERIMENTAL_INVITATION_REEL_POC,
   WEDDING_META,
+  resolveAssetUrl,
 } from "../../content";
 import { SceneBoundary } from "../../experience/three/SceneBoundary";
 import { useAudio } from "../../experience/audio/AudioProvider";
@@ -82,7 +83,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
     void loadEnvelopeScene();
     if (typeof Image !== "undefined") {
       const preloadCard = new Image();
-      preloadCard.src = `${process.env.PUBLIC_URL}/images/envelope-reference.jpg`;
+      preloadCard.src = resolveAssetUrl("/images/envelope-reference.jpg");
     }
   }, []);
 

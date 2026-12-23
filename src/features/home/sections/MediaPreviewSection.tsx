@@ -12,6 +12,7 @@ import {
   EXPERIMENTAL_INVITATION_REEL_POC,
   GALLERY_ITEMS,
   SECTION_IDS,
+  resolveAssetUrl,
   type GalleryItem,
 } from "../../../content";
 import { DirectMediaVideo } from "../../social-gallery/DirectMediaVideo";
@@ -101,7 +102,7 @@ export const MediaPreviewSection: React.FC = () => {
                   <Box
                     component="img"
                     loading="lazy"
-                    src={`${process.env.PUBLIC_URL}${item.thumbnailUrl}`}
+                    src={resolveAssetUrl(item.thumbnailUrl ?? '')}
                     alt={item.alt}
                     sx={{
                       width: "100%",
@@ -270,7 +271,7 @@ export const MediaPreviewSection: React.FC = () => {
             >
               <Box
                 component="img"
-                src={`${process.env.PUBLIC_URL}${selectedPhoto.fullUrl}`}
+                src={resolveAssetUrl(selectedPhoto.fullUrl ?? '')}
                 alt={selectedPhoto.alt}
                 sx={{
                   maxWidth: "100%",

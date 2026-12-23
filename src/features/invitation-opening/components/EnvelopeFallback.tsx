@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, ButtonBase, Divider, Stack, Typography } from '@mui/material';
-import { COUPLE_PROFILES, WEDDING_META } from '../../../content';
+import { COUPLE_PROFILES, WEDDING_META, resolveAssetUrl } from '../../../content';
 import type { OpeningStage } from '../scene/EnvelopeScene';
 
 export interface EnvelopeFallbackProps {
@@ -57,7 +57,7 @@ export const EnvelopeFallback: React.FC<EnvelopeFallbackProps> = ({
         {isOpen ? (
           <Box
             component="img"
-            src={`${process.env.PUBLIC_URL}/images/envelope-reference.jpg`}
+            src={resolveAssetUrl('/images/envelope-reference.jpg')}
             alt="Rahul and Ankita wedding invitation card"
             sx={{
               width: '100%',
