@@ -74,12 +74,28 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
 
   useEffect(() => {
     let active = true;
+    let observer: MutationObserver | null = null;
+
+    const checkForIframe = () => {
+      if (!active) return false;
+      const hasIframe = Boolean(containerRef.current?.querySelector('iframe'));
+      if (hasIframe) {
+        setStatus('ready');
+        observer?.disconnect();
+      }
+      return hasIframe;
+    };
+
+    if (containerRef.current && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver(() => {
+        checkForIframe();
+      });
+      observer.observe(containerRef.current, { childList: true, subtree: true });
+    }
+
     const timeoutId = window.setTimeout(() => {
-      if (active) {
-        const hasIframe = Boolean(containerRef.current?.querySelector('iframe'));
-        if (!hasIframe) {
-          setStatus('fallback');
-        }
+      if (active && !checkForIframe()) {
+        setStatus('fallback');
       }
     }, 6500);
 
@@ -87,12 +103,7 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
       .then(() => {
         if (!active) return;
         window.instgrm?.Embeds?.process();
-        // Check shortly after processing whether Instagram rendered an iframe
-        window.setTimeout(() => {
-          if (!active) return;
-          const hasIframe = Boolean(containerRef.current?.querySelector('iframe'));
-          setStatus(hasIframe ? 'ready' : 'fallback');
-        }, 1200);
+        checkForIframe();
       })
       .catch(() => {
         if (active) {
@@ -102,6 +113,7 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
 
     return () => {
       active = false;
+      observer?.disconnect();
       window.clearTimeout(timeoutId);
     };
   }, [url]);
