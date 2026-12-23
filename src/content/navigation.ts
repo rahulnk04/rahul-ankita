@@ -7,6 +7,7 @@ export const SECTION_IDS = {
   celebrations: 'celebrations',
   families: 'families',
   gallery: 'gallery',
+  instagramGallery: 'instagram-gallery',
   memories: 'memories',
   invitation: 'invitation',
 } as const;

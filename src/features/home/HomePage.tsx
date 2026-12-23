@@ -10,6 +10,7 @@ import { ClosingInvitationSection } from "./sections/ClosingInvitationSection";
 import { CoupleSection } from "./sections/CoupleSection";
 import { FamiliesPreviewSection } from "./sections/FamiliesPreviewSection";
 import { HeroSection } from "./sections/HeroSection";
+import { InstagramGallerySection } from "./sections/InstagramGallerySection";
 import { MediaPreviewSection } from "./sections/MediaPreviewSection";
 import { SocialMemoryPreviewSection } from "./sections/SocialMemoryPreviewSection";
 import { StoryPreviewSection } from "./sections/StoryPreviewSection";
@@ -97,6 +98,7 @@ export const HomePage: React.FC = () => {
           <FamiliesPreviewSection />
           <MediaPreviewSection />
           <SocialMemoryPreviewSection />
+          <InstagramGallerySection />
           <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
 
           {/* Floating Quick Links (Insta, Countdown, Venues) */}
