@@ -95,10 +95,10 @@ export const HomePage: React.FC = () => {
           <HeroSection />
           <CoupleSection />
           <StoryPreviewSection />
-          <FamiliesPreviewSection />
           <MediaPreviewSection />
           <SocialMemoryPreviewSection />
           <InstagramGallerySection />
+          <FamiliesPreviewSection />
           <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
 
           {/* Floating Quick Links (Insta, Countdown, Venues) */}
