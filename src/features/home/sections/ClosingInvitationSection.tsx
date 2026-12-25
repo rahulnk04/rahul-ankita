@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import { motion } from 'motion/react';
 import { RotateCcw } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
@@ -138,49 +139,60 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
                     }}
                   >
                     {countdownUnits.map((unit, index) => (
-                      <Stack
+                      <motion.div
                         key={unit.label}
-                        spacing={{ xs: 0.5, md: 0.75 }}
-                        sx={{
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          px: { xs: 0.75, sm: 2, md: 3 },
-                          py: { xs: 0.5, md: 0.75 },
-                          borderRight:
-                            index < countdownUnits.length - 1
-                              ? '1px solid rgba(232, 217, 188, 0.28)'
-                              : 'none',
+                        initial={{ opacity: 0, y: 12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{
+                          duration: 0.55,
+                          delay: index * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
                         }}
                       >
-                        <Typography
-                          component="p"
+                        <Stack
+                          spacing={{ xs: 0.5, md: 0.75 }}
                           sx={{
-                            fontFamily: '"Cormorant Garamond", Georgia, serif',
-                            fontWeight: 500,
-                            fontSize: { xs: '2.35rem', sm: '3rem', md: '4.5rem' },
-                            lineHeight: 1,
-                            color: '#FFF8ED',
-                            fontVariantNumeric: 'tabular-nums lining-nums',
-                            fontFeatureSettings: '"tnum" 1, "lnum" 1',
-                            textShadow: '0 4px 18px rgba(0, 0, 0, 0.55)',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            px: { xs: 0.75, sm: 2, md: 3 },
+                            py: { xs: 0.5, md: 0.75 },
+                            borderRight:
+                              index < countdownUnits.length - 1
+                                ? '1px solid rgba(232, 217, 188, 0.28)'
+                                : 'none',
                           }}
                         >
-                          {String(unit.value).padStart(2, '0')}
-                        </Typography>
-                        <Typography
-                          variant="caption"
-                          sx={{
-                            fontFamily: '"Manrope", sans-serif',
-                            fontWeight: 600,
-                            color: 'champagne.main',
-                            letterSpacing: { xs: '0.14em', md: '0.2em' },
-                            textTransform: 'uppercase',
-                            fontSize: { xs: '0.62rem', sm: '0.7rem', md: '0.75rem' },
-                          }}
-                        >
-                          {unit.label}
-                        </Typography>
-                      </Stack>
+                          <Typography
+                            component="p"
+                            sx={{
+                              fontFamily: '"Cormorant Garamond", Georgia, serif',
+                              fontWeight: 500,
+                              fontSize: { xs: '2.35rem', sm: '3rem', md: '4.5rem' },
+                              lineHeight: 1,
+                              color: '#FFF8ED',
+                              fontVariantNumeric: 'tabular-nums lining-nums',
+                              fontFeatureSettings: '"tnum" 1, "lnum" 1',
+                              textShadow: '0 4px 18px rgba(0, 0, 0, 0.55)',
+                            }}
+                          >
+                            {String(unit.value).padStart(2, '0')}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              fontFamily: '"Manrope", sans-serif',
+                              fontWeight: 600,
+                              color: 'champagne.main',
+                              letterSpacing: { xs: '0.14em', md: '0.2em' },
+                              textTransform: 'uppercase',
+                              fontSize: { xs: '0.62rem', sm: '0.7rem', md: '0.75rem' },
+                            }}
+                          >
+                            {unit.label}
+                          </Typography>
+                        </Stack>
+                      </motion.div>
                     ))}
                   </Box>
                 </Stack>

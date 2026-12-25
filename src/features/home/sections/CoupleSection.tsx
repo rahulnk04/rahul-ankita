@@ -1,14 +1,26 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Box, Container, Grid, Stack, Typography } from '@mui/material';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { COUPLE_PROFILES, SECTION_IDS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
+import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
 
 export const CoupleSection: React.FC = () => {
   const { groom, bride } = COUPLE_PROFILES;
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotionPreference();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const groomMatY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const brideMatY = useTransform(scrollYProgress, [0, 1], [18, -18]);
 
   return (
     <Box
+      ref={sectionRef}
       id={SECTION_IDS.couple}
       component="section"
       aria-label="Meet the Couple"
@@ -38,45 +50,50 @@ export const CoupleSection: React.FC = () => {
           <Grid size={{ xs: 12, md: 6 }}>
             <EditorialReveal>
               <Box sx={{ position: 'relative', pl: { xs: 2, md: 3 }, pb: 3 }}>
-                <Box
+                <motion.div
                   aria-hidden="true"
-                  sx={{
+                  style={{
                     position: 'absolute',
                     left: 0,
                     top: 24,
                     bottom: 0,
                     width: '82%',
-                    bgcolor: '#E9EFE9',
+                    backgroundColor: '#E9EFE9',
                     border: '1px solid rgba(95, 113, 97, 0.25)',
+                    y: prefersReducedMotion ? 0 : groomMatY,
                   }}
                 />
                 {groom.photoUrl ? (
-                  <Box
-                    sx={{
-                      position: 'relative',
-                      zIndex: 1,
-                      p: 1,
-                      bgcolor: 'background.paper',
-                      boxShadow: '0 20px 48px rgba(41, 37, 31, 0.1)',
-                      overflow: 'hidden',
-                    }}
+                  <motion.div
+                    whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                    style={{ position: 'relative', zIndex: 1 }}
                   >
                     <Box
-                      component="img"
-                      loading="lazy"
-                      src={resolveAssetUrl(groom.photoUrl)}
-                      alt={formatCoupleImageAlt(`${groom.name} (${groom.nickname})`)}
                       sx={{
-                        width: '100%',
-                        aspectRatio: '4 / 5',
-                        objectFit: 'cover',
-                        objectPosition: '50% 30%',
-                        display: 'block',
-                        transition: 'transform 600ms ease',
-                        '&:hover': { transform: 'scale(1.02)' },
+                        p: 1,
+                        bgcolor: 'background.paper',
+                        boxShadow: '0 20px 48px rgba(41, 37, 31, 0.1)',
+                        overflow: 'hidden',
                       }}
-                    />
-                  </Box>
+                    >
+                      <Box
+                        component="img"
+                        loading="lazy"
+                        src={resolveAssetUrl(groom.photoUrl)}
+                        alt={formatCoupleImageAlt(`${groom.name} (${groom.nickname})`)}
+                        sx={{
+                          width: '100%',
+                          aspectRatio: '4 / 5',
+                          objectFit: 'cover',
+                          objectPosition: '50% 30%',
+                          display: 'block',
+                          transition: 'transform 600ms ease',
+                          '&:hover': { transform: 'scale(1.02)' },
+                        }}
+                      />
+                    </Box>
+                  </motion.div>
                 ) : null}
               </Box>
               <Stack spacing={1} sx={{ mt: 2.5, pl: { xs: 2, md: 3 } }}>
@@ -101,45 +118,50 @@ export const CoupleSection: React.FC = () => {
             <EditorialReveal delay={0.14}>
               <Box sx={{ pt: { md: 10 } }}>
                 <Box sx={{ position: 'relative', pr: { xs: 2, md: 3 }, pb: 3 }}>
-                  <Box
+                  <motion.div
                     aria-hidden="true"
-                    sx={{
+                    style={{
                       position: 'absolute',
                       right: 0,
                       top: 24,
                       bottom: 0,
                       width: '82%',
-                      bgcolor: 'champagne.light',
+                      backgroundColor: '#F3E9D2',
                       border: '1px solid rgba(170, 122, 50, 0.25)',
+                      y: prefersReducedMotion ? 0 : brideMatY,
                     }}
                   />
                   {bride.photoUrl ? (
-                    <Box
-                      sx={{
-                        position: 'relative',
-                        zIndex: 1,
-                        p: 1,
-                        bgcolor: 'background.paper',
-                        boxShadow: '0 20px 48px rgba(41, 37, 31, 0.1)',
-                        overflow: 'hidden',
-                      }}
+                    <motion.div
+                      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                      style={{ position: 'relative', zIndex: 1 }}
                     >
                       <Box
-                        component="img"
-                        loading="lazy"
-                        src={resolveAssetUrl(bride.photoUrl)}
-                        alt={formatCoupleImageAlt(`${bride.name} (${bride.nickname})`)}
                         sx={{
-                          width: '100%',
-                          aspectRatio: '4 / 5',
-                          objectFit: 'cover',
-                          objectPosition: '50% 22%',
-                          display: 'block',
-                          transition: 'transform 600ms ease',
-                          '&:hover': { transform: 'scale(1.02)' },
+                          p: 1,
+                          bgcolor: 'background.paper',
+                          boxShadow: '0 20px 48px rgba(41, 37, 31, 0.1)',
+                          overflow: 'hidden',
                         }}
-                      />
-                    </Box>
+                      >
+                        <Box
+                          component="img"
+                          loading="lazy"
+                          src={resolveAssetUrl(bride.photoUrl)}
+                          alt={formatCoupleImageAlt(`${bride.name} (${bride.nickname})`)}
+                          sx={{
+                            width: '100%',
+                            aspectRatio: '4 / 5',
+                            objectFit: 'cover',
+                            objectPosition: '50% 22%',
+                            display: 'block',
+                            transition: 'transform 600ms ease',
+                            '&:hover': { transform: 'scale(1.02)' },
+                          }}
+                        />
+                      </Box>
+                    </motion.div>
                   ) : null}
                 </Box>
                 <Stack spacing={1} sx={{ mt: 2.5, pr: { xs: 2, md: 3 } }}>

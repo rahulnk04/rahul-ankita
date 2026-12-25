@@ -5,20 +5,23 @@ export interface EditorialRevealProps {
   children: React.ReactNode;
   delay?: number;
   yOffset?: number;
+  scaleFrom?: number;
 }
 
 /**
  * Restrained editorial reveal wrapper powered by Motion for React.
+ * Uses GPU-composited opacity, translation, and subtle scale without filter blur.
  */
 export const EditorialReveal: React.FC<EditorialRevealProps> = ({
   children,
   delay = 0,
   yOffset = 22,
+  scaleFrom = 0.985,
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: yOffset, scale: scaleFrom }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{
         duration: 0.75,

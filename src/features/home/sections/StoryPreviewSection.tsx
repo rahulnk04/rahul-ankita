@@ -354,23 +354,31 @@ export const StoryPreviewSection: React.FC = () => {
                         zIndex: 2,
                       }}
                     >
-                      <Box
-                        sx={{
-                          width: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          bgcolor: isCompleted ? 'primary.main' : 'background.paper',
-                          color: isCompleted ? '#FFF8ED' : 'primary.dark',
-                          border: '1px solid',
-                          borderColor: 'primary.main',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          boxShadow: '0 6px 18px rgba(41, 37, 31, 0.1)',
-                        }}
+                      <motion.div
+                        initial={prefersReducedMotion ? false : { scale: 0.72, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        whileHover={prefersReducedMotion ? undefined : { scale: 1.1 }}
+                        viewport={{ once: true, amount: 0.5 }}
+                        transition={{ type: 'spring', stiffness: 280, damping: 20 }}
                       >
-                        {meta.icon}
-                      </Box>
+                        <Box
+                          sx={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: '50%',
+                            bgcolor: isCompleted ? 'primary.main' : 'background.paper',
+                            color: isCompleted ? '#FFF8ED' : 'primary.dark',
+                            border: '1px solid',
+                            borderColor: 'primary.main',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 6px 18px rgba(41, 37, 31, 0.1)',
+                          }}
+                        >
+                          {meta.icon}
+                        </Box>
+                      </motion.div>
                     </Box>
 
                     {/* Desktop Right Column + Mobile Single Column */}

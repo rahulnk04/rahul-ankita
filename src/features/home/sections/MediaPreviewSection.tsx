@@ -7,6 +7,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { motion } from "motion/react";
 import { Play, X } from "lucide-react";
 import {
   EXPERIMENTAL_INVITATION_REEL_POC,
@@ -76,67 +77,73 @@ export const MediaPreviewSection: React.FC = () => {
               }}
             >
               <EditorialReveal delay={(index % 3) * 0.08}>
-                <Box
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`View ${item.title} full screen`}
-                  onClick={() => setSelectedPhoto(item)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedPhoto(item);
-                    }
-                  }}
-                  sx={{
-                    position: "relative",
-                    p: 0.75,
-                    bgcolor: "background.paper",
-                    border: "1px solid",
-                    borderColor: "divider",
-                    cursor: "pointer",
-                    overflow: "hidden",
-                    boxShadow: "0 10px 28px rgba(41, 37, 31, 0.06)",
-                    "&:hover img": { transform: "scale(1.03)" },
-                    "&:hover .photo-caption": { opacity: 1 },
-                  }}
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.985 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 24 }}
                 >
                   <Box
-                    component="img"
-                    loading="lazy"
-                    decoding="async"
-                    src={resolveAssetUrl(item.thumbnailUrl ?? '')}
-                    alt={item.alt}
-                    sx={{
-                      width: "100%",
-                      height: "auto",
-                      aspectRatio: index % 2 === 0 ? "4 / 5" : "3 / 4",
-                      objectFit: "cover",
-                      display: "block",
-                      transition: "transform 550ms ease",
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View ${item.title} full screen`}
+                    onClick={() => setSelectedPhoto(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedPhoto(item);
+                      }
                     }}
-                  />
-                  <Box
-                    className="photo-caption"
                     sx={{
-                      position: "absolute",
-                      inset: 6,
-                      background:
-                        "linear-gradient(180deg, rgba(25,22,18,0) 60%, rgba(25,22,18,0.68) 100%)",
-                      display: "flex",
-                      alignItems: "flex-end",
-                      p: 2,
-                      opacity: 0,
-                      transition: "opacity 300ms ease",
+                      position: "relative",
+                      p: 0.75,
+                      bgcolor: "background.paper",
+                      border: "1px solid",
+                      borderColor: "divider",
+                      cursor: "pointer",
+                      overflow: "hidden",
+                      boxShadow: "0 10px 28px rgba(41, 37, 31, 0.06)",
+                      "&:hover img": { transform: "scale(1.03)" },
+                      "&:hover .photo-caption": { opacity: 1 },
                     }}
                   >
-                    <Typography
-                      variant="caption"
-                      sx={{ color: "#FFF8ED", letterSpacing: "0.1em" }}
+                    <Box
+                      component="img"
+                      loading="lazy"
+                      decoding="async"
+                      src={resolveAssetUrl(item.thumbnailUrl ?? '')}
+                      alt={item.alt}
+                      sx={{
+                        width: "100%",
+                        height: "auto",
+                        aspectRatio: index % 2 === 0 ? "4 / 5" : "3 / 4",
+                        objectFit: "cover",
+                        display: "block",
+                        transition: "transform 550ms ease",
+                      }}
+                    />
+                    <Box
+                      className="photo-caption"
+                      sx={{
+                        position: "absolute",
+                        inset: 6,
+                        background:
+                          "linear-gradient(180deg, rgba(25,22,18,0) 60%, rgba(25,22,18,0.68) 100%)",
+                        display: "flex",
+                        alignItems: "flex-end",
+                        p: 2,
+                        opacity: 0,
+                        transition: "opacity 300ms ease",
+                      }}
                     >
-                      {item.title}
-                    </Typography>
+                      <Typography
+                        variant="caption"
+                        sx={{ color: "#FFF8ED", letterSpacing: "0.1em" }}
+                      >
+                        {item.title}
+                      </Typography>
+                    </Box>
                   </Box>
-                </Box>
+                </motion.div>
               </EditorialReveal>
             </Box>
           ))}

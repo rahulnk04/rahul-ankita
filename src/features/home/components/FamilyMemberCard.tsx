@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
+import { motion } from 'motion/react';
 import { resolveAssetUrl } from '../../../content';
 
 export interface FamilyMemberCardProps {
@@ -50,31 +51,35 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
       }}
     >
       {/* Portrait Frame */}
-      <Box
-        sx={{
-          width: '100%',
-          maxWidth: compact ? 168 : '100%',
-          p: prominent ? { xs: 1, md: 1.25 } : compact ? 0.6 : 0.85,
-          bgcolor: '#FFFFFF',
-          border: '1px solid',
-          borderColor: prominent
-            ? 'rgba(170, 122, 50, 0.42)'
-            : 'rgba(170, 122, 50, 0.25)',
-          boxShadow: prominent
-            ? '0 18px 42px rgba(31, 42, 34, 0.1)'
-            : compact
-            ? '0 6px 16px rgba(31, 42, 34, 0.05)'
-            : '0 12px 28px rgba(31, 42, 34, 0.06)',
-          position: 'relative',
-          transition: 'transform 260ms ease, box-shadow 260ms ease',
-          '&:hover': {
-            transform: 'translateY(-3px)',
-            boxShadow: prominent
-              ? '0 22px 48px rgba(31, 42, 34, 0.14)'
-              : '0 16px 34px rgba(31, 42, 34, 0.1)',
-          },
-        }}
+      <motion.div
+        whileHover={{ y: -4, scale: 1.01 }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+        style={{ width: '100%', maxWidth: compact ? 168 : '100%' }}
       >
+        <Box
+          sx={{
+            width: '100%',
+            p: prominent ? { xs: 1, md: 1.25 } : compact ? 0.6 : 0.85,
+            bgcolor: '#FFFFFF',
+            border: '1px solid',
+            borderColor: prominent
+              ? 'rgba(170, 122, 50, 0.42)'
+              : 'rgba(170, 122, 50, 0.25)',
+            boxShadow: prominent
+              ? '0 18px 42px rgba(31, 42, 34, 0.1)'
+              : compact
+              ? '0 6px 16px rgba(31, 42, 34, 0.05)'
+              : '0 12px 28px rgba(31, 42, 34, 0.06)',
+            position: 'relative',
+            transition: 'box-shadow 260ms ease',
+            '&:hover': {
+              boxShadow: prominent
+                ? '0 22px 48px rgba(31, 42, 34, 0.14)'
+                : '0 16px 34px rgba(31, 42, 34, 0.1)',
+            },
+          }}
+        >
         <Box
           sx={{
             position: 'relative',
@@ -185,6 +190,7 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
           )}
         </Box>
       </Box>
+      </motion.div>
 
       {/* Member Name & Relationship */}
       <Stack spacing={compact ? 0.2 : 0.35} sx={{ pt: compact ? 1 : 1.5, px: 0.5, alignItems: 'center' }}>
