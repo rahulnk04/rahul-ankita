@@ -23,6 +23,8 @@ export const StationeryBackdrop: React.FC = () => {
         component="img"
         src={resolveAssetUrl("/images/envelope-background.jpg")}
         alt=""
+        fetchPriority="high"
+        decoding="async"
         sx={{
           position: "absolute",
           inset: 0,

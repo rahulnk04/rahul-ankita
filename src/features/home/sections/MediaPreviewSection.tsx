@@ -102,6 +102,7 @@ export const MediaPreviewSection: React.FC = () => {
                   <Box
                     component="img"
                     loading="lazy"
+                    decoding="async"
                     src={resolveAssetUrl(item.thumbnailUrl ?? '')}
                     alt={item.alt}
                     sx={{

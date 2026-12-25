@@ -57,6 +57,7 @@ export const CeremonyArtwork: React.FC<CeremonyArtworkProps> = ({
       <Box
         component="img"
         loading="lazy"
+        decoding="async"
         src={resolveAssetUrl(artwork.src)}
         alt={subtitle ? `${artwork.alt} — ${subtitle}` : artwork.alt}
         sx={{

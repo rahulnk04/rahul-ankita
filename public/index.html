@@ -14,17 +14,18 @@
         background-color: var(--page-background);
       }
     </style>
+    <meta name="robots" content="index, follow" />
     <meta
       name="description"
       content="Together with our families — celebrate the wedding of Rahul (Lucky) & Ankita (Pooja) on 29 January 2027 in Odisha, India."
     />
-    <link rel="canonical" href="https://rahul-ankita.netlify.app/" />
+    <link rel="canonical" href="https://rahul-ankita-ten.vercel.app/" />
 
     <!-- Open Graph / WhatsApp / Facebook / iMessage Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rahul &amp; Ankita — Wedding" />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:url" content="https://rahul-ankita.netlify.app/" />
+    <meta property="og:url" content="https://rahul-ankita-ten.vercel.app/" />
     <meta property="og:title" content="Rahul (Lucky) &amp; Ankita (Pooja) — Wedding Invitation" />
     <meta
       property="og:description"
@@ -46,6 +47,14 @@
     />
     <meta name="twitter:image" content="https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/og-preview.jpg" />
     <meta name="twitter:image:alt" content="Rahul and Ankita wedding invitation portrait" />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
+    <link
+      rel="preload"
+      as="image"
+      href="https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/envelope-background.jpg"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -68,6 +77,34 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Rahul &amp; Ankita — Wedding</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Wedding of Rahul (Lucky) & Ankita (Pooja)",
+        "startDate": "2027-01-29T19:00:00+05:30",
+        "endDate": "2027-01-31T23:00:00+05:30",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+          "@type": "Place",
+          "name": "Sindoor Convention & Residency",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "NH316, Plot No. 1122/225, Cuttack-Puri Bypass Road",
+            "addressLocality": "Bhubaneswar",
+            "addressRegion": "Odisha",
+            "postalCode": "751002",
+            "addressCountry": "IN"
+          }
+        },
+        "image": [
+          "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/og-preview.jpg"
+        ],
+        "description": "Together with our families, celebrate the wedding of Rahul (Lucky) & Ankita (Pooja) on 29 January 2027 in Odisha, India.",
+        "url": "https://rahul-ankita-ten.vercel.app/"
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

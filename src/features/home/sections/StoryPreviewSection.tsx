@@ -177,6 +177,7 @@ export const StoryPreviewSection: React.FC = () => {
                     <Box
                       component="img"
                       loading="lazy"
+                      decoding="async"
                       src={resolveAssetUrl('/images/dhfuluhe8yj/slide-6.jpg')}
                       alt="Rahul and Ankita Engagement Milestone"
                       sx={{

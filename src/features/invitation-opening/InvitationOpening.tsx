@@ -78,13 +78,28 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
     };
   }, []);
 
-  // Preload 3D scene chunk and invitation card image on initial landing mount.
+  // Preload 3D scene chunk and invitation card image during browser idle time
+  // so they never compete with the initial LCP landing image & fonts.
   useEffect(() => {
-    void loadEnvelopeScene();
-    if (typeof Image !== "undefined") {
-      const preloadCard = new Image();
-      preloadCard.src = resolveAssetUrl("/images/envelope-reference.jpg");
+    const preloadAssets = () => {
+      void loadEnvelopeScene();
+      if (typeof Image !== "undefined") {
+        const preloadCard = new Image();
+        preloadCard.src = resolveAssetUrl("/images/envelope-reference.jpg");
+      }
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === "function") {
+      const idleId = win.requestIdleCallback(preloadAssets, { timeout: 1500 });
+      return () => win.cancelIdleCallback?.(idleId);
     }
+    const timer = window.setTimeout(preloadAssets, 900);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleActivate = useCallback(() => {

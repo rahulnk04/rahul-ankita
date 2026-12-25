@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Button, Container, Stack, Typography } from '@mui/material';
 import { ArrowLeft } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
@@ -16,7 +16,16 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
   title,
   subtitle,
   actions,
-}) => (
+}) => {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${title} | Rahul & Ankita — Wedding`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [title]);
+
+  return (
   <Container maxWidth="md" sx={{ py: { xs: 10, md: 14 }, textAlign: 'center' }}>
     <Stack spacing={2.5} sx={{ alignItems: 'center' }}>
       <Typography variant="overline" color="primary.main">
@@ -41,7 +50,8 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
       </Button>
     </Stack>
   </Container>
-);
+  );
+};
 
 export const InviteSelectorPage: React.FC = () => (
   <InvitationShell

@@ -88,6 +88,7 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
             <Box
               component="img"
               loading="lazy"
+              decoding="async"
               src={resolveAssetUrl(photoUrl ?? '')}
               alt={`${name} — ${relationship}`}
               onError={() => setImageFailed(true)}

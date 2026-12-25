@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Box } from "@mui/material";
 import { AnimatePresence } from "motion/react";
 import { StickyNavbar } from "../../components/navigation/StickyNavbar";
@@ -6,14 +6,35 @@ import { useAudio } from "../../experience/audio/AudioProvider";
 import { InvitationOpening } from "../invitation-opening/InvitationOpening";
 import { MusicControl } from "../music/MusicControl";
 import { QuickLinksFab } from "./components/QuickLinksFab";
-import { ClosingInvitationSection } from "./sections/ClosingInvitationSection";
 import { CoupleSection } from "./sections/CoupleSection";
-import { FamiliesPreviewSection } from "./sections/FamiliesPreviewSection";
 import { HeroSection } from "./sections/HeroSection";
-import { InstagramGallerySection } from "./sections/InstagramGallerySection";
-import { MediaPreviewSection } from "./sections/MediaPreviewSection";
-import { SocialMemoryPreviewSection } from "./sections/SocialMemoryPreviewSection";
-import { StoryPreviewSection } from "./sections/StoryPreviewSection";
+
+const StoryPreviewSection = lazy(() =>
+  import("./sections/StoryPreviewSection").then((m) => ({ default: m.StoryPreviewSection })),
+);
+const MediaPreviewSection = lazy(() =>
+  import("./sections/MediaPreviewSection").then((m) => ({ default: m.MediaPreviewSection })),
+);
+const SocialMemoryPreviewSection = lazy(() =>
+  import("./sections/SocialMemoryPreviewSection").then((m) => ({
+    default: m.SocialMemoryPreviewSection,
+  })),
+);
+const InstagramGallerySection = lazy(() =>
+  import("./sections/InstagramGallerySection").then((m) => ({
+    default: m.InstagramGallerySection,
+  })),
+);
+const FamiliesPreviewSection = lazy(() =>
+  import("./sections/FamiliesPreviewSection").then((m) => ({
+    default: m.FamiliesPreviewSection,
+  })),
+);
+const ClosingInvitationSection = lazy(() =>
+  import("./sections/ClosingInvitationSection").then((m) => ({
+    default: m.ClosingInvitationSection,
+  })),
+);
 
 // In-memory flag resets on every fresh browser page load/reload of `/`
 // while preserving normal client-side navigation without replaying the intro.
@@ -94,12 +115,14 @@ export const HomePage: React.FC = () => {
 
           <HeroSection />
           <CoupleSection />
-          <StoryPreviewSection />
-          <MediaPreviewSection />
-          <SocialMemoryPreviewSection />
-          <InstagramGallerySection />
-          <FamiliesPreviewSection />
-          <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
+          <Suspense fallback={null}>
+            <StoryPreviewSection />
+            <MediaPreviewSection />
+            <SocialMemoryPreviewSection />
+            <InstagramGallerySection />
+            <FamiliesPreviewSection />
+            <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
+          </Suspense>
 
           {/* Floating Quick Links (Insta, Countdown, Venues) */}
           <QuickLinksFab />
