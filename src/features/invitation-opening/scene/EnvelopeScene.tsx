@@ -71,7 +71,7 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
   useEffect(() => {
     let active = true;
     const loader = new THREE.TextureLoader();
-    const url = resolveAssetUrl('/images/envelope-reference.jpg');
+    const url = resolveAssetUrl('/images/envelope-reference.webp');
     loader.load(url, (tex) => {
       if (!active) {
         tex.dispose();

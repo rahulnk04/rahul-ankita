@@ -4,7 +4,7 @@ import { formatCoupleImageAlt, resolveAssetUrl } from "../../../content";
 
 /**
  * Full-viewport background layer using the local Slide 3 photograph
- * (`public/images/envelope-background.jpg`) behind the transparent 3D envelope canvas.
+ * (`public/images/envelope-background.webp`) behind the transparent 3D envelope canvas.
  */
 export const StationeryBackdrop: React.FC = () => {
   return (
@@ -21,7 +21,7 @@ export const StationeryBackdrop: React.FC = () => {
     >
       <Box
         component="img"
-        src={resolveAssetUrl("/images/envelope-background.jpg")}
+        src={resolveAssetUrl("/images/envelope-background.webp")}
         alt={formatCoupleImageAlt("Rahul and Ankita wedding invitation backdrop")}
         fetchPriority="high"
         decoding="async"

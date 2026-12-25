@@ -85,7 +85,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
       void loadEnvelopeScene();
       if (typeof Image !== "undefined") {
         const preloadCard = new Image();
-        preloadCard.src = resolveAssetUrl("/images/envelope-reference.jpg");
+        preloadCard.src = resolveAssetUrl("/images/envelope-reference.webp");
       }
     };
 

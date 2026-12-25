@@ -178,7 +178,7 @@ export const StoryPreviewSection: React.FC = () => {
                       component="img"
                       loading="lazy"
                       decoding="async"
-                      src={resolveAssetUrl('/images/dhfuluhe8yj/slide-6.jpg')}
+                      src={resolveAssetUrl('/images/dhfuluhe8yj/slide-6.webp')}
                       alt={formatCoupleImageAlt('Rahul and Ankita Engagement Milestone')}
                       sx={{
                         width: '100%',

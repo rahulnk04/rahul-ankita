@@ -9,19 +9,19 @@ export interface CeremonyArtworkProps {
 
 const EVENT_ARTWORK_MAP: Record<string, { src: string; alt: string }> = {
   'groom-haldi-mehendi': {
-    src: '/images/events/groom-haldi.png',
+    src: '/images/events/groom-haldi.webp',
     alt: "Rahul (Lucky) Haldi and Mehendi Ceremony",
   },
   'bride-haldi-mehendi': {
-    src: '/images/events/bride-haldi-mehendi.png',
+    src: '/images/events/bride-haldi-mehendi.webp',
     alt: "Ankita (Pooja) Haldi and Mehendi Ceremony",
   },
   wedding: {
-    src: '/images/events/wedding-ceremony.png',
+    src: '/images/events/wedding-ceremony.webp',
     alt: "Wedding Ceremony of Ankita and Rahul",
   },
   reception: {
-    src: '/images/events/reception.png',
+    src: '/images/events/reception.webp',
     alt: "Wedding Reception of Ankita and Rahul",
   },
 };
