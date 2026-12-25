@@ -6,6 +6,7 @@ import {
   HERO_MEDIA,
   SECTION_IDS,
   WEDDING_META,
+  formatCoupleImageAlt,
   resolveAssetUrl,
 } from "../../../content";
 import { useScrollController } from "../../../experience/scroll/ScrollProvider";
@@ -89,7 +90,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
       <Box
         component="img"
         src={resolveAssetUrl(HERO_MEDIA.backdropUrl)}
-        alt="Rahul and Ankita in the forest"
+        alt={formatCoupleImageAlt("Rahul and Ankita in the forest")}
         sx={{
           position: "absolute",
           inset: 0,
@@ -294,7 +295,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                 <Box
                   component="img"
                   src={resolveAssetUrl(HERO_MEDIA.portraitUrl)}
-                  alt="Rahul and Ankita pre-wedding portrait"
+                  alt={formatCoupleImageAlt("Rahul and Ankita pre-wedding portrait")}
                   sx={{
                     width: "100%",
                     aspectRatio: "4 / 5",

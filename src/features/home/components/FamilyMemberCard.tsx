@@ -90,7 +90,7 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
               loading="lazy"
               decoding="async"
               src={resolveAssetUrl(photoUrl ?? '')}
-              alt={`${name} — ${relationship}`}
+              alt={name}
               onError={() => setImageFailed(true)}
               sx={{
                 width: '100%',

@@ -4,6 +4,7 @@ import type {
   GalleryItem,
   SocialMediaItem,
 } from "./types";
+import { formatCoupleImageAlt } from "./seo";
 
 export const ASSETS_BASE_URL =
   "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main";
@@ -97,7 +98,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Sunlit Forest Path",
     thumbnailUrl: "/images/dhivsejk70/slide-1.jpg",
     fullUrl: "/images/dhivsejk70/slide-1.jpg",
-    alt: "Rahul and Ankita holding hands on a sunlit forest path",
+    alt: formatCoupleImageAlt("Rahul and Ankita holding hands on a sunlit forest path"),
     isPending: false,
   },
   {
@@ -106,7 +107,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "By the Waterfall",
     thumbnailUrl: "/images/dhfuluhe8yj/slide-6.jpg",
     fullUrl: "/images/dhfuluhe8yj/slide-6.jpg",
-    alt: "Rahul and Ankita together beside a waterfall",
+    alt: formatCoupleImageAlt("Rahul and Ankita together beside a waterfall"),
     isPending: false,
   },
   {
@@ -115,7 +116,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Paper Planes & Promises",
     thumbnailUrl: "/images/dhhdhyoe4fz/slide-4.jpg",
     fullUrl: "/images/dhhdhyoe4fz/slide-4.jpg",
-    alt: "Rahul and Ankita with paper airplanes on a tree-lined road",
+    alt: formatCoupleImageAlt("Rahul and Ankita with paper airplanes on a tree-lined road"),
     isPending: false,
   },
   {
@@ -124,7 +125,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Magical Souls",
     thumbnailUrl: "/images/dhfuluhe8yj/slide-2.jpg",
     fullUrl: "/images/dhfuluhe8yj/slide-2.jpg",
-    alt: "Rahul and Ankita waterfall editorial spread",
+    alt: formatCoupleImageAlt("Rahul and Ankita waterfall editorial spread"),
     isPending: false,
   },
   {
@@ -133,7 +134,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Timeless Moments",
     thumbnailUrl: "/images/dhfuluhe8yj/slide-4.jpg",
     fullUrl: "/images/dhfuluhe8yj/slide-4.jpg",
-    alt: "Rahul and Ankita monochrome and color waterfall diptych",
+    alt: formatCoupleImageAlt("Rahul and Ankita monochrome and color waterfall diptych"),
     isPending: false,
   },
   {
@@ -142,14 +143,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Always Choose You",
     thumbnailUrl: "/images/dhfuluhe8yj/slide-5.jpg",
     fullUrl: "/images/dhfuluhe8yj/slide-5.jpg",
-    alt: "Rahul and Ankita looking toward the waterfall",
+    alt: formatCoupleImageAlt("Rahul and Ankita looking toward the waterfall"),
     isPending: false,
   },
   {
     id: "engagement-pending",
     category: "engagement",
     title: "Engagement Collection (10 December 2026)",
-    alt: "Engagement photographs pending upload",
+    alt: formatCoupleImageAlt("Engagement photographs pending upload"),
     isPending: true,
   },
   {

@@ -8,3 +8,4 @@ export * from './families';
 export * from './invitations';
 export * from './media';
 export * from './navigation';
+export * from './seo';

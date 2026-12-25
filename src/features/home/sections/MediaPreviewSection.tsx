@@ -12,6 +12,7 @@ import {
   EXPERIMENTAL_INVITATION_REEL_POC,
   GALLERY_ITEMS,
   SECTION_IDS,
+  formatCoupleImageAlt,
   resolveAssetUrl,
   type GalleryItem,
 } from "../../../content";
@@ -173,7 +174,7 @@ export const MediaPreviewSection: React.FC = () => {
                 component="img"
                 loading="lazy"
                 src={EXPERIMENTAL_INVITATION_REEL_POC.posterUrl}
-                alt="Wedding Film Highlights Preview"
+                alt={formatCoupleImageAlt("Wedding Film Highlights Preview")}
                 sx={{
                   position: "absolute",
                   inset: 0,

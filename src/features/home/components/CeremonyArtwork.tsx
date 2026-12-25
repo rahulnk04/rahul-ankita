@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '@mui/material';
-import { resolveAssetUrl } from '../../../content';
+import { formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
 
 export interface CeremonyArtworkProps {
   eventId: string;
@@ -59,7 +59,7 @@ export const CeremonyArtwork: React.FC<CeremonyArtworkProps> = ({
         loading="lazy"
         decoding="async"
         src={resolveAssetUrl(artwork.src)}
-        alt={subtitle ? `${artwork.alt} — ${subtitle}` : artwork.alt}
+        alt={formatCoupleImageAlt(subtitle ? `${artwork.alt} — ${subtitle}` : artwork.alt)}
         sx={{
           width: '100%',
           height: 'auto',

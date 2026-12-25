@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Calendar, Crown, ExternalLink, Heart, MapPin, MessageCircle, Sparkles, Sun, Wine } from 'lucide-react';
-import { INVITATION_REEL_URL, SECTION_IDS, VENUES, WEDDING_EVENTS, resolveAssetUrl } from '../../../content';
+import { INVITATION_REEL_URL, SECTION_IDS, VENUES, WEDDING_EVENTS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
 import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { CeremonyArtwork } from '../components/CeremonyArtwork';
@@ -179,7 +179,7 @@ export const StoryPreviewSection: React.FC = () => {
                       loading="lazy"
                       decoding="async"
                       src={resolveAssetUrl('/images/dhfuluhe8yj/slide-6.jpg')}
-                      alt="Rahul and Ankita Engagement Milestone"
+                      alt={formatCoupleImageAlt('Rahul and Ankita Engagement Milestone')}
                       sx={{
                         width: '100%',
                         height: 'auto',

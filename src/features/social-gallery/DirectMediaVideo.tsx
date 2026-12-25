@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { AlertCircle, ExternalLink, Play, Volume2, VolumeX } from 'lucide-react';
 import { useAudio } from '../../experience/audio/AudioProvider';
+import { formatCoupleImageAlt } from '../../content';
 
 export interface DirectMediaVideoProps {
   videoUrl?: string;
@@ -184,7 +185,7 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
               <Box
                 component="img"
                 src={posterUrl}
-                alt={title}
+                alt={formatCoupleImageAlt(title)}
                 sx={{
                   position: 'absolute',
                   inset: 0,

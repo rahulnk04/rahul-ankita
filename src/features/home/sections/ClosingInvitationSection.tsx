@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { RotateCcw } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META, resolveAssetUrl } from '../../../content';
+import { HERO_MEDIA, ROUTES, SECTION_IDS, WEDDING_META, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
 import { useScrollController } from '../../../experience/scroll/ScrollProvider';
 import { useCountdown } from '../../../hooks/useCountdown';
 import { EditorialReveal } from '../components/EditorialReveal';
@@ -43,7 +43,7 @@ export const ClosingInvitationSection: React.FC<ClosingInvitationSectionProps> =
         component="img"
         loading="lazy"
         src={resolveAssetUrl(HERO_MEDIA.closingBackdropUrl)}
-        alt=""
+        alt={formatCoupleImageAlt('Rahul and Ankita Closing Portrait Backdrop')}
         aria-hidden="true"
         sx={{
           position: 'absolute',

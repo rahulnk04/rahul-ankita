@@ -5,6 +5,7 @@ import {
   EXPERIMENTAL_INVITATION_REEL_POC,
   SECTION_IDS,
   SOCIAL_MEDIA_ITEMS,
+  formatCoupleImageAlt,
 } from '../../../content';
 import { useScrollController } from '../../../experience/scroll/ScrollProvider';
 import { BotanicalDivider } from '../components/BotanicalDivider';
@@ -64,7 +65,7 @@ export const SocialMemoryPreviewSection: React.FC = () => {
         <Box
           component="img"
           src={EXPERIMENTAL_INVITATION_REEL_POC.posterUrl}
-          alt=""
+          alt={formatCoupleImageAlt('Rahul and Ankita Wedding Film Backdrop')}
           aria-hidden="true"
           sx={{
             position: 'absolute',
