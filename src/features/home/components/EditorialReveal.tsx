@@ -6,6 +6,7 @@ export interface EditorialRevealProps {
   delay?: number;
   yOffset?: number;
   scaleFrom?: number;
+  fullHeight?: boolean;
 }
 
 /**
@@ -17,6 +18,7 @@ export const EditorialReveal: React.FC<EditorialRevealProps> = ({
   delay = 0,
   yOffset = 22,
   scaleFrom = 0.985,
+  fullHeight = false,
 }) => {
   return (
     <motion.div
@@ -28,6 +30,7 @@ export const EditorialReveal: React.FC<EditorialRevealProps> = ({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
+      style={fullHeight ? { height: '100%' } : undefined}
     >
       {children}
     </motion.div>

@@ -12,6 +12,9 @@ import { HeroSection } from "./sections/HeroSection";
 const StoryPreviewSection = lazy(() =>
   import("./sections/StoryPreviewSection").then((m) => ({ default: m.StoryPreviewSection })),
 );
+const VenuesSection = lazy(() =>
+  import("./sections/VenuesSection").then((m) => ({ default: m.VenuesSection })),
+);
 const MediaPreviewSection = lazy(() =>
   import("./sections/MediaPreviewSection").then((m) => ({ default: m.MediaPreviewSection })),
 );
@@ -117,6 +120,7 @@ export const HomePage: React.FC = () => {
           <CoupleSection />
           <Suspense fallback={null}>
             <StoryPreviewSection />
+            <VenuesSection />
             <MediaPreviewSection />
             <SocialMemoryPreviewSection />
             <InstagramGallerySection />

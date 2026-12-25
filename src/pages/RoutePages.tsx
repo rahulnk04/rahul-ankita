@@ -2,7 +2,11 @@ import React, { useEffect } from 'react';
 import { Button, Container, Stack, Typography } from '@mui/material';
 import { ArrowLeft } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { INVITATION_JOURNEYS, ROUTES, WEDDING_META } from '../content';
+import { ROUTES, WEDDING_META } from '../content';
+import { SideInvitationPage } from '../features/invitation/SideInvitationPage';
+
+export const GroomInvitePage: React.FC = () => <SideInvitationPage side="groom" />;
+export const BrideInvitePage: React.FC = () => <SideInvitationPage side="bride" />;
 
 interface InvitationShellProps {
   eyebrow: string;
@@ -76,22 +80,6 @@ export const InviteSelectorPage: React.FC = () => (
         </Button>
       </Stack>
     }
-  />
-);
-
-export const GroomInvitePage: React.FC = () => (
-  <InvitationShell
-    eyebrow={INVITATION_JOURNEYS.groom.eyebrow}
-    title={INVITATION_JOURNEYS.groom.headline}
-    subtitle={INVITATION_JOURNEYS.groom.subheadline}
-  />
-);
-
-export const BrideInvitePage: React.FC = () => (
-  <InvitationShell
-    eyebrow={INVITATION_JOURNEYS.bride.eyebrow}
-    title={INVITATION_JOURNEYS.bride.headline}
-    subtitle={INVITATION_JOURNEYS.bride.subheadline}
   />
 );
 

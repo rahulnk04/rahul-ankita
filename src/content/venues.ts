@@ -10,8 +10,7 @@ export const VENUES: Record<string, Venue> = {
       lat: 20.76075963463963,
       lng: 86.38698903160424,
     },
-    googleMapsUrl:
-      "https://www.google.com/maps?q=20.76075963463963,86.38698903160424",
+    googleMapsUrl: 'https://maps.app.goo.gl/Kdq5Du8tMo3CAurD6',
     isResidential: false,
     isPublicAddressApproved: true,
   },
@@ -25,25 +24,23 @@ export const VENUES: Record<string, Venue> = {
       lat: 20.256683969569668,
       lng: 85.86692868446923,
     },
-    googleMapsUrl: "https://share.google/TAg0csUUlpahqOAFt",
+    googleMapsUrl: 'https://maps.app.goo.gl/mKj6zDcRY2pmU6mi7',
     facebookUrl: "https://www.facebook.com/sindoorconvention/",
     isResidential: false,
     isPublicAddressApproved: true,
   },
   "groom-haldi-venue": {
     id: "groom-haldi-venue",
-    name: "Groom's Residence",
+    name: "Parbati Palace",
     areaLabel: "Bomikhal, Bhubaneswar, Odisha",
+    publicAddress: "Parbati Palace, Bomikhal, Bhubaneswar, Odisha",
     isResidential: true,
-    isPublicAddressApproved: false,
+    isPublicAddressApproved: true,
     coordinates: {
       lat: 20.283029417019247,
       lng: 85.85519987116437,
     },
-    googleMapsUrl:
-      "https://www.google.com/maps/place/Parbati+Palace/@20.2828684,85.8552106,17z/data=!3m1!4b1!4m6!3m5!1s0x3a190b00002d353b:0x3c6d0a0dd5a1f0de!8m2!3d20.2828684!4d85.8552106!16s%2Fg%2F11x_gc773f?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-    privacyNote:
-      "Exact residential address and coordinates are withheld pending explicit family approval.",
+    googleMapsUrl: "https://maps.app.goo.gl/Adf2rDH15KJuhc7X7",
   },
   "bride-haldi-venue": {
     id: "bride-haldi-venue",
