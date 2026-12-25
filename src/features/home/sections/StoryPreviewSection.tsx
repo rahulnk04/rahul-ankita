@@ -2,12 +2,13 @@ import React, { useRef } from 'react';
 import { Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Calendar, Crown, ExternalLink, Heart, MapPin, MessageCircle, Sparkles, Sun, Wine } from 'lucide-react';
-import { INVITATION_REEL_URL, SECTION_IDS, VENUES, WEDDING_EVENTS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
+import { HERO_MEDIA, INVITATION_REEL_URL, SECTION_IDS, VENUES, WEDDING_EVENTS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
 import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { CeremonyArtwork } from '../components/CeremonyArtwork';
 import { EditorialReveal } from '../components/EditorialReveal';
 import { EventCountdown } from '../components/EventCountdown';
+import { SectionBackdrop } from '../components/SectionBackdrop';
 
 const MILESTONE_META: Record<
   string,
@@ -66,6 +67,7 @@ export const StoryPreviewSection: React.FC = () => {
       component="section"
       aria-label="Our Journey to Forever Timeline"
       sx={{
+        position: 'relative',
         scrollMarginTop: { xs: '72px', md: '84px' },
         py: { xs: 7, md: 10 },
         bgcolor: 'background.paper',
@@ -74,7 +76,8 @@ export const StoryPreviewSection: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      <Container maxWidth="lg">
+      <SectionBackdrop imageUrl={HERO_MEDIA.storyPrimaryUrl} opacity={0.22} />
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 7 } }}>
             <Typography variant="decorative" color="primary.main">

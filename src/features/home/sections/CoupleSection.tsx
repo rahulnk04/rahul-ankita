@@ -1,10 +1,11 @@
 import React, { useRef } from 'react';
 import { Box, Container, Grid, Stack, Typography } from '@mui/material';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { COUPLE_PROFILES, SECTION_IDS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
+import { COUPLE_PROFILES, HERO_MEDIA, SECTION_IDS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
 import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
+import { SectionBackdrop } from '../components/SectionBackdrop';
 
 export const CoupleSection: React.FC = () => {
   const { groom, bride } = COUPLE_PROFILES;
@@ -25,13 +26,16 @@ export const CoupleSection: React.FC = () => {
       component="section"
       aria-label="Meet the Couple"
       sx={{
+        position: 'relative',
+        overflow: 'hidden',
         py: { xs: 9, md: 14 },
         bgcolor: 'background.default',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <Container maxWidth="lg">
+      <SectionBackdrop imageUrl={HERO_MEDIA.storySecondaryUrl} opacity={0.24} />
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 9 } }}>
             <Typography variant="decorative" color="primary.main">

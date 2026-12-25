@@ -20,6 +20,7 @@ import {
 import { DirectMediaVideo } from "../../social-gallery/DirectMediaVideo";
 import { BotanicalDivider } from "../components/BotanicalDivider";
 import { EditorialReveal } from "../components/EditorialReveal";
+import { SectionBackdrop } from "../components/SectionBackdrop";
 
 export const MediaPreviewSection: React.FC = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
@@ -35,13 +36,16 @@ export const MediaPreviewSection: React.FC = () => {
       component="section"
       aria-label="Gallery and Film Preview"
       sx={{
+        position: "relative",
+        overflow: "hidden",
         py: { xs: 9, md: 14 },
         bgcolor: "background.default",
         borderBottom: "1px solid",
         borderColor: "divider",
       }}
     >
-      <Container maxWidth="lg">
+      <SectionBackdrop imageUrl="/images/envelope-background.webp" opacity={0.24} />
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1}

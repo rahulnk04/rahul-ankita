@@ -9,6 +9,7 @@ import {
 import {
   BRIDE_FAMILY,
   GROOM_FAMILY,
+  HERO_MEDIA,
   SECTION_IDS,
   type FamilyDirectory,
   type FamilyMember,
@@ -16,6 +17,7 @@ import {
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
 import { FamilyMemberCard } from '../components/FamilyMemberCard';
+import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface MemberGroupProps {
   title: string;
@@ -294,27 +296,34 @@ export const FamiliesPreviewSection: React.FC = () => {
     <Box
       id={SECTION_IDS.families}
       aria-label="Families Album"
-      sx={{ scrollMarginTop: { xs: '64px', md: '72px' } }}
+      sx={{
+        position: 'relative',
+        overflow: 'hidden',
+        scrollMarginTop: { xs: '64px', md: '72px' },
+      }}
     >
-      {/* 1. Rahul's Family — Groom's Side */}
-      <FamilySideBlock
-        directory={GROOM_FAMILY}
-        eyebrow="Groom's Side"
-        heading="Rahul's Family"
-        locationLabel="Bhubaneswar, Odisha"
-        bgcolor="#F8F5EF"
-        dividerTone="gold"
-      />
+      <SectionBackdrop imageUrl={HERO_MEDIA.familiesAccentUrl} opacity={0.22} />
+      <Box sx={{ position: 'relative', zIndex: 1 }}>
+        {/* 1. Rahul's Family — Groom's Side */}
+        <FamilySideBlock
+          directory={GROOM_FAMILY}
+          eyebrow="Groom's Side"
+          heading="Rahul's Family"
+          locationLabel="Bhubaneswar, Odisha"
+          bgcolor="rgba(248, 245, 239, 0.55)"
+          dividerTone="gold"
+        />
 
-      {/* 2. Ankita's Family — Bride's Side */}
-      <FamilySideBlock
-        directory={BRIDE_FAMILY}
-        eyebrow="Bride's Side"
-        heading="Ankita's Family"
-        locationLabel="Jajpur, Odisha"
-        bgcolor="#F2F5F1"
-        dividerTone="sage"
-      />
+        {/* 2. Ankita's Family — Bride's Side */}
+        <FamilySideBlock
+          directory={BRIDE_FAMILY}
+          eyebrow="Bride's Side"
+          heading="Ankita's Family"
+          locationLabel="Jajpur, Odisha"
+          bgcolor="rgba(242, 245, 241, 0.55)"
+          dividerTone="sage"
+        />
+      </Box>
     </Box>
   );
 };

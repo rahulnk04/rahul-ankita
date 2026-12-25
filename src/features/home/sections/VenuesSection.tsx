@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import {
+  HERO_MEDIA,
   SECTION_IDS,
   VENUES,
   WEDDING_EVENTS,
@@ -24,6 +25,7 @@ import {
 } from '../../../content';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
+import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface VenueScheduleItem {
   label: string;
@@ -815,6 +817,8 @@ export const VenuesSection: React.FC = () => {
       component="section"
       aria-label="Wedding Venues and Directions"
       sx={{
+        position: 'relative',
+        overflow: 'hidden',
         scrollMarginTop: { xs: '72px', md: '84px' },
         py: { xs: 9, md: 14 },
         bgcolor: 'background.default',
@@ -822,7 +826,8 @@ export const VenuesSection: React.FC = () => {
         borderColor: 'divider',
       }}
     >
-      <Container maxWidth="lg">
+      <SectionBackdrop imageUrl={HERO_MEDIA.celebrationsBackdropUrl} opacity={0.24} />
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1}

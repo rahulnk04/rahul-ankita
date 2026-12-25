@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Button, Container, Stack, Typography } from '@mui/material';
+import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { ArrowLeft } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
-import { ROUTES, WEDDING_META } from '../content';
+import { ROUTES, WEDDING_META, resolveAssetUrl } from '../content';
 import { SideInvitationPage } from '../features/invitation/SideInvitationPage';
 
 export const GroomInvitePage: React.FC = () => <SideInvitationPage side="groom" />;
@@ -38,30 +38,80 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
   }, [title, subtitle]);
 
   return (
-  <Container maxWidth="md" sx={{ py: { xs: 10, md: 14 }, textAlign: 'center' }}>
-    <Stack spacing={2.5} sx={{ alignItems: 'center' }}>
-      <Typography variant="overline" color="primary.main">
-        {eyebrow}
-      </Typography>
-      <Typography variant="h2" component="h1">
-        {title}
-      </Typography>
-      <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560 }}>
-        {subtitle}
-      </Typography>
-      {actions}
-      <Button
-        component={RouterLink}
-        to={ROUTES.home}
-        variant="text"
-        color="primary"
-        startIcon={<ArrowLeft size={15} />}
-        sx={{ mt: 2 }}
-      >
-        Back to Wedding Celebration
-      </Button>
-    </Stack>
-  </Container>
+    <Box
+      sx={{
+        position: 'relative',
+        minHeight: '100vh',
+        bgcolor: '#1F2A22',
+        display: 'flex',
+        alignItems: 'center',
+        py: { xs: 8, md: 12 },
+      }}
+    >
+      <Box
+        component="img"
+        src={resolveAssetUrl('/images/envelope-background.webp')}
+        alt=""
+        aria-hidden="true"
+        sx={{
+          position: 'fixed',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: '50% 35%',
+          opacity: 0.42,
+          pointerEvents: 'none',
+        }}
+      />
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: 'fixed',
+          inset: 0,
+          background:
+            'radial-gradient(circle at 50% 35%, rgba(31, 42, 34, 0.38) 0%, rgba(20, 29, 23, 0.8) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+      <Container maxWidth="sm" sx={{ position: 'relative', zIndex: 1 }}>
+        <Box
+          sx={{
+            borderRadius: '18px',
+            background: 'linear-gradient(180deg, #FCF8EF 0%, #F6EFE0 100%)',
+            border: '1px solid rgba(170, 122, 50, 0.45)',
+            boxShadow:
+              '0 24px 60px rgba(20, 29, 23, 0.35), inset 0 0 0 8px rgba(252, 248, 239, 0.75), inset 0 0 0 9px rgba(170, 122, 50, 0.22)',
+            px: { xs: 3, sm: 5 },
+            py: { xs: 5, sm: 6 },
+            textAlign: 'center',
+          }}
+        >
+          <Stack spacing={2.5} sx={{ alignItems: 'center' }}>
+            <Typography variant="overline" color="primary.main" sx={{ letterSpacing: '0.18em' }}>
+              {eyebrow}
+            </Typography>
+            <Typography variant="h2" component="h1">
+              {title}
+            </Typography>
+            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 460 }}>
+              {subtitle}
+            </Typography>
+            {actions}
+            <Button
+              component={RouterLink}
+              to={ROUTES.home}
+              variant="text"
+              color="primary"
+              startIcon={<ArrowLeft size={15} />}
+              sx={{ mt: 1 }}
+            >
+              Back to Wedding Celebration
+            </Button>
+          </Stack>
+        </Box>
+      </Container>
+    </Box>
   );
 };
 
