@@ -101,7 +101,7 @@ export const InstagramGallerySection: React.FC = () => {
           </Stack>
         </EditorialReveal>
 
-        <Grid container spacing={{ xs: 3, md: 3.5 }} sx={{ alignItems: 'stretch' }}>
+        <Grid container spacing={{ xs: 3, md: 3.5 }} sx={{ alignItems: 'stretch', justifyContent: 'center' }}>
           {items.map((item, idx) => (
             <Grid key={item.id} size={{ xs: 12, sm: 6, md: 4 }}>
               <EditorialReveal delay={(idx % 3) * 0.06} yOffset={16}>

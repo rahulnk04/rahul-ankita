@@ -193,8 +193,7 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
       <Box
         sx={{
           display: status === 'fallback' ? 'none' : 'block',
-          maxHeight: { xs: '50vh', md: '56vh' },
-          overflowY: 'auto',
+          overflow: 'hidden',
           '& .instagram-media': {
             margin: '0 auto !important',
             minWidth: '100% !important',

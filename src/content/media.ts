@@ -68,7 +68,7 @@ export const SOCIAL_MEDIA_ITEMS: SocialMediaItem[] = [
     kind: "post",
     url: "https://www.instagram.com/p/Dg-wwJgzxNdWWKHv8WXcs_av-QHPyuqJtr8hjU0/",
     title: "Rahul & Ankita — Shared Memory",
-    isPending: false,
+    isPending: true,
   },
   {
     id: "ig-post-6",
