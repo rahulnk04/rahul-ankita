@@ -16,6 +16,7 @@ import {
   Heart,
   Image as ImageIcon,
   Mail,
+  MapPin,
   RotateCcw,
   Users,
   X,
@@ -82,6 +83,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
   const mobileTabs = [
     { label: "Couple", path: `#${SECTION_IDS.couple}`, icon: <Heart size={20} /> },
     { label: "Story", path: `#${SECTION_IDS.ourStory}`, icon: <CalendarHeart size={20} /> },
+    { label: "Venues", path: `#${SECTION_IDS.venues}`, icon: <MapPin size={20} /> },
     { label: "Families", path: `#${SECTION_IDS.families}`, icon: <Users size={20} /> },
     { label: "Gallery", path: `#${SECTION_IDS.gallery}`, icon: <ImageIcon size={20} /> },
   ];

@@ -136,7 +136,13 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Stack spacing={2.75}>
+              <Stack
+                spacing={2.75}
+                sx={{
+                  alignItems: { xs: "center", md: "flex-start" },
+                  textAlign: { xs: "center", md: "left" },
+                }}
+              >
                 <Typography
                   variant="overline"
                   sx={{ color: "champagne.main", letterSpacing: "0.24em" }}
@@ -158,18 +164,19 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                   <Box
                     component="span"
                     sx={{
-                      display: "inline-block",
+                      display: { xs: "block", md: "inline-block" },
                       fontFamily: '"Great Vibes", cursive',
                       color: "champagne.main",
                       fontSize: "0.68em",
-                      mx: 2,
+                      mx: { xs: 0, md: 2 },
+                      my: { xs: 0.35, md: 0 },
                     }}
                   >
                     &amp;
                   </Box>
                   <Box
                     component="span"
-                    sx={{ display: "block", pl: { xs: 2, md: 6 } }}
+                    sx={{ display: "block", pl: { xs: 0, md: 6 } }}
                   >
                     {WEDDING_META.brideDisplayName}
                   </Box>
@@ -189,7 +196,12 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
                   spacing={2}
-                  sx={{ pt: 0.5 }}
+                  sx={{
+                    pt: 0.5,
+                    width: { xs: "100%", sm: "auto" },
+                    alignItems: "center",
+                    justifyContent: { xs: "center", md: "flex-start" },
+                  }}
                 >
                   <Button
                     variant="outlined"
@@ -214,7 +226,12 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                   direction="row"
                   spacing={2.5}
                   useFlexGap
-                  sx={{ pt: 0.5, flexWrap: "wrap", alignItems: "center" }}
+                  sx={{
+                    pt: 0.5,
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    justifyContent: { xs: "center", md: "flex-start" },
+                  }}
                 >
                   {[
                     {
