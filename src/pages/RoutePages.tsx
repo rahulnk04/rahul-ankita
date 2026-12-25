@@ -19,11 +19,19 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
 }) => {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `${title} | Rahul & Ankita — Wedding`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const previousDesc = metaDesc?.getAttribute('content') ?? null;
+    document.title = `${title} | Rahul Ranjan Nayak & Ankita Behera — Wedding`;
+    if (metaDesc) {
+      metaDesc.setAttribute('content', `${title} — ${subtitle}`);
+    }
     return () => {
       document.title = previousTitle;
+      if (metaDesc && previousDesc !== null) {
+        metaDesc.setAttribute('content', previousDesc);
+      }
     };
-  }, [title]);
+  }, [title, subtitle]);
 
   return (
   <Container maxWidth="md" sx={{ py: { xs: 10, md: 14 }, textAlign: 'center' }}>

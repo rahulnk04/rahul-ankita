@@ -14,10 +14,13 @@
         background-color: var(--page-background);
       }
     </style>
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Rahul Ranjan Nayak" />
+    <meta name="geo.region" content="IN-OR" />
+    <meta name="geo.placename" content="Bhubaneswar, Odisha, India" />
     <meta
       name="keywords"
-      content="Rahul Ranjan Nayak, Ankita Behera, Lucky, Pooja, Rahul and Ankita wedding, TCS, Tata Consultancy Services, Optum, UnitedHealth Group, UHG, Publicis Sapient, DXC Technology, React.js, Next.js, Java, TypeScript, Node.js, Senior Lead Consultant, Senior Lead Engineer, Frontend Architect, Greenland Public School, Teacher, Sanskrit, English, Science, Bhubaneswar, Odisha, Jajpur, Madhupur Mangalpur"
+      content="Rahul Ranjan Nayak, Ankita Behera, Lucky, Pooja, Rahul and Ankita wedding, TCS, Tata Consultancy Services, Optum, UnitedHealth Group, UHG, Publicis Sapient, DXC Technology, DXC Champ Award, Silicon Institute Bhubaneswar, React.js, Next.js, Java, TypeScript, JavaScript, Node.js, Nest.js, Micro Frontend Architecture, Material UI, GraphQL, Python, Senior Lead Consultant, Senior Lead Engineer, Frontend Architect, Rebate Projection Tool, UWCMS, MyFonts, SARA, Greenland Public School, Teacher, Sanskrit, English, Science, Bhubaneswar, Odisha, Jajpur, Madhupur Mangalpur, Plot 606 Parbati Palace, rahulnk04, scarlett.ankita"
     />
     <meta
       name="description"
@@ -80,13 +83,38 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>Rahul &amp; Ankita — Wedding</title>
+    <title>Rahul Ranjan Nayak (Lucky) &amp; Ankita Behera (Pooja) — Wedding | Bhubaneswar, Odisha</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://rahul-ankita-ten.vercel.app/#website",
+            "url": "https://rahul-ankita-ten.vercel.app/",
+            "name": "Rahul Ranjan Nayak (Lucky) & Ankita Behera (Pooja) — Wedding",
+            "description": "Official wedding invitation and celebration website of Rahul Ranjan Nayak (Lucky, Senior Lead Consultant at TCS & Optum UHG) and Ankita Behera (Pooja, Teacher at Greenland Public School).",
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://rahul-ankita-ten.vercel.app/#webpage",
+            "url": "https://rahul-ankita-ten.vercel.app/",
+            "name": "Rahul Ranjan Nayak (Lucky) & Ankita Behera (Pooja) — Wedding | Bhubaneswar, Odisha",
+            "isPartOf": { "@id": "https://rahul-ankita-ten.vercel.app/#website" },
+            "about": [
+              { "@id": "https://rahul-ankita-ten.vercel.app/#wedding" },
+              { "@id": "https://rahul-ankita-ten.vercel.app/#rahul" },
+              { "@id": "https://rahul-ankita-ten.vercel.app/#ankita" }
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/og-preview.jpg"
+            }
+          },
+          {
             "@type": "Event",
+            "@id": "https://rahul-ankita-ten.vercel.app/#wedding",
             "name": "Wedding of Rahul Ranjan Nayak (Lucky) & Ankita Behera (Pooja)",
             "startDate": "2027-01-29T19:00:00+05:30",
             "endDate": "2027-01-31T23:00:00+05:30",
@@ -109,27 +137,65 @@
               { "@id": "https://rahul-ankita-ten.vercel.app/#ankita" }
             ],
             "image": [
-              "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/og-preview.jpg"
+              "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/og-preview.jpg",
+              "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/envelope-background.jpg"
             ],
             "description": "Together with our families, celebrate the wedding of Rahul Ranjan Nayak (Lucky) & Ankita Behera (Pooja) on 29 January 2027 in Bhubaneswar, Odisha, India.",
-            "url": "https://rahul-ankita-ten.vercel.app/"
+            "url": "https://rahul-ankita-ten.vercel.app/",
+            "subEvent": [
+              {
+                "@type": "Event",
+                "name": "Engagement of Rahul Ranjan Nayak & Ankita Behera",
+                "startDate": "2026-12-10T18:00:00+05:30",
+                "location": {
+                  "@type": "Place",
+                  "name": "Prakash Mandap and Conference Hall",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "addressRegion": "Odisha",
+                    "addressCountry": "IN"
+                  }
+                }
+              },
+              {
+                "@type": "Event",
+                "name": "Haldi & Mehendi Ceremony — Rahul (Lucky) & Ankita (Pooja)",
+                "startDate": "2027-01-28T10:00:00+05:30"
+              },
+              {
+                "@type": "Event",
+                "name": "Wedding Reception — Rahul Ranjan Nayak & Ankita Behera",
+                "startDate": "2027-01-31T19:00:00+05:30"
+              }
+            ]
           },
           {
             "@type": "Person",
             "@id": "https://rahul-ankita-ten.vercel.app/#rahul",
             "name": "Rahul Ranjan Nayak",
             "alternateName": "Lucky",
-            "jobTitle": "Senior Lead Consultant | Senior Lead Engineer | React.js & Next.js Specialist",
-            "description": "Senior Software Engineer & Frontend Architect with 6 years of experience in React.js, Next.js (SSR/SSG), TypeScript, JavaScript, Node.js, and Java.",
+            "jobTitle": "Senior Lead Consultant | Senior Lead Engineer | React.js & Next.js Specialist | Frontend Architect",
+            "description": "Senior Software Engineer & Frontend Architect in Bhubaneswar, Odisha with 6 years of experience in React.js, Next.js (SSR/SSG), Micro Frontend Architecture, TypeScript, JavaScript (ES6+), Node.js, and Java. Worked at Tata Consultancy Services (TCS), UnitedHealth Group (Optum), Publicis Sapient, and DXC Technology on Rebate Projection Tool (RPT), Underwriters Case Management System (UWCMS), MyFonts.com, and SARA.",
             "email": "mailto:rahulnk04@gmail.com",
+            "award": "DXC Champ Award",
             "worksFor": [
               {
                 "@type": "Organization",
-                "name": "Tata Consultancy Services (TCS)"
+                "name": "Tata Consultancy Services (TCS)",
+                "address": { "@type": "PostalAddress", "addressLocality": "Bhubaneswar", "addressRegion": "Odisha", "addressCountry": "IN" }
               },
               {
                 "@type": "Organization",
-                "name": "UnitedHealth Group (Optum)"
+                "name": "UnitedHealth Group (Optum)",
+                "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" }
+              },
+              {
+                "@type": "Organization",
+                "name": "Publicis Sapient"
+              },
+              {
+                "@type": "Organization",
+                "name": "DXC Technology"
               }
             ],
             "alumniOf": {
@@ -140,14 +206,19 @@
               "React.js",
               "Next.js",
               "Micro Frontend Architecture",
+              "Redux.js",
               "TypeScript",
-              "JavaScript",
+              "JavaScript ES6+",
               "Node.js",
               "Nest.js",
+              "Express.js",
               "Java Spring Boot",
               "Python",
               "Material UI",
-              "GraphQL"
+              "Tailwind CSS",
+              "GraphQL",
+              "REST APIs",
+              "MongoDB"
             ],
             "address": {
               "@type": "PostalAddress",
@@ -166,6 +237,7 @@
             "name": "Ankita Behera",
             "alternateName": "Pooja",
             "jobTitle": "Teacher",
+            "description": "Teacher at Greenland Public School specializing in Sanskrit, English, and Science. From Madhupur, Mangalpur, Jajpur, Odisha; residing at Plot 606, Parbati Palace, Bhubaneswar, Odisha.",
             "worksFor": {
               "@type": "Organization",
               "name": "Greenland Public School"
@@ -198,7 +270,20 @@
     </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <main style="font-family: Georgia, serif; max-width: 760px; margin: 40px auto; padding: 24px; color: #f8f5ef; background: #20342c; line-height: 1.6;">
+        <h1>Rahul Ranjan Nayak (Lucky) &amp; Ankita Behera (Pooja) — Wedding</h1>
+        <p>Celebrate our wedding on 29 January 2027 at Sindoor Convention &amp; Residency, Bhubaneswar, Odisha, India.</p>
+        <section>
+          <h2>Rahul Ranjan Nayak (Lucky)</h2>
+          <p>Senior Lead Consultant &amp; Senior Lead Engineer specializing in React.js, Next.js (SSR/SSG), TypeScript, JavaScript (ES6+), Node.js, and Java at Tata Consultancy Services (TCS, Bhubaneswar) and UnitedHealth Group (Optum). Previously with Publicis Sapient and DXC Technology (DXC Champ Award). B.Tech in Electrical &amp; Electronics from Silicon Institute of Technology, Bhubaneswar. Projects include Rebate Projection Tool (RPT), Underwriters Case Management System (UWCMS), MyFonts.com, and SARA. Location: Plot 606, Parbati Palace, Bhubaneswar, Odisha, India.</p>
+        </section>
+        <section>
+          <h2>Ankita Behera (Pooja)</h2>
+          <p>Teacher at Greenland Public School teaching Sanskrit, English, and Science. Hometown: Madhupur, Mangalpur, Jajpur, Odisha. Post-marriage residence: Plot 606, Parbati Palace, Bhubaneswar, Odisha, India.</p>
+        </section>
+      </main>
+    </noscript>
     <div id="root"></div>
     <!--
       This HTML file is a template.
