@@ -231,7 +231,7 @@ const StationerySheet: React.FC<{ children: React.ReactNode; delay?: number }> =
         position: 'relative',
         borderRadius: '18px',
         background:
-          'radial-gradient(circle at 15% 12%, rgba(232, 217, 188, 0.36) 0%, transparent 40%), radial-gradient(circle at 88% 88%, rgba(190, 204, 189, 0.25) 0%, transparent 42%), linear-gradient(180deg, #FCF8EF 0%, #F6EFE0 100%)',
+          'radial-gradient(circle at 15% 12%, rgba(232, 217, 188, 0.18) 0%, transparent 42%), radial-gradient(circle at 88% 88%, rgba(190, 204, 189, 0.12) 0%, transparent 44%), linear-gradient(180deg, #FFFDF9 0%, #FAF5EB 100%)',
         border: '1px solid rgba(170, 122, 50, 0.45)',
         boxShadow:
           '0 24px 60px rgba(41, 37, 31, 0.1), inset 0 0 0 8px rgba(252, 248, 239, 0.75), inset 0 0 0 9px rgba(170, 122, 50, 0.22)',
@@ -271,6 +271,7 @@ interface SideInviteConfig {
   route: string;
   monogram: string;
   hostsLine: string;
+  inviteLine: string;
   firstPersonName: string;
   secondPersonName: string;
   parentagePrefix: string;
@@ -295,6 +296,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     route: ROUTES.inviteGroom,
     monogram: 'R & A',
     hostsLine: 'Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak',
+    inviteLine: 'cordially invite you to celebrate the wedding of our Son',
     firstPersonName: 'Rahul (Lucky)',
     secondPersonName: 'Ankita (Pooja)',
     parentagePrefix: 'Daughter of',
@@ -324,6 +326,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     route: ROUTES.inviteBride,
     monogram: 'A & R',
     hostsLine: 'Sri Gautam Behera & Srimati Anupama Behera',
+    inviteLine: 'cordially invite you to celebrate the wedding of our Daughter',
     firstPersonName: 'Ankita (Pooja)',
     secondPersonName: 'Rahul (Lucky)',
     parentagePrefix: 'Son of',
@@ -644,18 +647,18 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     color: 'text.secondary',
                   }}
                 >
-                  cordially invite you to celebrate the wedding of
+                  {config.inviteLine}
                 </Typography>
               </Stack>
 
-              {/* Couple Names in Calligraphic Cursive (Alex Brush — proper capital A) */}
-              <Stack spacing={0.35} sx={{ py: 0.5 }}>
+              {/* Couple Names in Calligraphic Cursive (Alex Brush — prominent focal point) */}
+              <Stack spacing={0.5} sx={{ py: 1 }}>
                 <Typography
                   sx={{
                     fontFamily: '"Alex Brush", cursive',
-                    fontSize: { xs: '2.25rem', sm: '2.95rem', md: '3.3rem' },
+                    fontSize: { xs: '2.75rem', sm: '3.85rem', md: '4.45rem' },
                     color: 'primary.dark',
-                    lineHeight: 1.15,
+                    lineHeight: 1.12,
                   }}
                 >
                   {config.firstPersonName}
@@ -664,7 +667,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontStyle: 'italic',
-                    fontSize: '1.5rem',
+                    fontSize: { xs: '1.85rem', sm: '2.25rem' },
                     color: 'primary.main',
                     lineHeight: 1,
                   }}
@@ -674,9 +677,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 <Typography
                   sx={{
                     fontFamily: '"Alex Brush", cursive',
-                    fontSize: { xs: '2.25rem', sm: '2.95rem', md: '3.3rem' },
+                    fontSize: { xs: '2.75rem', sm: '3.85rem', md: '4.45rem' },
                     color: 'primary.dark',
-                    lineHeight: 1.15,
+                    lineHeight: 1.12,
                   }}
                 >
                   {config.secondPersonName}
@@ -819,22 +822,24 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               <Box
                 sx={{
                   width: '100%',
-                  p: { xs: 2.25, sm: 3 },
-                  borderRadius: '12px',
-                  bgcolor: 'rgba(255, 253, 249, 0.65)',
-                  border: '1px solid rgba(170, 122, 50, 0.28)',
+                  p: { xs: 2.5, sm: 3.5 },
+                  borderRadius: '14px',
+                  background:
+                    'linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(243, 235, 217, 0.62) 100%)',
+                  border: '1px solid rgba(170, 122, 50, 0.45)',
+                  boxShadow:
+                    '0 12px 30px rgba(41, 37, 31, 0.06), inset 0 0 0 5px rgba(255, 253, 249, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.2)',
                 }}
               >
-                <Stack spacing={1} sx={{ alignItems: 'center' }}>
-                  <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+                <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
+                  <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                     <LeafPair />
                     <Typography
                       sx={{
-                        fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontStyle: 'italic',
-                        fontWeight: 600,
-                        fontSize: { xs: '1.25rem', md: '1.4rem' },
+                        fontFamily: '"Great Vibes", cursive',
+                        fontSize: { xs: '1.85rem', sm: '2.2rem' },
                         color: 'primary.dark',
+                        lineHeight: 1.1,
                       }}
                     >
                       From the Family of
@@ -842,20 +847,62 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     <LeafPair flip />
                   </Stack>
 
-                  <Stack
-                    spacing={0.4}
+                  <Box
                     sx={{
-                      fontFamily: '"Cormorant Garamond", Georgia, serif',
-                      fontSize: { xs: '0.98rem', md: '1.08rem' },
-                      fontWeight: 600,
-                      color: 'text.primary',
+                      width: '55%',
+                      height: '1px',
+                      background:
+                        'linear-gradient(90deg, transparent 0%, rgba(170, 122, 50, 0.5) 50%, transparent 100%)',
+                    }}
+                  />
+
+                  <Stack
+                    spacing={0.85}
+                    sx={{
+                      width: '100%',
+                      alignItems: 'center',
+                      pt: 0.25,
                     }}
                   >
-                    {config.familyLines.map((line) => (
-                      <Typography key={line} variant="body1" sx={{ fontFamily: 'inherit', fontWeight: 600 }}>
-                        {line}
-                      </Typography>
-                    ))}
+                    {config.familyLines.map((line) => {
+                      const colonIdx = line.indexOf(':');
+                      const hasPrefix = colonIdx !== -1;
+                      const prefix = hasPrefix ? line.slice(0, colonIdx + 1) : '';
+                      const rest = hasPrefix ? line.slice(colonIdx + 1) : line;
+
+                      return (
+                        <Typography
+                          key={line}
+                          sx={{
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            fontSize: { xs: '1.14rem', sm: '1.26rem' },
+                            fontWeight: 600,
+                            color: '#1F2A22',
+                            lineHeight: 1.35,
+                            letterSpacing: '0.01em',
+                          }}
+                        >
+                          {hasPrefix ? (
+                            <>
+                              <Box
+                                component="span"
+                                sx={{
+                                  fontStyle: 'italic',
+                                  fontWeight: 700,
+                                  color: 'primary.dark',
+                                  mr: 0.5,
+                                }}
+                              >
+                                {prefix}
+                              </Box>
+                              {rest}
+                            </>
+                          ) : (
+                            line
+                          )}
+                        </Typography>
+                      );
+                    })}
                   </Stack>
                 </Stack>
               </Box>
