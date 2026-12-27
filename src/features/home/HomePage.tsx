@@ -10,13 +10,19 @@ import { CoupleSection } from "./sections/CoupleSection";
 import { HeroSection } from "./sections/HeroSection";
 
 const StoryPreviewSection = lazy(() =>
-  import("./sections/StoryPreviewSection").then((m) => ({ default: m.StoryPreviewSection })),
+  import("./sections/StoryPreviewSection").then((m) => ({
+    default: m.StoryPreviewSection,
+  })),
 );
 const VenuesSection = lazy(() =>
-  import("./sections/VenuesSection").then((m) => ({ default: m.VenuesSection })),
+  import("./sections/VenuesSection").then((m) => ({
+    default: m.VenuesSection,
+  })),
 );
 const MediaPreviewSection = lazy(() =>
-  import("./sections/MediaPreviewSection").then((m) => ({ default: m.MediaPreviewSection })),
+  import("./sections/MediaPreviewSection").then((m) => ({
+    default: m.MediaPreviewSection,
+  })),
 );
 const SocialMemoryPreviewSection = lazy(() =>
   import("./sections/SocialMemoryPreviewSection").then((m) => ({
@@ -66,8 +72,13 @@ export const HomePage: React.FC = () => {
   );
 
   useEffect(() => {
-    if (typeof document === "undefined" || showOpening) {
-      return;
+    if (typeof document === "undefined") return;
+    if (showOpening) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
     }
     const heroEl = document.getElementById("top");
     const isHeroInView = heroEl
@@ -77,14 +88,14 @@ export const HomePage: React.FC = () => {
       "--page-background",
       isHeroInView ? "#1F2A22" : "#F8F5EF",
     );
+    return undefined;
   }, [showOpening]);
 
   const handleCompleteOpening = useCallback(() => {
     hasCompletedOpeningInMemory = true;
     setShowOpening(false);
-    if (typeof window !== "undefined") {
-      window.scrollTo(0, 0);
-    }
+    if (typeof window !== "undefined") window.scrollTo(0, 0);
+
     resumeAfterVideo();
     void startCelebrationMusic();
     if (typeof window !== "undefined") {
@@ -105,48 +116,64 @@ export const HomePage: React.FC = () => {
     <Box>
       <AnimatePresence>
         {showOpening ? (
-          <InvitationOpening
-            key="invitation-opening"
-            onComplete={handleCompleteOpening}
-          />
+          <Box
+            key="invitation-opening-overlay"
+            sx={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 1400,
+              overflowY: "auto",
+              bgcolor: "#1F2A22",
+            }}
+          >
+            <InvitationOpening
+              key="invitation-opening"
+              onComplete={handleCompleteOpening}
+            />
+          </Box>
         ) : null}
       </AnimatePresence>
 
-      {!showOpening ? (
-        <>
-          <StickyNavbar onReplayOpening={handleReplayOpening} />
+      <Box
+        aria-hidden={showOpening || undefined}
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          pointerEvents: showOpening ? "none" : "auto",
+        }}
+      >
+        <StickyNavbar onReplayOpening={handleReplayOpening} />
 
-          <HeroSection />
-          <CoupleSection />
-          <Suspense fallback={null}>
-            <StoryPreviewSection />
-            <VenuesSection />
-            <MediaPreviewSection />
-            <SocialMemoryPreviewSection />
-            <InstagramGallerySection />
-            <FamiliesPreviewSection />
-            <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
-          </Suspense>
+        <HeroSection />
+        <CoupleSection />
+        <Suspense fallback={null}>
+          <StoryPreviewSection />
+          <VenuesSection />
+          <MediaPreviewSection />
+          <SocialMemoryPreviewSection />
+          <InstagramGallerySection />
+          <FamiliesPreviewSection />
+          <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
+        </Suspense>
 
-          {/* Floating Quick Links (Insta, Countdown, Venues) */}
-          <QuickLinksFab />
+        {/* Floating Quick Links (Insta, Countdown, Venues) */}
+        <QuickLinksFab />
 
-          {/* Floating Soundtrack Control */}
-          <Box
-            sx={{
-              position: "fixed",
-              bottom: {
-                xs: "calc(86px + env(safe-area-inset-bottom))",
-                md: 24,
-              },
-              right: { xs: 16, md: 24 },
-              zIndex: 1100,
-            }}
-          >
-            <MusicControl floating />
-          </Box>
-        </>
-      ) : null}
+        {/* Floating Soundtrack Control */}
+        <Box
+          sx={{
+            position: "fixed",
+            bottom: {
+              xs: "calc(86px + env(safe-area-inset-bottom))",
+              md: 24,
+            },
+            right: { xs: 16, md: 24 },
+            zIndex: 1100,
+          }}
+        >
+          <MusicControl floating />
+        </Box>
+      </Box>
     </Box>
   );
 };
