@@ -8,7 +8,7 @@ export const COUPLE_PROFILES: Record<'groom' | 'bride', PersonProfile> = {
     side: 'groom',
     roleTitle: 'The Groom',
     profession: 'Senior Lead Consultant & React/Next.js Engineer — TCS | Optum (UHG), Bhubaneswar',
-    photoUrl: '/images/dhhdhyoe4fz/slide-3.webp',
+    photoUrl: '/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp',
   },
   bride: {
     id: 'ankita',
@@ -17,7 +17,7 @@ export const COUPLE_PROFILES: Record<'groom' | 'bride', PersonProfile> = {
     side: 'bride',
     roleTitle: 'The Bride',
     profession: 'Teacher (Sanskrit, English & Science) — Greenland Public School, Mangalpur, Jajpur',
-    photoUrl: '/images/dhivsejk70/slide-2.webp',
+    photoUrl: '/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp',
   },
 };
 
