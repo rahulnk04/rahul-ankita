@@ -52,7 +52,7 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
     >
       <Box
         component="img"
-        src={resolveAssetUrl('/images/envelope-background.webp')}
+        src={resolveAssetUrl('/images/rahul-ankita-our-dream-world-invitation-backdrop.webp')}
         alt=""
         aria-hidden="true"
         sx={{

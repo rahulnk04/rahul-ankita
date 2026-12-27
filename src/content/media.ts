@@ -25,7 +25,7 @@ export const EXPERIMENTAL_INVITATION_REEL_POC = {
   isExperimental: false,
   isExpiring: false,
   originalUrl: INVITATION_REEL_URL,
-  posterUrl: `${ASSETS_BASE_URL}/images/envelope-reference.webp`,
+  posterUrl: `${ASSETS_BASE_URL}/images/rahul-ankita-invitation-envelope-card.webp`,
   videoUrl: `${ASSETS_BASE_URL}/AQP0Gcl3hF0ZQEBwec_MWv5PN5LCi7tsRJ52_DgGz9i4EIzpKAw58q56jRYHMcbUfR83UBOuZNzDiaH_RN7efhS07PFAaQ4Ryl_sjUA.mp4`,
 } as const;
 
@@ -83,7 +83,7 @@ export const SOCIAL_MEDIA_ITEMS: SocialMediaItem[] = [
 
 export const HERO_MEDIA = {
   backdropUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-odisha-hero.webp",
-  portraitUrl: "/images/couple-main-portrait.webp",
+  portraitUrl: "/images/rahul-ranjan-nayak-ankita-behera-forest-walk-portrait.webp",
   closingBackdropUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
   celebrationsBackdropUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
   storyPrimaryUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-pre-wedding-story.webp",

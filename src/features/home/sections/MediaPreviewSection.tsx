@@ -44,7 +44,7 @@ export const MediaPreviewSection: React.FC = () => {
         borderColor: "divider",
       }}
     >
-      <SectionBackdrop imageUrl="/images/envelope-background.webp" opacity={0.24} />
+      <SectionBackdrop imageUrl="/images/rahul-ankita-our-dream-world-invitation-backdrop.webp" opacity={0.24} />
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <EditorialReveal>
           <Stack

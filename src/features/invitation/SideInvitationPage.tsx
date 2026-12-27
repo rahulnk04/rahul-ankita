@@ -301,7 +301,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     secondPersonName: 'Ankita (Pooja)',
     parentagePrefix: 'Daughter of',
     parentageNames: 'Sri Gautam Behera & Srimati Anupama Behera',
-    portraitUrl: '/images/invite-couple-portrait.webp',
+    portraitUrl: '/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp',
     familyLines: [
       'Biraja Prasad Nath & Sulagna Dash',
       'Rohan Ranjan Nayak & Rohit Nath',
@@ -331,7 +331,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     secondPersonName: 'Rahul (Lucky)',
     parentagePrefix: 'Son of',
     parentageNames: 'Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak',
-    portraitUrl: '/images/invite-couple-portrait.webp',
+    portraitUrl: '/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp',
     familyLines: [
       'Sri Govardhan Behera & Srimati Parbati',
       'Sri Ankit Behera',
@@ -481,7 +481,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
       {/* Fixed Home Start-Screen Backdrop Image */}
       <Box
         component="img"
-        src={resolveAssetUrl('/images/envelope-background.webp')}
+        src={resolveAssetUrl('/images/rahul-ankita-our-dream-world-invitation-backdrop.webp')}
         alt=""
         aria-hidden="true"
         sx={{

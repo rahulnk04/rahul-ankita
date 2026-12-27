@@ -57,7 +57,7 @@ export const EnvelopeFallback: React.FC<EnvelopeFallbackProps> = ({
         {isOpen ? (
           <Box
             component="img"
-            src={resolveAssetUrl('/images/envelope-reference.webp')}
+            src={resolveAssetUrl('/images/rahul-ankita-invitation-envelope-card.webp')}
             alt={formatCoupleImageAlt('Rahul and Ankita wedding invitation card')}
             sx={{
               width: '100%',
