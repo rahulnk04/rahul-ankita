@@ -3,6 +3,8 @@ import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { ArrowLeft } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { ROUTES, WEDDING_META, resolveAssetUrl } from '../content';
+import { QuickLinksFab } from '../features/home/components/QuickLinksFab';
+import { MusicControl } from '../features/music/MusicControl';
 import { SideInvitationPage } from '../features/invitation/SideInvitationPage';
 
 export const GroomInvitePage: React.FC = () => <SideInvitationPage side="groom" />;
@@ -104,13 +106,29 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
               variant="text"
               color="primary"
               startIcon={<ArrowLeft size={15} />}
-              sx={{ mt: 1 }}
+              sx={{ mt: 1, width: { xs: '100%', sm: 'auto' } }}
             >
               Back to Wedding Celebration
             </Button>
           </Stack>
         </Box>
       </Container>
+
+      <QuickLinksFab />
+
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: {
+            xs: 'calc(86px + env(safe-area-inset-bottom))',
+            md: 24,
+          },
+          right: { xs: 16, md: 24 },
+          zIndex: 1100,
+        }}
+      >
+        <MusicControl floating />
+      </Box>
     </Box>
   );
 };
@@ -121,11 +139,23 @@ export const InviteSelectorPage: React.FC = () => (
     title="Choose Your Invitation"
     subtitle="Select either the Groom's side or Bride's side wedding invitation."
     actions={
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ pt: 1 }}>
-        <Button component={RouterLink} to={ROUTES.inviteGroom} variant="contained" color="primary">
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ pt: 1, width: { xs: '100%', sm: 'auto' } }}>
+        <Button
+          component={RouterLink}
+          to={ROUTES.inviteGroom}
+          variant="contained"
+          color="primary"
+          sx={{ width: { xs: '100%', sm: 'auto' } }}
+        >
           Groom&apos;s Invitation
         </Button>
-        <Button component={RouterLink} to={ROUTES.inviteBride} variant="outlined" color="primary">
+        <Button
+          component={RouterLink}
+          to={ROUTES.inviteBride}
+          variant="outlined"
+          color="primary"
+          sx={{ width: { xs: '100%', sm: 'auto' } }}
+        >
           Bride&apos;s Invitation
         </Button>
       </Stack>
