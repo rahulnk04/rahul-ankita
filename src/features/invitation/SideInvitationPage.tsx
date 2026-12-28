@@ -43,6 +43,7 @@ import {
   resolveAssetUrl,
   type FamilySide,
 } from "../../content";
+import { resolvePdfUrl, resolveVideoUrl } from "../../content/media";
 import { useCountdown } from "../../hooks/useCountdown";
 import { useRouteSeo } from "../../hooks/useRouteSeo";
 import { BotanicalDivider } from "../home/components/BotanicalDivider";
@@ -345,6 +346,8 @@ interface SideInviteConfig {
   parentagePrefix: string;
   parentageNames: string;
   portraitUrl: string;
+  pdfPath: string;
+  pdfFileName: string;
   videoPath?: string;
   videoFileName?: string;
   familyLines: string[];
@@ -374,6 +377,8 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     parentageNames: "Sri Gautam Behera & Srimati Anupama Behera",
     portraitUrl:
       "/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp",
+    pdfPath: "/pdf/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invitation.pdf",
+    pdfFileName: "Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invitation.pdf",
     videoPath:
       "/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4",
     videoFileName: "Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4",
@@ -410,6 +415,10 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     parentageNames: "Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak",
     portraitUrl:
       "/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp",
+    pdfPath:
+      "/pdf/Rahul-Ranjan-Nayak_Ankita-Behera_Bride_Side_Alternate_Photo.pdf",
+    pdfFileName:
+      "Rahul-Ranjan-Nayak_Ankita-Behera_Bride_Side_Alternate_Photo.pdf",
     familyLines: [
       "Sri Govardhan Behera & Srimati Parbati",
       "Sri Ankit Behera",
@@ -436,7 +445,11 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   side,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [pdfBusyAction, setPdfBusyAction] = useState<
+    "download" | "share" | null
+  >(null);
   const [videoBusyAction, setVideoBusyAction] = useState<string | null>(null);
+  const cachedPdfFileRef = useRef<File | null>(null);
   const cachedVideoFileRef = useRef<File | null>(null);
   const countdown = useCountdown(WEDDING_META.weddingDateISO);
   const config = SIDE_INVITE_CONFIG[side];
@@ -529,15 +542,53 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
       ? `${window.location.origin}${config.route}`
       : `${SITE_ORIGIN}${config.route}`;
 
-  const shareFullText = `${config.whatsappIntro}\n\nView Invitation: ${websiteUrl}`;
+  const pdfUrl = resolvePdfUrl(config.pdfPath);
+  const shareFullText = `${config.whatsappIntro}\n\nDownload Invitation PDF: ${pdfUrl}\nView Invitation: ${websiteUrl}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareFullText)}`;
-  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(websiteUrl)}&quote=${encodeURIComponent(shareFullText)}`;
+  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pdfUrl)}&quote=${encodeURIComponent(shareFullText)}`;
   const smsUrl = `sms:?&body=${encodeURIComponent(shareFullText)}`;
+
+  const getShareablePdfFile = async (): Promise<File | null> => {
+    if (cachedPdfFileRef.current) return cachedPdfFileRef.current;
+    const response = await fetch(pdfUrl);
+    if (!response.ok) return null;
+    const blob = await response.blob();
+    const file = new File([blob], config.pdfFileName, {
+      type: "application/pdf",
+    });
+    cachedPdfFileRef.current = file;
+    return file;
+  };
+
+  const handleDownloadPdf = async () => {
+    if (typeof window === "undefined") return;
+    setPdfBusyAction("download");
+    try {
+      const response = await fetch(pdfUrl);
+      if (response.ok) {
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = config.pdfFileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+        return;
+      }
+    } catch {
+      // Fallback to opening PDF directly
+    } finally {
+      setPdfBusyAction(null);
+    }
+    window.open(pdfUrl, "_blank", "noopener,noreferrer");
+  };
 
   const handleCopyLink = async () => {
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareFullText);
+        await navigator.clipboard.writeText(websiteUrl);
         setCopied(true);
         window.setTimeout(() => setCopied(false), 2200);
       }
@@ -639,24 +690,46 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     }
   };
 
-  const handleInstagramShare = () => {
-    void handleCopyLink();
+  const handleSharePdf = async (
+    channel: "whatsapp" | "instagram" | "facebook" | "sms",
+  ) => {
     if (
       typeof navigator !== "undefined" &&
       typeof navigator.share === "function"
     ) {
-      void navigator
-        .share({
-          title: config.pageTitle,
-          text: shareFullText,
-          url: websiteUrl,
-        })
-        .catch(() => {
-          // User cancelled or share sheet unavailable
-        });
-      return;
+      setPdfBusyAction("share");
+      try {
+        const file = await getShareablePdfFile();
+        if (
+          file &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] })
+        ) {
+          await navigator.share({
+            title: config.pageTitle,
+            text: shareFullText,
+            files: [file],
+          });
+          return;
+        }
+      } catch {
+        // User cancelled or share sheet unavailable
+        return;
+      } finally {
+        setPdfBusyAction(null);
+      }
     }
-    if (typeof window !== "undefined") {
+
+    if (typeof window === "undefined") return;
+    if (channel === "whatsapp")
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    else if (channel === "facebook")
+      window.open(facebookUrl, "_blank", "noopener,noreferrer");
+    else if (channel === "sms") window.location.href = smsUrl;
+    else {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText)
+        void navigator.clipboard.writeText(shareFullText);
+
       window.open(
         "https://www.instagram.com/direct/inbox/",
         "_blank",
@@ -832,13 +905,11 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               {copied ? "Link Copied" : "Copy Invite Link"}
             </Button>
             <Button
-              component="a"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               variant="outlined"
               size="small"
+              disabled={pdfBusyAction === "share"}
               startIcon={<Share2 size={14} />}
+              onClick={() => void handleSharePdf("whatsapp")}
               sx={{
                 width: { xs: "100%", sm: "auto" },
                 color: "#FFF8ED",
@@ -853,14 +924,39 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               Share on WhatsApp
             </Button>
             <Button
-              variant="contained"
-              color="primary"
+              variant="outlined"
               size="small"
               startIcon={<Printer size={14} />}
               onClick={() => window.print()}
+              sx={{
+                width: { xs: "100%", sm: "auto" },
+                color: "#FFF8ED",
+                borderColor: "rgba(232, 217, 188, 0.5)",
+                bgcolor: "rgba(31, 42, 34, 0.45)",
+                "&:hover": {
+                  borderColor: "#E8D9BC",
+                  bgcolor: "rgba(31, 42, 34, 0.7)",
+                },
+              }}
+            >
+              Print
+            </Button>
+            <Button
+              variant="contained"
+              color="primary"
+              size="small"
+              disabled={pdfBusyAction === "download"}
+              startIcon={
+                pdfBusyAction === "download" ? (
+                  <CircularProgress size={14} color="inherit" />
+                ) : (
+                  <Download size={14} />
+                )
+              }
+              onClick={() => void handleDownloadPdf()}
               sx={{ width: { xs: "100%", sm: "auto" } }}
             >
-              Print / Save PDF
+              {pdfBusyAction === "download" ? "Downloading..." : "Download PDF"}
             </Button>
           </Stack>
         </Stack>
@@ -2298,8 +2394,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
                 </Box>
               ),
-              href: whatsappUrl,
-              external: true,
+              onClick: () => void handleSharePdf("whatsapp"),
             },
             {
               label: "Insta",
@@ -2319,7 +2414,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </Box>
               ),
-              onClick: handleInstagramShare,
+              onClick: () => void handleSharePdf("instagram"),
             },
             {
               label: "Home",
@@ -2375,18 +2470,22 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                   <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
                 </Box>
               ),
-              href: facebookUrl,
-              external: true,
+              onClick: () => void handleSharePdf("facebook"),
             },
             {
               label: "Message",
               icon: <MessageSquare size={18} />,
-              href: smsUrl,
+              onClick: () => void handleSharePdf("sms"),
             },
             {
-              label: "Print",
-              icon: <Printer size={18} />,
-              onClick: () => window.print(),
+              label: pdfBusyAction === "download" ? "Saving" : "Download",
+              icon:
+                pdfBusyAction === "download" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <Download size={18} />
+                ),
+              onClick: () => void handleDownloadPdf(),
             },
           ].map((action) => (
             <Button
@@ -2395,15 +2494,6 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               aria-label={action.label}
               {...(action.component
                 ? { component: action.component, to: action.to }
-                : {})}
-              {...(action.href
-                ? {
-                    component: "a",
-                    href: action.href,
-                    ...(action.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {}),
-                  }
                 : {})}
               onClick={action.onClick}
               sx={{

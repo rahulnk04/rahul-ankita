@@ -9,11 +9,31 @@ import { formatCoupleImageAlt } from "./seo";
 export const ASSETS_BASE_URL =
   "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main";
 
+export const VIDEO_CDN_BASE_URL =
+  "https://cdn.jsdelivr.net/gh/rahulnk04/rahul-ankita-assets@794812f";
+
+export const PDF_CDN_BASE_URL =
+  "https://cdn.jsdelivr.net/gh/rahulnk04/rahul-ankita-assets@main";
+
 export function resolveAssetUrl(path: string): string {
   if (!path) return path;
   if (/^https?:\/\//i.test(path)) return path;
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${ASSETS_BASE_URL}${normalized}`;
+}
+
+export function resolveVideoUrl(path: string): string {
+  if (!path) return path;
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${VIDEO_CDN_BASE_URL}${normalized}`;
+}
+
+export function resolvePdfUrl(path: string): string {
+  if (!path) return path;
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${PDF_CDN_BASE_URL}${normalized}`;
 }
 
 export const INVITATION_REEL_URL = "https://www.instagram.com/p/Dg7PJm2tgeT/";
