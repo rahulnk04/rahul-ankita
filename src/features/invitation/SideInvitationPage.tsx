@@ -37,6 +37,7 @@ import { useCountdown } from '../../hooks/useCountdown';
 import { BotanicalDivider } from '../home/components/BotanicalDivider';
 import { QuickLinksFab } from '../home/components/QuickLinksFab';
 import { MusicControl } from '../music/MusicControl';
+import { LuxuryVideoPlayer } from './LuxuryVideoPlayer';
 
 const LeafPair: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
   <Box
@@ -1055,33 +1056,10 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     Watch &amp; Share Our Invite Film
                   </Typography>
 
-                  <Box
-                    sx={{
-                      width: '100%',
-                      maxWidth: 420,
-                      p: 0.85,
-                      borderRadius: '14px',
-                      bgcolor: '#FFFDF9',
-                      border: '1px solid rgba(170, 122, 50, 0.5)',
-                      boxShadow: '0 16px 38px rgba(41, 37, 31, 0.14)',
-                    }}
-                  >
-                    <Box
-                      component="video"
-                      controls
-                      playsInline
-                      preload="metadata"
-                      poster={resolveAssetUrl(config.portraitUrl)}
-                      src={videoUrl}
-                      sx={{
-                        width: '100%',
-                        maxHeight: 540,
-                        borderRadius: '10px',
-                        display: 'block',
-                        bgcolor: '#1F2A22',
-                      }}
-                    />
-                  </Box>
+                  <LuxuryVideoPlayer
+                    src={videoUrl}
+                    poster={resolveAssetUrl(config.portraitUrl)}
+                  />
 
                   {/* Download & Share Video Actions */}
                   <Stack spacing={1.5} sx={{ width: '100%', maxWidth: 520, pt: 0.5 }}>
