@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Box, Button, Chip, Container, Grid, Stack, Typography } from '@mui/material';
+import React, { useEffect, useRef, useState } from 'react';
+import { Box, Button, Chip, CircularProgress, Container, Grid, Stack, Typography } from '@mui/material';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -10,6 +10,8 @@ import {
   Compass,
   Copy,
   Crown,
+  Download,
+  Film,
   Globe,
   Home,
   MapPin,
@@ -277,6 +279,8 @@ interface SideInviteConfig {
   parentagePrefix: string;
   parentageNames: string;
   portraitUrl: string;
+  videoPath?: string;
+  videoFileName?: string;
   familyLines: string[];
   whatsappIntro: string;
   haldi: {
@@ -302,6 +306,8 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     parentagePrefix: 'Daughter of',
     parentageNames: 'Sri Gautam Behera & Srimati Anupama Behera',
     portraitUrl: '/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp',
+    videoPath: '/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4',
+    videoFileName: 'Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4',
     familyLines: [
       'Biraja Prasad Nath & Sulagna Dash',
       'Rohan Ranjan Nayak & Rohit Nath',
@@ -355,6 +361,8 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
 
 export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => {
   const [copied, setCopied] = useState(false);
+  const [videoBusyAction, setVideoBusyAction] = useState<string | null>(null);
+  const cachedVideoFileRef = useRef<File | null>(null);
   const countdown = useCountdown(WEDDING_META.weddingDateISO);
   const config = SIDE_INVITE_CONFIG[side];
 
@@ -387,6 +395,95 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
       }
     } catch {
       // Ignore clipboard errors
+    }
+  };
+
+  const videoUrl = config.videoPath ? resolveAssetUrl(config.videoPath) : null;
+  const videoShareText = `${config.whatsappIntro}\n\nWatch & Play Wedding Video Invite: ${videoUrl ?? websiteUrl}\nInvitation Page: ${websiteUrl}`;
+
+  const getPlayableVideoFile = async (): Promise<File | null> => {
+    if (!videoUrl || !config.videoFileName) return null;
+    if (cachedVideoFileRef.current) return cachedVideoFileRef.current;
+    const response = await fetch(videoUrl);
+    if (!response.ok) return null;
+    const blob = await response.blob();
+    const file = new File([blob], config.videoFileName, {
+      type: blob.type || 'video/mp4',
+    });
+    cachedVideoFileRef.current = file;
+    return file;
+  };
+
+  const handleDownloadVideo = async () => {
+    if (!videoUrl || !config.videoFileName) return;
+    setVideoBusyAction('download');
+    try {
+      const file = await getPlayableVideoFile();
+      if (file) {
+        const blobUrl = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = config.videoFileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+        return;
+      }
+    } catch {
+      // Fallback to direct link below
+    } finally {
+      setVideoBusyAction(null);
+    }
+    window.open(videoUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleSharePlayableVideo = async (
+    platform: 'whatsapp' | 'instagram' | 'facebook' | 'message' | 'native'
+  ) => {
+    if (!videoUrl) return;
+    setVideoBusyAction(platform);
+    try {
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof navigator.canShare === 'function'
+      ) {
+        const file = await getPlayableVideoFile();
+        if (file && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: config.pageTitle,
+            text: videoShareText,
+          });
+          return;
+        }
+      }
+    } catch {
+      // User cancelled or file-share unsupported; fall back to platform share link
+    } finally {
+      setVideoBusyAction(null);
+    }
+
+    if (platform === 'whatsapp') {
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(videoShareText)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    } else if (platform === 'facebook') {
+      window.open(
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(videoUrl)}&quote=${encodeURIComponent(videoShareText)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    } else if (platform === 'message') {
+      window.location.href = `sms:?&body=${encodeURIComponent(videoShareText)}`;
+    } else {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        void navigator.clipboard.writeText(videoShareText);
+      }
+      window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -923,6 +1020,176 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               </Stack>
             </Stack>
           </StationerySheet>
+
+          {/* VIDEO INVITATION CARD (Playable & Shareable MP4) */}
+          {videoUrl ? (
+            <Box sx={{ '@media print': { display: 'none' } }}>
+              <StationerySheet delay={0.08}>
+                <Stack spacing={2.5} sx={{ alignItems: 'center', textAlign: 'center' }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <LeafPair />
+                    <Film size={17} color="#8E6222" />
+                    <Typography
+                      sx={{
+                        fontFamily: '"Cormorant Garamond", Georgia, serif',
+                        fontWeight: 600,
+                        fontSize: { xs: '1.05rem', sm: '1.2rem' },
+                        letterSpacing: '0.22em',
+                        textTransform: 'uppercase',
+                        color: 'primary.dark',
+                      }}
+                    >
+                      Video Invitation
+                    </Typography>
+                    <LeafPair flip />
+                  </Stack>
+
+                  <Typography
+                    sx={{
+                      fontFamily: '"Great Vibes", cursive',
+                      fontSize: { xs: '2rem', sm: '2.5rem' },
+                      color: 'primary.dark',
+                      lineHeight: 1.15,
+                    }}
+                  >
+                    Watch &amp; Share Our Invite Film
+                  </Typography>
+
+                  <Box
+                    sx={{
+                      width: '100%',
+                      maxWidth: 420,
+                      p: 0.85,
+                      borderRadius: '14px',
+                      bgcolor: '#FFFDF9',
+                      border: '1px solid rgba(170, 122, 50, 0.5)',
+                      boxShadow: '0 16px 38px rgba(41, 37, 31, 0.14)',
+                    }}
+                  >
+                    <Box
+                      component="video"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={resolveAssetUrl(config.portraitUrl)}
+                      src={videoUrl}
+                      sx={{
+                        width: '100%',
+                        maxHeight: 540,
+                        borderRadius: '10px',
+                        display: 'block',
+                        bgcolor: '#1F2A22',
+                      }}
+                    />
+                  </Box>
+
+                  {/* Download & Share Video Actions */}
+                  <Stack spacing={1.5} sx={{ width: '100%', maxWidth: 520, pt: 0.5 }}>
+                    <Stack
+                      direction={{ xs: 'column', sm: 'row' }}
+                      spacing={1.25}
+                      sx={{ justifyContent: 'center' }}
+                    >
+                      <Button
+                        variant="contained"
+                        color="primary"
+                        disabled={videoBusyAction !== null}
+                        startIcon={
+                          videoBusyAction === 'download' ? (
+                            <CircularProgress size={15} color="inherit" />
+                          ) : (
+                            <Download size={16} />
+                          )
+                        }
+                        onClick={() => void handleDownloadVideo()}
+                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                      >
+                        {videoBusyAction === 'download'
+                          ? 'Downloading Video…'
+                          : 'Download Video'}
+                      </Button>
+
+                      <Button
+                        variant="outlined"
+                        color="primary"
+                        disabled={videoBusyAction !== null}
+                        startIcon={
+                          videoBusyAction === 'native' ? (
+                            <CircularProgress size={15} color="inherit" />
+                          ) : (
+                            <Share2 size={16} />
+                          )
+                        }
+                        onClick={() => void handleSharePlayableVideo('native')}
+                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                      >
+                        {videoBusyAction === 'native'
+                          ? 'Preparing Video…'
+                          : 'Share Playable Video'}
+                      </Button>
+                    </Stack>
+
+                    <Stack
+                      direction={{ xs: 'column', sm: 'row' }}
+                      spacing={1}
+                      useFlexGap
+                      sx={{ justifyContent: 'center', flexWrap: 'wrap' }}
+                    >
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        disabled={videoBusyAction !== null}
+                        onClick={() => void handleSharePlayableVideo('whatsapp')}
+                        sx={{
+                          width: { xs: '100%', sm: 'auto' },
+                          color: '#1F7A4C',
+                          borderColor: 'rgba(31, 122, 76, 0.45)',
+                        }}
+                      >
+                        WhatsApp
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        disabled={videoBusyAction !== null}
+                        onClick={() => void handleSharePlayableVideo('instagram')}
+                        sx={{
+                          width: { xs: '100%', sm: 'auto' },
+                          color: '#B1356B',
+                          borderColor: 'rgba(177, 53, 107, 0.45)',
+                        }}
+                      >
+                        Instagram
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        disabled={videoBusyAction !== null}
+                        onClick={() => void handleSharePlayableVideo('facebook')}
+                        sx={{
+                          width: { xs: '100%', sm: 'auto' },
+                          color: '#1877F2',
+                          borderColor: 'rgba(24, 119, 242, 0.45)',
+                        }}
+                      >
+                        Facebook
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        disabled={videoBusyAction !== null}
+                        onClick={() => void handleSharePlayableVideo('message')}
+                        startIcon={<MessageSquare size={13} />}
+                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                      >
+                        Message
+                      </Button>
+                    </Stack>
+                  </Stack>
+                </Stack>
+              </StationerySheet>
+            </Box>
+          ) : null}
 
           {/* PAGE 2 — THE WEDDING CELEBRATIONS & VENUE NAVIGATION */}
           <StationerySheet delay={0.12}>
