@@ -169,8 +169,8 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
             left: 10,
             right: 10,
             bottom: 10,
-            px: 1.25,
-            py: 0.6,
+            px: { xs: 1, sm: 1.25 },
+            py: 0.55,
             borderRadius: '999px',
             bgcolor: 'rgba(20, 29, 23, 0.84)',
             backdropFilter: 'blur(14px)',
@@ -178,14 +178,15 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
             border: '1px solid rgba(232, 217, 188, 0.32)',
             display: 'flex',
             alignItems: 'center',
-            gap: 1,
+            gap: { xs: 0.6, sm: 0.85 },
+            overflow: 'hidden',
           }}
         >
           <IconButton
             size="small"
             aria-label={isPlaying ? 'Pause video' : 'Play video'}
             onClick={togglePlay}
-            sx={{ color: '#F5E3BC', p: 0.6 }}
+            sx={{ color: '#F5E3BC', p: 0.55, flexShrink: 0 }}
           >
             {isPlaying ? <Pause size={16} /> : <Play size={16} fill="#F5E3BC" />}
           </IconButton>
@@ -196,7 +197,8 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
               color: '#E8D9BC',
               fontSize: '0.68rem',
               fontVariantNumeric: 'tabular-nums',
-              minWidth: 34,
+              minWidth: 28,
+              flexShrink: 0,
             }}
           >
             {formatTime(currentTime)}
@@ -210,6 +212,9 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
             value={Math.min(currentTime, duration || 100)}
             onChange={handleSeek}
             sx={{
+              flex: 1,
+              minWidth: 0,
+              width: 'auto',
               color: '#D2A65A',
               height: 3,
               py: 1,
@@ -231,14 +236,15 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
               color: 'rgba(232, 217, 188, 0.78)',
               fontSize: '0.68rem',
               fontVariantNumeric: 'tabular-nums',
-              minWidth: 34,
+              minWidth: 28,
               textAlign: 'right',
+              flexShrink: 0,
             }}
           >
             {formatTime(duration)}
           </Typography>
 
-          <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center' }}>
+          <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center', flexShrink: 0 }}>
             <IconButton
               size="small"
               aria-label={isMuted ? 'Unmute video' : 'Mute video'}
