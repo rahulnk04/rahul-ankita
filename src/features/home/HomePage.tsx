@@ -74,11 +74,11 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (showOpening) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
+      if (typeof window !== "undefined") {
+        window.scrollTo(0, 0);
+      }
+      document.documentElement.style.setProperty("--page-background", "#1F2A22");
+      return undefined;
     }
     const heroEl = document.getElementById("top");
     const isHeroInView = heroEl
@@ -86,7 +86,7 @@ export const HomePage: React.FC = () => {
       : false;
     document.documentElement.style.setProperty(
       "--page-background",
-      isHeroInView ? "#1F2A22" : "#F8F5EF",
+      isHeroInView ? "#141D17" : "#141D17",
     );
     return undefined;
   }, [showOpening]);
@@ -113,16 +113,25 @@ export const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <Box>
+    <Box
+      sx={
+        showOpening
+          ? {
+              height: "120lvh",
+              minHeight: "120vh",
+              overflow: "hidden",
+            }
+          : undefined
+      }
+    >
       <AnimatePresence>
         {showOpening ? (
           <Box
             key="invitation-opening-overlay"
             sx={{
-              position: "fixed",
-              inset: 0,
+              position: "relative",
+              minHeight: "100dvh",
               zIndex: 1400,
-              overflowY: "auto",
               bgcolor: "#1F2A22",
             }}
           >
@@ -140,6 +149,13 @@ export const HomePage: React.FC = () => {
           position: "relative",
           zIndex: 1,
           pointerEvents: showOpening ? "none" : "auto",
+          ...(showOpening
+            ? {
+                height: 0,
+                overflow: "hidden",
+                visibility: "hidden",
+              }
+            : {}),
         }}
       >
         <StickyNavbar onReplayOpening={handleReplayOpening} />
