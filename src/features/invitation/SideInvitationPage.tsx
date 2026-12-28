@@ -1062,7 +1062,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   />
 
                   {/* Download & Share Video Actions */}
-                  <Stack spacing={1.5} sx={{ width: '100%', maxWidth: 520, pt: 0.5 }}>
+                  <Stack spacing={1.75} sx={{ width: '100%', maxWidth: 500, pt: 0.5 }}>
                     <Stack
                       direction={{ xs: 'column', sm: 'row' }}
                       spacing={1.25}
@@ -1070,7 +1070,6 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     >
                       <Button
                         variant="contained"
-                        color="primary"
                         disabled={videoBusyAction !== null}
                         startIcon={
                           videoBusyAction === 'download' ? (
@@ -1080,7 +1079,23 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           )
                         }
                         onClick={() => void handleDownloadVideo()}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        sx={{
+                          width: { xs: '100%', sm: 'auto' },
+                          px: 3,
+                          py: 1.1,
+                          borderRadius: '999px',
+                          background: 'linear-gradient(135deg, #B9873B 0%, #8E6222 100%)',
+                          color: '#FFFDF9',
+                          fontWeight: 600,
+                          letterSpacing: '0.08em',
+                          boxShadow: '0 10px 24px rgba(142, 98, 34, 0.28)',
+                          transition: 'transform 180ms ease, box-shadow 180ms ease',
+                          '&:hover': {
+                            background: 'linear-gradient(135deg, #C79546 0%, #9E6E28 100%)',
+                            transform: 'translateY(-1px)',
+                            boxShadow: '0 14px 28px rgba(142, 98, 34, 0.34)',
+                          },
+                        }}
                       >
                         {videoBusyAction === 'download'
                           ? 'Downloading Video…'
@@ -1089,7 +1104,6 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
 
                       <Button
                         variant="outlined"
-                        color="primary"
                         disabled={videoBusyAction !== null}
                         startIcon={
                           videoBusyAction === 'native' ? (
@@ -1099,7 +1113,25 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           )
                         }
                         onClick={() => void handleSharePlayableVideo('native')}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        sx={{
+                          width: { xs: '100%', sm: 'auto' },
+                          px: 3,
+                          py: 1.1,
+                          borderRadius: '999px',
+                          background: 'linear-gradient(180deg, #FFFDF9 0%, #F4ECDC 100%)',
+                          color: '#6E4B19',
+                          borderColor: 'rgba(170, 122, 50, 0.55)',
+                          fontWeight: 600,
+                          letterSpacing: '0.08em',
+                          boxShadow: '0 6px 16px rgba(41, 37, 31, 0.06)',
+                          transition: 'transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease',
+                          '&:hover': {
+                            borderColor: '#AA7A32',
+                            background: 'linear-gradient(180deg, #FFFFFF 0%, #F7F0E2 100%)',
+                            transform: 'translateY(-1px)',
+                            boxShadow: '0 10px 20px rgba(142, 98, 34, 0.14)',
+                          },
+                        }}
                       >
                         {videoBusyAction === 'native'
                           ? 'Preparing Video…'
@@ -1107,62 +1139,135 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                       </Button>
                     </Stack>
 
-                    <Stack
-                      direction={{ xs: 'column', sm: 'row' }}
-                      spacing={1}
-                      useFlexGap
-                      sx={{ justifyContent: 'center', flexWrap: 'wrap' }}
+                    <Box
+                      sx={{
+                        display: 'grid',
+                        gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, auto)' },
+                        gap: 1,
+                        justifyContent: 'center',
+                      }}
                     >
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        disabled={videoBusyAction !== null}
-                        onClick={() => void handleSharePlayableVideo('whatsapp')}
-                        sx={{
-                          width: { xs: '100%', sm: 'auto' },
+                      {[
+                        {
+                          key: 'whatsapp' as const,
+                          label: 'WhatsApp',
                           color: '#1F7A4C',
-                          borderColor: 'rgba(31, 122, 76, 0.45)',
-                        }}
-                      >
-                        WhatsApp
-                      </Button>
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        disabled={videoBusyAction !== null}
-                        onClick={() => void handleSharePlayableVideo('instagram')}
-                        sx={{
-                          width: { xs: '100%', sm: 'auto' },
+                          borderColor: 'rgba(31, 122, 76, 0.32)',
+                          badgeBg: 'rgba(31, 122, 76, 0.11)',
+                          hoverBg: 'rgba(31, 122, 76, 0.06)',
+                          icon: (
+                            <Box
+                              component="svg"
+                              viewBox="0 0 24 24"
+                              sx={{ width: 14, height: 14 }}
+                              fill="currentColor"
+                            >
+                              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
+                            </Box>
+                          ),
+                        },
+                        {
+                          key: 'instagram' as const,
+                          label: 'Instagram',
                           color: '#B1356B',
-                          borderColor: 'rgba(177, 53, 107, 0.45)',
-                        }}
-                      >
-                        Instagram
-                      </Button>
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        disabled={videoBusyAction !== null}
-                        onClick={() => void handleSharePlayableVideo('facebook')}
-                        sx={{
-                          width: { xs: '100%', sm: 'auto' },
+                          borderColor: 'rgba(177, 53, 107, 0.32)',
+                          badgeBg: 'rgba(177, 53, 107, 0.11)',
+                          hoverBg: 'rgba(177, 53, 107, 0.06)',
+                          icon: (
+                            <Box
+                              component="svg"
+                              viewBox="0 0 24 24"
+                              sx={{ width: 14, height: 14 }}
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                            </Box>
+                          ),
+                        },
+                        {
+                          key: 'facebook' as const,
+                          label: 'Facebook',
                           color: '#1877F2',
-                          borderColor: 'rgba(24, 119, 242, 0.45)',
-                        }}
-                      >
-                        Facebook
-                      </Button>
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        disabled={videoBusyAction !== null}
-                        onClick={() => void handleSharePlayableVideo('message')}
-                        startIcon={<MessageSquare size={13} />}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
-                      >
-                        Message
-                      </Button>
-                    </Stack>
+                          borderColor: 'rgba(24, 119, 242, 0.32)',
+                          badgeBg: 'rgba(24, 119, 242, 0.11)',
+                          hoverBg: 'rgba(24, 119, 242, 0.06)',
+                          icon: (
+                            <Box
+                              component="svg"
+                              viewBox="0 0 24 24"
+                              sx={{ width: 14, height: 14 }}
+                              fill="currentColor"
+                            >
+                              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                            </Box>
+                          ),
+                        },
+                        {
+                          key: 'message' as const,
+                          label: 'Message',
+                          color: '#8E6222',
+                          borderColor: 'rgba(170, 122, 50, 0.38)',
+                          badgeBg: 'rgba(170, 122, 50, 0.12)',
+                          hoverBg: 'rgba(170, 122, 50, 0.08)',
+                          icon: <MessageSquare size={13} strokeWidth={2.2} />,
+                        },
+                      ].map((item) => (
+                        <Button
+                          key={item.key}
+                          size="small"
+                          variant="outlined"
+                          disabled={videoBusyAction !== null}
+                          onClick={() => void handleSharePlayableVideo(item.key)}
+                          sx={{
+                            px: 1.75,
+                            py: 0.75,
+                            borderRadius: '999px',
+                            bgcolor: 'rgba(255, 253, 249, 0.92)',
+                            color: item.color,
+                            borderColor: item.borderColor,
+                            fontWeight: 600,
+                            fontSize: '0.75rem',
+                            letterSpacing: '0.06em',
+                            gap: 0.85,
+                            boxShadow: '0 4px 12px rgba(41, 37, 31, 0.05)',
+                            transition: 'transform 160ms ease, background-color 160ms ease, border-color 160ms ease',
+                            '&:hover': {
+                              bgcolor: item.hoverBg,
+                              borderColor: item.color,
+                              transform: 'translateY(-1px)',
+                            },
+                          }}
+                        >
+                          <Box
+                            component="span"
+                            sx={{
+                              width: 24,
+                              height: 24,
+                              borderRadius: '50%',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              bgcolor: item.badgeBg,
+                              color: item.color,
+                              flexShrink: 0,
+                            }}
+                          >
+                            {videoBusyAction === item.key ? (
+                              <CircularProgress size={12} color="inherit" />
+                            ) : (
+                              item.icon
+                            )}
+                          </Box>
+                          {item.label}
+                        </Button>
+                      ))}
+                    </Box>
                   </Stack>
                 </Stack>
               </StationerySheet>
