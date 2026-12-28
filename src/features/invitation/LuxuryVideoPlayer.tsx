@@ -44,9 +44,11 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
   const [duration, setDuration] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
 
   useEffect(() => {
     setHasError(false);
+    setIsBuffering(false);
   }, [src]);
 
   useEffect(() => {
@@ -62,6 +64,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
     if (!vid) return;
     if (vid.paused) {
       setHasError(false);
+      setIsBuffering(true);
       try {
         await vid.play();
       } catch {
@@ -71,6 +74,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
           setIsMuted(true);
           await vid.play();
         } catch {
+          setIsBuffering(false);
           setHasError(true);
         }
       }
@@ -138,6 +142,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
         onClick={() => void togglePlay()}
       >
         <Box
+          key={src}
           ref={videoRef}
           component="video"
           playsInline
@@ -146,11 +151,24 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
           poster={poster}
           onPlay={() => {
             setHasError(false);
+            setIsBuffering(false);
             setIsPlaying(true);
           }}
-          onPause={() => setIsPlaying(false)}
-          onEnded={() => setIsPlaying(false)}
-          onError={() => setHasError(true)}
+          onPlaying={() => setIsBuffering(false)}
+          onWaiting={() => setIsBuffering(true)}
+          onCanPlay={() => setIsBuffering(false)}
+          onPause={() => {
+            setIsBuffering(false);
+            setIsPlaying(false);
+          }}
+          onEnded={() => {
+            setIsBuffering(false);
+            setIsPlaying(false);
+          }}
+          onError={() => {
+            setIsBuffering(false);
+            setHasError(true);
+          }}
           onTimeUpdate={(e: React.SyntheticEvent<HTMLVideoElement>) =>
             setCurrentTime(e.currentTarget.currentTime)
           }
@@ -215,7 +233,9 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
             >
               {hasError
                 ? "Unable to play video on this browser"
-                : "Tap to play invitation film"}
+                : isBuffering
+                  ? "Loading invitation film…"
+                  : "Tap to play invitation film"}
             </Typography>
           </Box>
         ) : null}
