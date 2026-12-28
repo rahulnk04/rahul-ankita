@@ -43,6 +43,11 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -52,11 +57,23 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
     return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     const vid = videoRef.current;
     if (!vid) return;
     if (vid.paused) {
-      void vid.play();
+      setHasError(false);
+      try {
+        await vid.play();
+      } catch {
+        // Fallback for strict mobile autoplay/unmuted policies: retry muted
+        try {
+          vid.muted = true;
+          setIsMuted(true);
+          await vid.play();
+        } catch {
+          setHasError(true);
+        }
+      }
     } else {
       vid.pause();
     }
@@ -118,18 +135,22 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
           border: "1px solid rgba(170, 122, 50, 0.4)",
           cursor: "pointer",
         }}
-        onClick={togglePlay}
+        onClick={() => void togglePlay()}
       >
         <Box
           ref={videoRef}
           component="video"
           playsInline
+          webkit-playsinline="true"
           preload="metadata"
           poster={poster}
-          src={src}
-          onPlay={() => setIsPlaying(true)}
+          onPlay={() => {
+            setHasError(false);
+            setIsPlaying(true);
+          }}
           onPause={() => setIsPlaying(false)}
           onEnded={() => setIsPlaying(false)}
+          onError={() => setHasError(true)}
           onTimeUpdate={(e: React.SyntheticEvent<HTMLVideoElement>) =>
             setCurrentTime(e.currentTarget.currentTime)
           }
@@ -143,7 +164,9 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
             objectFit: "cover",
             bgcolor: "#162019",
           }}
-        />
+        >
+          <source src={src} type="video/mp4" />
+        </Box>
 
         {/* Center Champagne-Gold Medallion Play Overlay (shown when paused) */}
         {!isPlaying ? (
@@ -190,7 +213,9 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
                 textShadow: "0 2px 10px rgba(0, 0, 0, 0.65)",
               }}
             >
-              Tap to play invitation film
+              {hasError
+                ? "Unable to play video on this browser"
+                : "Tap to play invitation film"}
             </Typography>
           </Box>
         ) : null}
