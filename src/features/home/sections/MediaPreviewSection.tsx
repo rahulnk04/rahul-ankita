@@ -39,12 +39,16 @@ export const MediaPreviewSection: React.FC = () => {
         position: "relative",
         overflow: "hidden",
         py: { xs: 9, md: 14 },
-        bgcolor: "background.default",
+        bgcolor: "#141D17",
         borderBottom: "1px solid",
         borderColor: "divider",
       }}
     >
-      <SectionBackdrop imageUrl="/images/rahul-ankita-our-dream-world-invitation-backdrop.webp" opacity={0.24} />
+      <SectionBackdrop
+        imageUrl="/images/rahul-ankita-our-dream-world-invitation-backdrop.webp"
+        opacity={0.85}
+        darkScrim
+      />
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <EditorialReveal>
           <Stack
@@ -53,12 +57,13 @@ export const MediaPreviewSection: React.FC = () => {
               alignItems: "center",
               textAlign: "center",
               mb: { xs: 5, md: 7 },
+              textShadow: "0 2px 14px rgba(0, 0, 0, 0.55)",
             }}
           >
-            <Typography variant="decorative" color="primary.main">
+            <Typography variant="decorative" sx={{ color: "#F5E3BC" }}>
               Captured Memories
             </Typography>
-            <Typography variant="h2" component="h2">
+            <Typography variant="h2" component="h2" sx={{ color: "#FFFDF9" }}>
               Photographs &amp; Films
             </Typography>
             <BotanicalDivider tone="gold" />

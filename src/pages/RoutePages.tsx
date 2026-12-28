@@ -43,39 +43,47 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
     <Box
       sx={{
         position: 'relative',
-        minHeight: '100vh',
-        bgcolor: '#1F2A22',
+        minHeight: '100dvh',
+        bgcolor: 'transparent',
         display: 'flex',
         alignItems: 'center',
-        py: { xs: 8, md: 12 },
+        pt: { xs: 'calc(24px + env(safe-area-inset-top))', md: 12 },
+        pb: { xs: 'calc(32px + env(safe-area-inset-bottom))', md: 12 },
       }}
     >
       <Box
-        component="img"
-        src={resolveAssetUrl('/images/rahul-ankita-our-dream-world-invitation-backdrop.webp')}
-        alt=""
         aria-hidden="true"
         sx={{
-          position: 'fixed',
+          position: 'absolute',
           inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: '50% 35%',
-          opacity: 0.42,
+          zIndex: 0,
           pointerEvents: 'none',
+          overflow: 'hidden',
         }}
-      />
-      <Box
-        aria-hidden="true"
-        sx={{
-          position: 'fixed',
-          inset: 0,
-          background:
-            'radial-gradient(circle at 50% 35%, rgba(31, 42, 34, 0.38) 0%, rgba(20, 29, 23, 0.8) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
+      >
+        <Box
+          component="img"
+          src={resolveAssetUrl('/images/rahul-ankita-our-dream-world-invitation-backdrop.webp')}
+          alt=""
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: '50% 35%',
+            opacity: 0.42,
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'radial-gradient(circle at 50% 35%, rgba(31, 42, 34, 0.38) 0%, rgba(20, 29, 23, 0.8) 100%)',
+          }}
+        />
+      </Box>
       <Container maxWidth="sm" sx={{ position: 'relative', zIndex: 1 }}>
         <Box
           sx={{

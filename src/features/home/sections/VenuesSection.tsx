@@ -669,7 +669,7 @@ const VenueCard: React.FC<{
                         onClick={() => void copyToClipboard('copy')}
                         sx={{
                           border: '1px solid rgba(170, 122, 50, 0.4)',
-                          borderRadius: '8px',
+                          borderRadius: '50%',
                           color: copiedKey === 'copy' ? 'success.main' : 'primary.dark',
                           bgcolor: 'background.default',
                           '&:hover': { bgcolor: 'champagne.light' },
@@ -690,7 +690,7 @@ const VenueCard: React.FC<{
                           aria-label={`Share ${venue.name} on WhatsApp`}
                           sx={{
                             border: '1px solid rgba(170, 122, 50, 0.4)',
-                            borderRadius: '8px',
+                            borderRadius: '50%',
                             color: '#1F7A4C',
                             bgcolor: 'background.default',
                             '&:hover': { bgcolor: 'champagne.light' },
@@ -721,7 +721,7 @@ const VenueCard: React.FC<{
                         onClick={() => void handleInstagramShare()}
                         sx={{
                           border: '1px solid rgba(170, 122, 50, 0.4)',
-                          borderRadius: '8px',
+                          borderRadius: '50%',
                           color: '#B1356B',
                           bgcolor: 'background.default',
                           '&:hover': { bgcolor: 'champagne.light' },
@@ -755,7 +755,7 @@ const VenueCard: React.FC<{
                           aria-label={`Share ${venue.name} on Facebook`}
                           sx={{
                             border: '1px solid rgba(170, 122, 50, 0.4)',
-                            borderRadius: '8px',
+                            borderRadius: '50%',
                             color: '#1877F2',
                             bgcolor: 'background.default',
                             '&:hover': { bgcolor: 'champagne.light' },
@@ -821,28 +821,33 @@ export const VenuesSection: React.FC = () => {
         overflow: 'hidden',
         scrollMarginTop: { xs: '72px', md: '84px' },
         py: { xs: 9, md: 14 },
-        bgcolor: 'background.default',
+        bgcolor: '#141D17',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <SectionBackdrop imageUrl={HERO_MEDIA.celebrationsBackdropUrl} opacity={0.24} />
+      <SectionBackdrop imageUrl={HERO_MEDIA.celebrationsBackdropUrl} opacity={0.85} darkScrim />
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1}
-            sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 9 } }}
+            sx={{
+              alignItems: 'center',
+              textAlign: 'center',
+              mb: { xs: 6, md: 9 },
+              textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+            }}
           >
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: 'primary.main' }}>
+            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: '#F5E3BC' }}>
               <Compass size={18} />
-              <Typography variant="decorative" color="primary.main">
+              <Typography variant="decorative" sx={{ color: '#F5E3BC' }}>
                 The Wedding Celebrations
               </Typography>
             </Stack>
-            <Typography variant="h2" component="h2">
+            <Typography variant="h2" component="h2" sx={{ color: '#FFFDF9' }}>
               Wedding Venues
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 580 }}>
+            <Typography variant="body1" sx={{ maxWidth: 580, color: 'rgba(255, 248, 237, 0.9)' }}>
               Wedding, Reception, and pre-wedding celebration venues — with ceremony timings,
               addresses, interactive maps, and scannable QR codes.
             </Typography>
@@ -856,19 +861,23 @@ export const VenuesSection: React.FC = () => {
               <EditorialReveal>
                 <Stack
                   spacing={0.5}
-                  sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 4, md: 5 } }}
+                  sx={{
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    mb: { xs: 4, md: 5 },
+                    textShadow: '0 2px 12px rgba(0, 0, 0, 0.55)',
+                  }}
                 >
                   <Typography
                     variant="decorative"
-                    color="primary.main"
-                    sx={{ fontSize: { xs: '1.85rem', md: '2.2rem' } }}
+                    sx={{ fontSize: { xs: '1.85rem', md: '2.2rem' }, color: '#F5E3BC' }}
                   >
                     {group.eyebrow}
                   </Typography>
-                  <Typography variant="h3" component="h3">
+                  <Typography variant="h3" component="h3" sx={{ color: '#FFFDF9' }}>
                     {group.heading}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 480 }}>
+                  <Typography variant="body2" sx={{ maxWidth: 480, color: 'rgba(255, 248, 237, 0.88)' }}>
                     {group.subtitle}
                   </Typography>
                   <BotanicalDivider tone={group.dividerTone} />

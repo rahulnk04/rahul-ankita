@@ -1,6 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, Button, Chip, CircularProgress, Container, Grid, Stack, Typography } from '@mui/material';
-import { motion } from 'motion/react';
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Container,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { motion } from "motion/react";
 import {
   ArrowLeft,
   Calendar,
@@ -13,7 +22,6 @@ import {
   Download,
   Film,
   Globe,
-  Home,
   MapPin,
   MessageSquare,
   Navigation,
@@ -22,9 +30,9 @@ import {
   Sparkles,
   Sun,
   Wine,
-} from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
-import { Link as RouterLink } from 'react-router-dom';
+} from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { Link as RouterLink } from "react-router-dom";
 import {
   ROUTES,
   VENUES,
@@ -32,12 +40,12 @@ import {
   formatCoupleImageAlt,
   resolveAssetUrl,
   type FamilySide,
-} from '../../content';
-import { useCountdown } from '../../hooks/useCountdown';
-import { BotanicalDivider } from '../home/components/BotanicalDivider';
-import { QuickLinksFab } from '../home/components/QuickLinksFab';
-import { MusicControl } from '../music/MusicControl';
-import { LuxuryVideoPlayer } from './LuxuryVideoPlayer';
+} from "../../content";
+import { useCountdown } from "../../hooks/useCountdown";
+import { BotanicalDivider } from "../home/components/BotanicalDivider";
+import { QuickLinksFab } from "../home/components/QuickLinksFab";
+import { MusicControl } from "../music/MusicControl";
+import { LuxuryVideoPlayer } from "./LuxuryVideoPlayer";
 
 const LeafPair: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
   <Box
@@ -47,9 +55,9 @@ const LeafPair: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
     sx={{
       width: 24,
       height: 12,
-      color: 'primary.main',
+      color: "primary.main",
       opacity: 0.85,
-      transform: flip ? 'scaleX(-1)' : 'none',
+      transform: flip ? "scaleX(-1)" : "none",
       flexShrink: 0,
     }}
   >
@@ -64,19 +72,19 @@ const LeafPair: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
 );
 
 const CornerGarland: React.FC<{
-  position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+  position: "top-left" | "top-right" | "bottom-left" | "bottom-right";
 }> = ({ position }) => {
   const transformMap = {
-    'top-left': 'none',
-    'top-right': 'scaleX(-1)',
-    'bottom-left': 'scaleY(-1)',
-    'bottom-right': 'scale(-1, -1)',
+    "top-left": "none",
+    "top-right": "scaleX(-1)",
+    "bottom-left": "scaleY(-1)",
+    "bottom-right": "scale(-1, -1)",
   };
   const posStyles = {
-    'top-left': { top: 12, left: 12 },
-    'top-right': { top: 12, right: 12 },
-    'bottom-left': { bottom: 12, left: 12 },
-    'bottom-right': { bottom: 12, right: 12 },
+    "top-left": { top: 12, left: 12 },
+    "top-right": { top: 12, right: 12 },
+    "bottom-left": { bottom: 12, left: 12 },
+    "bottom-right": { bottom: 12, right: 12 },
   };
 
   return (
@@ -85,17 +93,23 @@ const CornerGarland: React.FC<{
       viewBox="0 0 96 96"
       aria-hidden="true"
       sx={{
-        position: 'absolute',
+        position: "absolute",
         ...posStyles[position],
         width: { xs: 56, sm: 76 },
         height: { xs: 56, sm: 76 },
-        color: 'primary.main',
+        color: "primary.main",
         opacity: 0.48,
         transform: transformMap[position],
-        pointerEvents: 'none',
+        pointerEvents: "none",
       }}
     >
-      <g fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         {/* Main sweeping vines */}
         <path d="M6 6 C28 6, 48 14, 68 32" />
         <path d="M6 6 C6 28, 14 48, 32 68" />
@@ -120,26 +134,51 @@ const CornerGarland: React.FC<{
 };
 
 const LaurelMonogram: React.FC<{ monogram: string }> = ({ monogram }) => (
-  <Box sx={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', px: 3, py: 0.5 }}>
+  <Box
+    sx={{
+      position: "relative",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      px: 3,
+      py: 0.5,
+    }}
+  >
     <Box
       component="svg"
       viewBox="0 0 140 52"
       aria-hidden="true"
-      sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', color: 'primary.main', opacity: 0.65 }}
+      sx={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        color: "primary.main",
+        opacity: 0.65,
+      }}
     >
-      <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      >
         <path d="M40 42 C20 34, 16 16, 30 8" />
         <path d="M100 42 C120 34, 124 16, 110 8" />
         <path d="M25 28 L18 23 M23 18 L18 12 M30 37 L24 38" />
         <path d="M115 28 L122 23 M117 18 L122 12 M110 37 L116 38" />
-        <path d="M70 46 C67 43, 64 40, 67 38 C69 37, 70 39, 70 39 C70 39, 71 37, 73 38 C76 40, 73 43, 70 46 Z" fill="currentColor" opacity="0.45" />
+        <path
+          d="M70 46 C67 43, 64 40, 67 38 C69 37, 70 39, 70 39 C70 39, 71 37, 73 38 C76 40, 73 43, 70 46 Z"
+          fill="currentColor"
+          opacity="0.45"
+        />
       </g>
     </Box>
     <Typography
       sx={{
         fontFamily: '"Great Vibes", cursive',
-        fontSize: '1.65rem',
-        color: 'primary.dark',
+        fontSize: "1.65rem",
+        color: "primary.dark",
         lineHeight: 1,
         px: 1.5,
       }}
@@ -154,9 +193,20 @@ const ChandelierSwagSvg: React.FC = () => (
     component="svg"
     viewBox="0 0 220 56"
     aria-hidden="true"
-    sx={{ width: { xs: 170, sm: 210 }, height: 50, color: 'primary.main', mb: 0.5 }}
+    sx={{
+      width: { xs: 170, sm: 210 },
+      height: 50,
+      color: "primary.main",
+      mb: 0.5,
+    }}
   >
-    <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       {/* Draped Curtains */}
       <path d="M10 8 Q55 34 95 16" opacity="0.65" />
       <path d="M210 8 Q165 34 125 16" opacity="0.65" />
@@ -181,9 +231,15 @@ const GaneshaCrest: React.FC = () => (
     component="svg"
     viewBox="0 0 80 56"
     aria-hidden="true"
-    sx={{ width: 72, height: 50, color: 'primary.main' }}
+    sx={{ width: 72, height: 50, color: "primary.main" }}
   >
-    <g fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.35"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M40 8 C32 8, 26 14, 26 22 C26 28, 30 33, 35 35 C37 36, 38 41, 35 45 C33 47, 29 46, 29 43" />
       <path d="M40 8 C48 8, 54 14, 54 22 C54 28, 50 32, 46 34" />
       <path d="M26 20 C19 18, 16 24, 19 29 C22 33, 27 31, 28 27" />
@@ -202,9 +258,15 @@ const JagannathCrest: React.FC = () => (
     component="svg"
     viewBox="0 0 110 46"
     aria-hidden="true"
-    sx={{ width: 100, height: 42, color: 'primary.main' }}
+    sx={{ width: 100, height: 42, color: "primary.main" }}
   >
-    <g fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <rect x="16" y="14" width="20" height="22" rx="8" />
       <circle cx="22" cy="23" r="2.2" />
       <circle cx="30" cy="23" r="2.2" />
@@ -220,10 +282,10 @@ const JagannathCrest: React.FC = () => (
   </Box>
 );
 
-const StationerySheet: React.FC<{ children: React.ReactNode; delay?: number }> = ({
-  children,
-  delay = 0,
-}) => (
+const StationerySheet: React.FC<{
+  children: React.ReactNode;
+  delay?: number;
+}> = ({ children, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
@@ -231,23 +293,23 @@ const StationerySheet: React.FC<{ children: React.ReactNode; delay?: number }> =
   >
     <Box
       sx={{
-        position: 'relative',
-        borderRadius: '18px',
+        position: "relative",
+        borderRadius: "18px",
         background:
-          'radial-gradient(circle at 15% 12%, rgba(232, 217, 188, 0.18) 0%, transparent 42%), radial-gradient(circle at 88% 88%, rgba(190, 204, 189, 0.12) 0%, transparent 44%), linear-gradient(180deg, #FFFDF9 0%, #FAF5EB 100%)',
-        border: '1px solid rgba(170, 122, 50, 0.45)',
+          "radial-gradient(circle at 15% 12%, rgba(232, 217, 188, 0.18) 0%, transparent 42%), radial-gradient(circle at 88% 88%, rgba(190, 204, 189, 0.12) 0%, transparent 44%), linear-gradient(180deg, #FFFDF9 0%, #FAF5EB 100%)",
+        border: "1px solid rgba(170, 122, 50, 0.45)",
         boxShadow:
-          '0 24px 60px rgba(41, 37, 31, 0.1), inset 0 0 0 8px rgba(252, 248, 239, 0.75), inset 0 0 0 9px rgba(170, 122, 50, 0.22)',
+          "0 24px 60px rgba(41, 37, 31, 0.1), inset 0 0 0 8px rgba(252, 248, 239, 0.75), inset 0 0 0 9px rgba(170, 122, 50, 0.22)",
         px: { xs: 2.5, sm: 5, md: 7 },
         py: { xs: 4.5, sm: 5.5, md: 6.5 },
-        overflow: 'hidden',
+        overflow: "hidden",
       }}
     >
       <CornerGarland position="top-left" />
       <CornerGarland position="top-right" />
       <CornerGarland position="bottom-left" />
       <CornerGarland position="bottom-right" />
-      <Box sx={{ position: 'relative', zIndex: 1 }}>{children}</Box>
+      <Box sx={{ position: "relative", zIndex: 1 }}>{children}</Box>
     </Box>
   </motion.div>
 );
@@ -260,7 +322,7 @@ function buildGoogleCalendarUrl(params: {
   details: string;
 }): string {
   const query = new URLSearchParams({
-    action: 'TEMPLATE',
+    action: "TEMPLATE",
     text: params.title,
     dates: `${params.startUTC}/${params.endUTC}`,
     location: params.location,
@@ -297,70 +359,79 @@ interface SideInviteConfig {
 
 const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
   groom: {
-    pageTitle: "Groom's Wedding Invitation | Rahul Ranjan Nayak & Ankita Behera",
+    pageTitle:
+      "Groom's Wedding Invitation | Rahul Ranjan Nayak & Ankita Behera",
     route: ROUTES.inviteGroom,
-    monogram: 'R & A',
-    hostsLine: 'Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak',
-    inviteLine: 'cordially invite you to celebrate the wedding of our Son',
-    firstPersonName: 'Rahul (Lucky)',
-    secondPersonName: 'Ankita (Pooja)',
-    parentagePrefix: 'Daughter of',
-    parentageNames: 'Sri Gautam Behera & Srimati Anupama Behera',
-    portraitUrl: '/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp',
-    videoPath: '/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4',
-    videoFileName: 'Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4',
+    monogram: "R & A",
+    hostsLine: "Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak",
+    inviteLine: "cordially invite you to celebrate the wedding of our Son",
+    firstPersonName: "Rahul (Lucky)",
+    secondPersonName: "Ankita (Pooja)",
+    parentagePrefix: "Daughter of",
+    parentageNames: "Sri Gautam Behera & Srimati Anupama Behera",
+    portraitUrl:
+      "/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp",
+    videoPath:
+      "/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4",
+    videoFileName: "Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4",
     familyLines: [
-      'Biraja Prasad Nath & Sulagna Dash',
-      'Rohan Ranjan Nayak & Rohit Nath',
-      'Babaji Nayak & Manjulata Nayak',
-      'Cousins: Manoj, Manas, Monorama, Biswa & Dharma',
-      'Paw Family: Jackleen, Cuty, Beauty & Sweety 🐾',
+      "Biraja Prasad Nath & Sulagna Dash",
+      "Rohan Ranjan Nayak & Rohit Nath",
+      "Babaji Nayak & Manjulata Nayak",
+      "Cousins: Manoj, Manas, Monorama, Biswa & Dharma",
+      "Paw Family: Jackleen, Cuty, Beauty & Sweety 🐾",
     ],
     whatsappIntro:
-      'Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak cordially invite you to celebrate the wedding of Rahul Ranjan Nayak (Lucky) & Ankita Behera (Pooja) on 29 January 2027.',
+      "Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak cordially invite you to celebrate the wedding of Rahul Ranjan Nayak (Lucky) & Ankita Behera (Pooja) on 29 January 2027.",
     haldi: {
-      imageUrl: '/images/events/groom-haldi.webp',
-      venueName: 'Parbati Palace',
-      venueAddress: 'Plot No. 606, Bomikhal, Bhubaneswar, Odisha – 751010',
-      attire: 'Attire: Festive Yellow & Marigold',
-      mapsUrl: VENUES['groom-haldi-venue'].googleMapsUrl ?? '',
+      imageUrl: "/images/events/groom-haldi.webp",
+      venueName: "Parbati Palace",
+      venueAddress: "Plot No. 606, Bomikhal, Bhubaneswar, Odisha – 751010",
+      attire: "Attire: Festive Yellow & Marigold",
+      mapsUrl: VENUES["groom-haldi-venue"].googleMapsUrl ?? "",
       calendarTitle: "Rahul & Ankita — Groom's Haldi & Mehendi",
-      calendarDetails: 'Turmeric blessings, folk music, and family celebrations.',
+      calendarDetails:
+        "Turmeric blessings, folk music, and family celebrations.",
     },
   },
   bride: {
-    pageTitle: "Bride's Wedding Invitation | Ankita Behera & Rahul Ranjan Nayak",
+    pageTitle:
+      "Bride's Wedding Invitation | Ankita Behera & Rahul Ranjan Nayak",
     route: ROUTES.inviteBride,
-    monogram: 'A & R',
-    hostsLine: 'Sri Gautam Behera & Srimati Anupama Behera',
-    inviteLine: 'cordially invite you to celebrate the wedding of our Daughter',
-    firstPersonName: 'Ankita (Pooja)',
-    secondPersonName: 'Rahul (Lucky)',
-    parentagePrefix: 'Son of',
-    parentageNames: 'Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak',
-    portraitUrl: '/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp',
+    monogram: "A & R",
+    hostsLine: "Sri Gautam Behera & Srimati Anupama Behera",
+    inviteLine: "cordially invite you to celebrate the wedding of our Daughter",
+    firstPersonName: "Ankita (Pooja)",
+    secondPersonName: "Rahul (Lucky)",
+    parentagePrefix: "Son of",
+    parentageNames: "Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak",
+    portraitUrl:
+      "/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp",
     familyLines: [
-      'Sri Govardhan Behera & Srimati Parbati',
-      'Sri Ankit Behera',
-      'Sri Susant Kumar & Srimati Shika',
-      'Sri Amar Kumar, Sri Biswanath & Srimati Sorojini',
-      'Cousins: Anshuman, Ayushman, Krishna, Itishree, Charchika & Bijay',
+      "Sri Govardhan Behera & Srimati Parbati",
+      "Sri Ankit Behera",
+      "Sri Susant Kumar & Srimati Shika",
+      "Sri Amar Kumar, Sri Biswanath & Srimati Sorojini",
+      "Cousins: Anshuman, Ayushman, Krishna, Itishree, Charchika & Bijay",
     ],
     whatsappIntro:
-      'Sri Gautam Behera & Srimati Anupama Behera cordially invite you to celebrate the wedding of Ankita Behera (Pooja) & Rahul Ranjan Nayak (Lucky) on 29 January 2027.',
+      "Sri Gautam Behera & Srimati Anupama Behera cordially invite you to celebrate the wedding of Ankita Behera (Pooja) & Rahul Ranjan Nayak (Lucky) on 29 January 2027.",
     haldi: {
-      imageUrl: '/images/events/bride-haldi-mehendi.webp',
-      venueName: 'Binjharpur, Mohanty Sahi',
-      venueAddress: 'Near Binjharpur Police Station, Jajpur, Odisha – 755004',
-      attire: 'Attire: Henna Green & Festive Pastels',
-      mapsUrl: VENUES['bride-haldi-venue'].googleMapsUrl ?? '',
+      imageUrl: "/images/events/bride-haldi-mehendi.webp",
+      venueName: "Binjharpur, Mohanty Sahi",
+      venueAddress: "Near Binjharpur Police Station, Jajpur, Odisha – 755004",
+      attire: "Attire: Henna Green & Festive Pastels",
+      mapsUrl: VENUES["bride-haldi-venue"].googleMapsUrl ?? "",
       calendarTitle: "Rahul & Ankita — Bride's Haldi & Mehendi",
-      calendarDetails: 'Henna, folk songs, and traditional blessings at Binjharpur.',
+      calendarDetails:
+        "Henna, folk songs, and traditional blessings at Binjharpur.",
     },
   },
 };
 
-export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => {
+export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
+  side,
+}) => {
   const [copied, setCopied] = useState(false);
   const [videoBusyAction, setVideoBusyAction] = useState<string | null>(null);
   const cachedVideoFileRef = useRef<File | null>(null);
@@ -370,15 +441,78 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
   useEffect(() => {
     const previousTitle = document.title;
     document.title = config.pageTitle;
+    document.documentElement.style.setProperty("--page-background", "#141D17");
     return () => {
       document.title = previousTitle;
+      document.documentElement.style.setProperty("--page-background", "#F8F5EF");
     };
   }, [config.pageTitle]);
 
-  const publicSiteUrl = 'https://rahul-ankita-ten.vercel.app/';
+  const resolvedVideoUrl = config.videoPath
+    ? resolveAssetUrl(config.videoPath)
+    : "";
+
+  useEffect(() => {
+    if (!resolvedVideoUrl) return;
+
+    const scriptId = "invite-video-jsonld";
+    let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement("script");
+      scriptEl.id = scriptId;
+      scriptEl.type = "application/ld+json";
+      document.head.appendChild(scriptEl);
+    }
+
+    const posterUrl = resolveAssetUrl(config.portraitUrl);
+    const pageUrl = `https://rahul-ankita-ten.vercel.app${config.route}`;
+
+    scriptEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "@id": `${pageUrl}#video`,
+      name: `${config.pageTitle} — Video Invitation`,
+      description: `Official ${side === "groom" ? "Groom Side" : "Bride Side"} wedding invitation video of Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — 29 January 2027 in Odisha, India.`,
+      thumbnailUrl: [
+        posterUrl,
+        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-wedding-og-preview.jpg",
+      ],
+      uploadDate: "2026-12-28T00:00:00+05:30",
+      duration: "PT1M25S",
+      contentUrl: resolvedVideoUrl,
+      embedUrl: pageUrl,
+    });
+
+    const ogVideoUpdates: Array<[string, string]> = [
+      ["og:video", resolvedVideoUrl],
+      ["og:video:secure_url", resolvedVideoUrl],
+      ["og:video:type", "video/mp4"],
+    ];
+    const previousValues = new Map<string, string | null>();
+    ogVideoUpdates.forEach(([prop, val]) => {
+      const meta = document.querySelector(`meta[property="${prop}"]`);
+      if (meta) {
+        previousValues.set(prop, meta.getAttribute("content"));
+        meta.setAttribute("content", val);
+      }
+    });
+
+    return () => {
+      const existing = document.getElementById(scriptId);
+      if (existing) existing.remove();
+      previousValues.forEach((prev, prop) => {
+        const meta = document.querySelector(`meta[property="${prop}"]`);
+        if (meta && prev !== null) {
+          meta.setAttribute("content", prev);
+        }
+      });
+    };
+  }, [resolvedVideoUrl, config.pageTitle, side, config.portraitUrl, config.route]);
+
+  const publicSiteUrl = "https://rahul-ankita-ten.vercel.app/";
 
   const websiteUrl =
-    typeof window !== 'undefined'
+    typeof window !== "undefined"
       ? `${window.location.origin}${config.route}`
       : `https://rahul-ankita-ten.vercel.app${config.route}`;
 
@@ -389,7 +523,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
 
   const handleCopyLink = async () => {
     try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareFullText);
         setCopied(true);
         window.setTimeout(() => setCopied(false), 2200);
@@ -409,7 +543,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
     if (!response.ok) return null;
     const blob = await response.blob();
     const file = new File([blob], config.videoFileName, {
-      type: blob.type || 'video/mp4',
+      type: blob.type || "video/mp4",
     });
     cachedVideoFileRef.current = file;
     return file;
@@ -417,12 +551,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
 
   const handleDownloadVideo = async () => {
     if (!videoUrl || !config.videoFileName) return;
-    setVideoBusyAction('download');
+    setVideoBusyAction("download");
     try {
       const file = await getPlayableVideoFile();
       if (file) {
         const blobUrl = URL.createObjectURL(file);
-        const link = document.createElement('a');
+        const link = document.createElement("a");
         link.href = blobUrl;
         link.download = config.videoFileName;
         document.body.appendChild(link);
@@ -436,19 +570,19 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
     } finally {
       setVideoBusyAction(null);
     }
-    window.open(videoUrl, '_blank', 'noopener,noreferrer');
+    window.open(videoUrl, "_blank", "noopener,noreferrer");
   };
 
   const handleSharePlayableVideo = async (
-    platform: 'whatsapp' | 'instagram' | 'facebook' | 'message' | 'native'
+    platform: "whatsapp" | "instagram" | "facebook" | "message" | "native",
   ) => {
     if (!videoUrl) return;
     setVideoBusyAction(platform);
     try {
       if (
-        typeof navigator !== 'undefined' &&
-        typeof navigator.share === 'function' &&
-        typeof navigator.canShare === 'function'
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function"
       ) {
         const file = await getPlayableVideoFile();
         if (file && navigator.canShare({ files: [file] })) {
@@ -466,31 +600,38 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
       setVideoBusyAction(null);
     }
 
-    if (platform === 'whatsapp') {
+    if (platform === "whatsapp") {
       window.open(
         `https://wa.me/?text=${encodeURIComponent(videoShareText)}`,
-        '_blank',
-        'noopener,noreferrer'
+        "_blank",
+        "noopener,noreferrer",
       );
-    } else if (platform === 'facebook') {
+    } else if (platform === "facebook") {
       window.open(
         `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(videoUrl)}&quote=${encodeURIComponent(videoShareText)}`,
-        '_blank',
-        'noopener,noreferrer'
+        "_blank",
+        "noopener,noreferrer",
       );
-    } else if (platform === 'message') {
+    } else if (platform === "message") {
       window.location.href = `sms:?&body=${encodeURIComponent(videoShareText)}`;
     } else {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         void navigator.clipboard.writeText(videoShareText);
       }
-      window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener,noreferrer');
+      window.open(
+        "https://www.instagram.com/direct/inbox/",
+        "_blank",
+        "noopener,noreferrer",
+      );
     }
   };
 
   const handleInstagramShare = () => {
     void handleCopyLink();
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function"
+    ) {
       void navigator
         .share({
           title: config.pageTitle,
@@ -502,120 +643,137 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
         });
       return;
     }
-    if (typeof window !== 'undefined') {
-      window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener,noreferrer');
+    if (typeof window !== "undefined") {
+      window.open(
+        "https://www.instagram.com/direct/inbox/",
+        "_blank",
+        "noopener,noreferrer",
+      );
     }
   };
 
   const qrItems = [
     {
-      label: 'Wedding website',
+      label: "Wedding website",
       icon: <Globe size={13} />,
       url: publicSiteUrl,
     },
     {
-      label: 'Haldi & Mehendi',
+      label: "Haldi & Mehendi",
       icon: <Sun size={13} />,
       url: config.haldi.mapsUrl || websiteUrl,
     },
     {
-      label: 'Wedding venue',
+      label: "Wedding venue",
       icon: <Crown size={13} />,
-      url: VENUES['prakash-mandap'].googleMapsUrl ?? websiteUrl,
+      url: VENUES["prakash-mandap"].googleMapsUrl ?? websiteUrl,
     },
     {
-      label: 'Reception venue',
+      label: "Reception venue",
       icon: <Wine size={13} />,
-      url: VENUES['sindoor-convention'].googleMapsUrl ?? websiteUrl,
+      url: VENUES["sindoor-convention"].googleMapsUrl ?? websiteUrl,
     },
   ];
 
   const haldiCalUrl = buildGoogleCalendarUrl({
     title: config.haldi.calendarTitle,
-    startUTC: '20270128T043000Z',
-    endUTC: '20270128T163000Z',
+    startUTC: "20270128T043000Z",
+    endUTC: "20270128T163000Z",
     location: `${config.haldi.venueName}, ${config.haldi.venueAddress}`,
     details: config.haldi.calendarDetails,
   });
 
   const weddingCalUrl = buildGoogleCalendarUrl({
-    title: 'Rahul & Ankita — Wedding Ceremony',
-    startUTC: '20270129T133000Z',
-    endUTC: '20270129T183000Z',
-    location: 'Prakash Mandap and Conference Hall, Baruneswar Road, Murbil, Jajpur, Odisha – 755027',
-    details: 'Sacred wedding ceremony of Rahul Ranjan Nayak & Ankita Behera.',
+    title: "Rahul & Ankita — Wedding Ceremony",
+    startUTC: "20270129T133000Z",
+    endUTC: "20270129T183000Z",
+    location:
+      "Prakash Mandap and Conference Hall, Baruneswar Road, Murbil, Jajpur, Odisha – 755027",
+    details: "Sacred wedding ceremony of Rahul Ranjan Nayak & Ankita Behera.",
   });
 
   const receptionCalUrl = buildGoogleCalendarUrl({
-    title: 'Rahul & Ankita — Wedding Reception',
-    startUTC: '20270131T133000Z',
-    endUTC: '20270131T173000Z',
+    title: "Rahul & Ankita — Wedding Reception",
+    startUTC: "20270131T133000Z",
+    endUTC: "20270131T173000Z",
     location:
-      'Sindoor Convention & Residency, Plot No. 1122/225, Cuttack–Puri Bypass Road, Bhubaneswar, Odisha – 751002',
-    details: 'Grand evening wedding reception.',
+      "Sindoor Convention & Residency, Plot No. 1122/225, Cuttack–Puri Bypass Road, Bhubaneswar, Odisha – 751002",
+    details: "Grand evening wedding reception.",
   });
 
   const countdownUnits = [
-    { label: 'Days', value: countdown.days },
-    { label: 'Hours', value: countdown.hours },
-    { label: 'Min', value: countdown.minutes },
-    { label: 'Sec', value: countdown.seconds },
+    { label: "Days", value: countdown.days },
+    { label: "Hours", value: countdown.hours },
+    { label: "Min", value: countdown.minutes },
+    { label: "Sec", value: countdown.seconds },
   ];
 
   return (
     <Box
       sx={{
-        position: 'relative',
-        minHeight: '100vh',
-        bgcolor: '#1F2A22',
-        pt: { xs: 4, md: 7 },
-        pb: { xs: 'calc(104px + env(safe-area-inset-bottom))', md: 13 },
-        '@media print': {
+        position: "relative",
+        minHeight: "100dvh",
+        bgcolor: "#141D17",
+        "@media print": {
           py: 0,
-          bgcolor: '#FFFFFF',
+          bgcolor: "#FFFFFF",
         },
       }}
     >
-      {/* Fixed Home Start-Screen Backdrop Image */}
-      <Box
-        component="img"
-        src={resolveAssetUrl('/images/rahul-ankita-our-dream-world-invitation-backdrop.webp')}
-        alt=""
-        aria-hidden="true"
-        sx={{
-          position: 'fixed',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: '50% 35%',
-          opacity: 0.42,
-          pointerEvents: 'none',
-          '@media print': { display: 'none' },
-        }}
-      />
+      {/* Full-Height In-Flow Backdrop (scrolls edge-to-edge behind iPhone Dynamic Island & Safari bar just like main page) */}
       <Box
         aria-hidden="true"
         sx={{
-          position: 'fixed',
+          position: "absolute",
           inset: 0,
-          background:
-            'radial-gradient(circle at 50% 25%, rgba(31, 42, 34, 0.35) 0%, rgba(20, 29, 23, 0.78) 100%)',
-          pointerEvents: 'none',
-          '@media print': { display: 'none' },
+          zIndex: 0,
+          pointerEvents: "none",
+          overflow: "hidden",
+          "@media print": { display: "none" },
         }}
-      />
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url("${resolveAssetUrl(
+              "/images/rahul-ankita-our-dream-world-invitation-backdrop.webp",
+            )}")`,
+            backgroundRepeat: "repeat-y",
+            backgroundSize: "100% auto",
+            backgroundPosition: "top center",
+            opacity: 0.42,
+          }}
+        />
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "radial-gradient(circle at 50% 25%, rgba(31, 42, 34, 0.35) 0%, rgba(20, 29, 23, 0.78) 100%)",
+          }}
+        />
+      </Box>
 
-      <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1 }}>
+      <Container
+        maxWidth="md"
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          pt: { xs: "calc(20px + env(safe-area-inset-top))", md: 7 },
+          pb: { xs: "calc(104px + env(safe-area-inset-bottom))", md: 13 },
+          "@media print": { py: 0 },
+        }}
+      >
         {/* Top Action Bar (hidden when printing) */}
         <Stack
-          direction={{ xs: 'column', sm: 'row' }}
+          direction={{ xs: "column", sm: "row" }}
           spacing={1.5}
           sx={{
             mb: 4,
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            '@media print': { display: 'none' },
+            alignItems: "center",
+            justifyContent: "space-between",
+            "@media print": { display: "none" },
           }}
         >
           <Button
@@ -624,19 +782,23 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
             variant="text"
             startIcon={<ArrowLeft size={16} />}
             sx={{
-              width: { xs: '100%', sm: 'auto' },
-              color: '#FFF8ED',
-              '&:hover': { bgcolor: 'rgba(255, 248, 237, 0.1)' },
+              width: { xs: "100%", sm: "auto" },
+              color: "#FFF8ED",
+              "&:hover": { bgcolor: "rgba(255, 248, 237, 0.1)" },
             }}
           >
             Back to Wedding Celebration
           </Button>
 
           <Stack
-            direction={{ xs: 'column', sm: 'row' }}
+            direction={{ xs: "column", sm: "row" }}
             spacing={1}
             useFlexGap
-            sx={{ width: { xs: '100%', sm: 'auto' }, flexWrap: 'wrap', justifyContent: 'center' }}
+            sx={{
+              width: { xs: "100%", sm: "auto" },
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
           >
             <Button
               variant="outlined"
@@ -644,14 +806,17 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               startIcon={copied ? <Check size={14} /> : <Copy size={14} />}
               onClick={() => void handleCopyLink()}
               sx={{
-                width: { xs: '100%', sm: 'auto' },
-                color: '#FFF8ED',
-                borderColor: 'rgba(232, 217, 188, 0.5)',
-                bgcolor: 'rgba(31, 42, 34, 0.45)',
-                '&:hover': { borderColor: '#E8D9BC', bgcolor: 'rgba(31, 42, 34, 0.7)' },
+                width: { xs: "100%", sm: "auto" },
+                color: "#FFF8ED",
+                borderColor: "rgba(232, 217, 188, 0.5)",
+                bgcolor: "rgba(31, 42, 34, 0.45)",
+                "&:hover": {
+                  borderColor: "#E8D9BC",
+                  bgcolor: "rgba(31, 42, 34, 0.7)",
+                },
               }}
             >
-              {copied ? 'Link Copied' : 'Copy Invite Link'}
+              {copied ? "Link Copied" : "Copy Invite Link"}
             </Button>
             <Button
               component="a"
@@ -662,11 +827,14 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               size="small"
               startIcon={<Share2 size={14} />}
               sx={{
-                width: { xs: '100%', sm: 'auto' },
-                color: '#FFF8ED',
-                borderColor: 'rgba(232, 217, 188, 0.5)',
-                bgcolor: 'rgba(31, 42, 34, 0.45)',
-                '&:hover': { borderColor: '#E8D9BC', bgcolor: 'rgba(31, 42, 34, 0.7)' },
+                width: { xs: "100%", sm: "auto" },
+                color: "#FFF8ED",
+                borderColor: "rgba(232, 217, 188, 0.5)",
+                bgcolor: "rgba(31, 42, 34, 0.45)",
+                "&:hover": {
+                  borderColor: "#E8D9BC",
+                  bgcolor: "rgba(31, 42, 34, 0.7)",
+                },
               }}
             >
               Share on WhatsApp
@@ -677,7 +845,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               size="small"
               startIcon={<Printer size={14} />}
               onClick={() => window.print()}
-              sx={{ width: { xs: '100%', sm: 'auto' } }}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               Print / Save PDF
             </Button>
@@ -687,25 +855,50 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
         <Stack spacing={5}>
           {/* PAGE 1 — WEDDING INVITATION CARD */}
           <StationerySheet>
-            <Stack spacing={2.5} sx={{ alignItems: 'center', textAlign: 'center' }}>
-              <Stack spacing={0.5} sx={{ alignItems: 'center' }}>
+            <Stack
+              spacing={2.5}
+              sx={{ alignItems: "center", textAlign: "center" }}
+            >
+              <Stack spacing={0.5} sx={{ alignItems: "center" }}>
                 <LaurelMonogram monogram={config.monogram} />
                 <GaneshaCrest />
               </Stack>
 
-              <Stack direction="row" spacing={2} sx={{ alignItems: 'center', width: '100%', justifyContent: 'center' }}>
-                <Box sx={{ width: 48, height: '1px', bgcolor: 'primary.main', opacity: 0.45 }} />
+              <Stack
+                direction="row"
+                spacing={2}
+                sx={{
+                  alignItems: "center",
+                  width: "100%",
+                  justifyContent: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 48,
+                    height: "1px",
+                    bgcolor: "primary.main",
+                    opacity: 0.45,
+                  }}
+                />
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: { xs: '1rem', md: '1.12rem' },
-                    color: 'primary.dark',
+                    fontStyle: "italic",
+                    fontSize: { xs: "1rem", md: "1.12rem" },
+                    color: "primary.dark",
                   }}
                 >
                   omm namah ganesya namah
                 </Typography>
-                <Box sx={{ width: 48, height: '1px', bgcolor: 'primary.main', opacity: 0.45 }} />
+                <Box
+                  sx={{
+                    width: 48,
+                    height: "1px",
+                    bgcolor: "primary.main",
+                    opacity: 0.45,
+                  }}
+                />
               </Stack>
 
               <BotanicalDivider tone="gold" />
@@ -715,10 +908,10 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 sx={{
                   fontFamily: '"Cormorant Garamond", Georgia, serif',
                   fontWeight: 600,
-                  fontSize: { xs: '1.55rem', sm: '2.1rem', md: '2.4rem' },
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  color: 'primary.dark',
+                  fontSize: { xs: "1.55rem", sm: "2.1rem", md: "2.4rem" },
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: "primary.dark",
                 }}
               >
                 Wedding Invitation
@@ -729,9 +922,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontWeight: 700,
-                    fontSize: { xs: '1.22rem', sm: '1.38rem', md: '1.48rem' },
-                    letterSpacing: '0.02em',
-                    color: 'primary.dark',
+                    fontSize: { xs: "1.22rem", sm: "1.38rem", md: "1.48rem" },
+                    letterSpacing: "0.02em",
+                    color: "primary.dark",
                     lineHeight: 1.25,
                   }}
                 >
@@ -740,9 +933,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: { xs: '1.08rem', md: '1.2rem' },
-                    color: 'text.secondary',
+                    fontStyle: "italic",
+                    fontSize: { xs: "1.08rem", md: "1.2rem" },
+                    color: "text.secondary",
                   }}
                 >
                   {config.inviteLine}
@@ -754,8 +947,8 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 <Typography
                   sx={{
                     fontFamily: '"Alex Brush", cursive',
-                    fontSize: { xs: '2.75rem', sm: '3.85rem', md: '4.45rem' },
-                    color: 'primary.dark',
+                    fontSize: { xs: "2.75rem", sm: "3.85rem", md: "4.45rem" },
+                    color: "primary.dark",
                     lineHeight: 1.12,
                   }}
                 >
@@ -764,9 +957,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: { xs: '1.85rem', sm: '2.25rem' },
-                    color: 'primary.main',
+                    fontStyle: "italic",
+                    fontSize: { xs: "1.85rem", sm: "2.25rem" },
+                    color: "primary.main",
                     lineHeight: 1,
                   }}
                 >
@@ -775,23 +968,27 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 <Typography
                   sx={{
                     fontFamily: '"Alex Brush", cursive',
-                    fontSize: { xs: '2.75rem', sm: '3.85rem', md: '4.45rem' },
-                    color: 'primary.dark',
+                    fontSize: { xs: "2.75rem", sm: "3.85rem", md: "4.45rem" },
+                    color: "primary.dark",
                     lineHeight: 1.12,
                   }}
                 >
                   {config.secondPersonName}
                 </Typography>
-                <Stack spacing={0.25} sx={{ pt: 1, alignItems: 'center' }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                <Stack spacing={0.25} sx={{ pt: 1, alignItems: "center" }}>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <LeafPair />
                     <Typography
                       sx={{
                         fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontStyle: 'italic',
+                        fontStyle: "italic",
                         fontWeight: 500,
-                        fontSize: { xs: '1.08rem', sm: '1.18rem' },
-                        color: 'primary.main',
+                        fontSize: { xs: "1.08rem", sm: "1.18rem" },
+                        color: "primary.main",
                       }}
                     >
                       {config.parentagePrefix}
@@ -802,9 +999,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
                       fontWeight: 700,
-                      fontSize: { xs: '1.16rem', sm: '1.32rem', md: '1.4rem' },
-                      letterSpacing: '0.015em',
-                      color: 'text.primary',
+                      fontSize: { xs: "1.16rem", sm: "1.32rem", md: "1.4rem" },
+                      letterSpacing: "0.015em",
+                      color: "text.primary",
                       lineHeight: 1.3,
                     }}
                   >
@@ -816,41 +1013,51 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               {/* Arched Couple Portrait */}
               <Box
                 sx={{
-                  width: '100%',
+                  width: "100%",
                   maxWidth: 440,
                   p: 1,
-                  borderRadius: '220px 220px 12px 12px',
-                  bgcolor: '#FFFDF9',
-                  border: '1px solid rgba(170, 122, 50, 0.55)',
-                  boxShadow: '0 18px 42px rgba(41, 37, 31, 0.12)',
-                  overflow: 'hidden',
+                  borderRadius: "220px 220px 12px 12px",
+                  bgcolor: "#FFFDF9",
+                  border: "1px solid rgba(170, 122, 50, 0.55)",
+                  boxShadow: "0 18px 42px rgba(41, 37, 31, 0.12)",
+                  overflow: "hidden",
                 }}
               >
                 <Box
                   component="img"
                   src={resolveAssetUrl(config.portraitUrl)}
-                  alt={formatCoupleImageAlt('Rahul Ranjan Nayak and Ankita Behera')}
+                  alt={formatCoupleImageAlt(
+                    "Rahul Ranjan Nayak and Ankita Behera",
+                  )}
                   sx={{
-                    width: '100%',
-                    aspectRatio: '1 / 1',
-                    borderRadius: '210px 210px 8px 8px',
-                    objectFit: 'cover',
-                    objectPosition: '50% 32%',
-                    display: 'block',
+                    width: "100%",
+                    aspectRatio: "1 / 1",
+                    borderRadius: "210px 210px 8px 8px",
+                    objectFit: "cover",
+                    objectPosition: "50% 32%",
+                    display: "block",
                   }}
                 />
               </Box>
 
               {/* Wedding Date + Live Countdown */}
-              <Stack spacing={1.25} sx={{ alignItems: 'center', width: '100%', maxWidth: 480, pt: 1 }}>
+              <Stack
+                spacing={1.25}
+                sx={{
+                  alignItems: "center",
+                  width: "100%",
+                  maxWidth: 480,
+                  pt: 1,
+                }}
+              >
                 <BotanicalDivider tone="gold" />
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontWeight: 600,
-                    fontSize: { xs: '1.75rem', sm: '2.2rem' },
-                    letterSpacing: '0.12em',
-                    color: 'primary.dark',
+                    fontSize: { xs: "1.75rem", sm: "2.2rem" },
+                    letterSpacing: "0.12em",
+                    color: "primary.dark",
                     lineHeight: 1.1,
                   }}
                 >
@@ -859,52 +1066,52 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 {!countdown.hasPassed ? (
                   <Box
                     sx={{
-                      width: '100%',
+                      width: "100%",
                       maxWidth: 440,
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                      display: "grid",
+                      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
                       gap: { xs: 1, sm: 2 },
                       px: { xs: 1.5, sm: 3 },
                       py: { xs: 1.5, sm: 2 },
-                      borderRadius: '12px',
-                      bgcolor: 'rgba(255, 253, 249, 0.78)',
-                      border: '1px solid rgba(170, 122, 50, 0.35)',
-                      '@media print': { display: 'none' },
+                      borderRadius: "12px",
+                      bgcolor: "rgba(255, 253, 249, 0.78)",
+                      border: "1px solid rgba(170, 122, 50, 0.35)",
+                      "@media print": { display: "none" },
                     }}
                   >
                     {countdownUnits.map((u, idx) => (
                       <Box
                         key={u.label}
                         sx={{
-                          textAlign: 'center',
+                          textAlign: "center",
                           borderRight:
                             idx < countdownUnits.length - 1
-                              ? '1px solid rgba(170, 122, 50, 0.22)'
-                              : 'none',
+                              ? "1px solid rgba(170, 122, 50, 0.22)"
+                              : "none",
                         }}
                       >
                         <Typography
                           sx={{
                             fontFamily: '"Cormorant Garamond", Georgia, serif',
                             fontWeight: 700,
-                            fontSize: { xs: '1.9rem', sm: '2.45rem' },
+                            fontSize: { xs: "1.9rem", sm: "2.45rem" },
                             lineHeight: 1,
-                            color: 'primary.dark',
-                            fontVariantNumeric: 'tabular-nums',
+                            color: "primary.dark",
+                            fontVariantNumeric: "tabular-nums",
                           }}
                         >
-                          {String(u.value).padStart(2, '0')}
+                          {String(u.value).padStart(2, "0")}
                         </Typography>
                         <Typography
                           variant="caption"
                           sx={{
-                            display: 'block',
+                            display: "block",
                             mt: 0.4,
-                            fontSize: { xs: '0.62rem', sm: '0.7rem' },
+                            fontSize: { xs: "0.62rem", sm: "0.7rem" },
                             fontWeight: 600,
-                            letterSpacing: '0.16em',
-                            textTransform: 'uppercase',
-                            color: 'text.secondary',
+                            letterSpacing: "0.16em",
+                            textTransform: "uppercase",
+                            color: "text.secondary",
                           }}
                         >
                           {u.label}
@@ -919,24 +1126,28 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               {/* From the Family of */}
               <Box
                 sx={{
-                  width: '100%',
+                  width: "100%",
                   p: { xs: 2.5, sm: 3.5 },
-                  borderRadius: '14px',
+                  borderRadius: "14px",
                   background:
-                    'linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(243, 235, 217, 0.62) 100%)',
-                  border: '1px solid rgba(170, 122, 50, 0.45)',
+                    "linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(243, 235, 217, 0.62) 100%)",
+                  border: "1px solid rgba(170, 122, 50, 0.45)",
                   boxShadow:
-                    '0 12px 30px rgba(41, 37, 31, 0.06), inset 0 0 0 5px rgba(255, 253, 249, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.2)',
+                    "0 12px 30px rgba(41, 37, 31, 0.06), inset 0 0 0 5px rgba(255, 253, 249, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.2)",
                 }}
               >
-                <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
-                  <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+                <Stack spacing={1.5} sx={{ alignItems: "center" }}>
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ alignItems: "center" }}
+                  >
                     <LeafPair />
                     <Typography
                       sx={{
                         fontFamily: '"Great Vibes", cursive',
-                        fontSize: { xs: '1.85rem', sm: '2.2rem' },
-                        color: 'primary.dark',
+                        fontSize: { xs: "1.85rem", sm: "2.2rem" },
+                        color: "primary.dark",
                         lineHeight: 1.1,
                       }}
                     >
@@ -947,25 +1158,27 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
 
                   <Box
                     sx={{
-                      width: '55%',
-                      height: '1px',
+                      width: "55%",
+                      height: "1px",
                       background:
-                        'linear-gradient(90deg, transparent 0%, rgba(170, 122, 50, 0.5) 50%, transparent 100%)',
+                        "linear-gradient(90deg, transparent 0%, rgba(170, 122, 50, 0.5) 50%, transparent 100%)",
                     }}
                   />
 
                   <Stack
                     spacing={0.85}
                     sx={{
-                      width: '100%',
-                      alignItems: 'center',
+                      width: "100%",
+                      alignItems: "center",
                       pt: 0.25,
                     }}
                   >
                     {config.familyLines.map((line) => {
-                      const colonIdx = line.indexOf(':');
+                      const colonIdx = line.indexOf(":");
                       const hasPrefix = colonIdx !== -1;
-                      const prefix = hasPrefix ? line.slice(0, colonIdx + 1) : '';
+                      const prefix = hasPrefix
+                        ? line.slice(0, colonIdx + 1)
+                        : "";
                       const rest = hasPrefix ? line.slice(colonIdx + 1) : line;
 
                       return (
@@ -973,11 +1186,11 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           key={line}
                           sx={{
                             fontFamily: '"Cormorant Garamond", Georgia, serif',
-                            fontSize: { xs: '1.14rem', sm: '1.26rem' },
+                            fontSize: { xs: "1.14rem", sm: "1.26rem" },
                             fontWeight: 600,
-                            color: '#1F2A22',
+                            color: "#1F2A22",
                             lineHeight: 1.35,
-                            letterSpacing: '0.01em',
+                            letterSpacing: "0.01em",
                           }}
                         >
                           {hasPrefix ? (
@@ -985,9 +1198,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                               <Box
                                 component="span"
                                 sx={{
-                                  fontStyle: 'italic',
+                                  fontStyle: "italic",
                                   fontWeight: 700,
-                                  color: 'primary.dark',
+                                  color: "primary.dark",
                                   mr: 0.5,
                                 }}
                               >
@@ -1005,39 +1218,64 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 </Stack>
               </Box>
 
-              <Stack direction="row" spacing={2} sx={{ alignItems: 'center', pt: 1 }}>
-                <Box sx={{ width: 42, height: '1px', bgcolor: 'primary.main', opacity: 0.45 }} />
+              <Stack
+                direction="row"
+                spacing={2}
+                sx={{ alignItems: "center", pt: 1 }}
+              >
+                <Box
+                  sx={{
+                    width: 42,
+                    height: "1px",
+                    bgcolor: "primary.main",
+                    opacity: 0.45,
+                  }}
+                />
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: { xs: '1.05rem', md: '1.15rem' },
-                    color: 'primary.dark',
+                    fontStyle: "italic",
+                    fontSize: { xs: "1.05rem", md: "1.15rem" },
+                    color: "primary.dark",
                   }}
                 >
                   Your presence and blessings are our greatest joy.
                 </Typography>
-                <Box sx={{ width: 42, height: '1px', bgcolor: 'primary.main', opacity: 0.45 }} />
+                <Box
+                  sx={{
+                    width: 42,
+                    height: "1px",
+                    bgcolor: "primary.main",
+                    opacity: 0.45,
+                  }}
+                />
               </Stack>
             </Stack>
           </StationerySheet>
 
           {/* VIDEO INVITATION CARD (Playable & Shareable MP4) */}
           {videoUrl ? (
-            <Box sx={{ '@media print': { display: 'none' } }}>
+            <Box sx={{ "@media print": { display: "none" } }}>
               <StationerySheet delay={0.08}>
-                <Stack spacing={2.5} sx={{ alignItems: 'center', textAlign: 'center' }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                <Stack
+                  spacing={2.5}
+                  sx={{ alignItems: "center", textAlign: "center" }}
+                >
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <LeafPair />
                     <Film size={17} color="#8E6222" />
                     <Typography
                       sx={{
                         fontFamily: '"Cormorant Garamond", Georgia, serif',
                         fontWeight: 600,
-                        fontSize: { xs: '1.05rem', sm: '1.2rem' },
-                        letterSpacing: '0.22em',
-                        textTransform: 'uppercase',
-                        color: 'primary.dark',
+                        fontSize: { xs: "1.05rem", sm: "1.2rem" },
+                        letterSpacing: "0.22em",
+                        textTransform: "uppercase",
+                        color: "primary.dark",
                       }}
                     >
                       Video Invitation
@@ -1048,8 +1286,8 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   <Typography
                     sx={{
                       fontFamily: '"Great Vibes", cursive',
-                      fontSize: { xs: '2rem', sm: '2.5rem' },
-                      color: 'primary.dark',
+                      fontSize: { xs: "2rem", sm: "2.5rem" },
+                      color: "primary.dark",
                       lineHeight: 1.15,
                     }}
                   >
@@ -1062,17 +1300,20 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   />
 
                   {/* Download & Share Video Actions */}
-                  <Stack spacing={1.75} sx={{ width: '100%', maxWidth: 500, pt: 0.5 }}>
+                  <Stack
+                    spacing={1.75}
+                    sx={{ width: "100%", maxWidth: 500, pt: 0.5 }}
+                  >
                     <Stack
-                      direction={{ xs: 'column', sm: 'row' }}
+                      direction={{ xs: "column", sm: "row" }}
                       spacing={1.25}
-                      sx={{ justifyContent: 'center' }}
+                      sx={{ justifyContent: "center" }}
                     >
                       <Button
                         variant="contained"
                         disabled={videoBusyAction !== null}
                         startIcon={
-                          videoBusyAction === 'download' ? (
+                          videoBusyAction === "download" ? (
                             <CircularProgress size={15} color="inherit" />
                           ) : (
                             <Download size={16} />
@@ -1080,81 +1321,90 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                         }
                         onClick={() => void handleDownloadVideo()}
                         sx={{
-                          width: { xs: '100%', sm: 'auto' },
+                          width: { xs: "100%", sm: "auto" },
                           px: 3,
                           py: 1.1,
-                          borderRadius: '999px',
-                          background: 'linear-gradient(135deg, #B9873B 0%, #8E6222 100%)',
-                          color: '#FFFDF9',
+                          borderRadius: "999px",
+                          background:
+                            "linear-gradient(135deg, #B9873B 0%, #8E6222 100%)",
+                          color: "#FFFDF9",
                           fontWeight: 600,
-                          letterSpacing: '0.08em',
-                          boxShadow: '0 10px 24px rgba(142, 98, 34, 0.28)',
-                          transition: 'transform 180ms ease, box-shadow 180ms ease',
-                          '&:hover': {
-                            background: 'linear-gradient(135deg, #C79546 0%, #9E6E28 100%)',
-                            transform: 'translateY(-1px)',
-                            boxShadow: '0 14px 28px rgba(142, 98, 34, 0.34)',
+                          letterSpacing: "0.08em",
+                          boxShadow: "0 10px 24px rgba(142, 98, 34, 0.28)",
+                          transition:
+                            "transform 180ms ease, box-shadow 180ms ease",
+                          "&:hover": {
+                            background:
+                              "linear-gradient(135deg, #C79546 0%, #9E6E28 100%)",
+                            transform: "translateY(-1px)",
+                            boxShadow: "0 14px 28px rgba(142, 98, 34, 0.34)",
                           },
                         }}
                       >
-                        {videoBusyAction === 'download'
-                          ? 'Downloading Video…'
-                          : 'Download Video'}
+                        {videoBusyAction === "download"
+                          ? "Downloading Video…"
+                          : "Download Video"}
                       </Button>
 
                       <Button
                         variant="outlined"
                         disabled={videoBusyAction !== null}
                         startIcon={
-                          videoBusyAction === 'native' ? (
+                          videoBusyAction === "native" ? (
                             <CircularProgress size={15} color="inherit" />
                           ) : (
                             <Share2 size={16} />
                           )
                         }
-                        onClick={() => void handleSharePlayableVideo('native')}
+                        onClick={() => void handleSharePlayableVideo("native")}
                         sx={{
-                          width: { xs: '100%', sm: 'auto' },
+                          width: { xs: "100%", sm: "auto" },
                           px: 3,
                           py: 1.1,
-                          borderRadius: '999px',
-                          background: 'linear-gradient(180deg, #FFFDF9 0%, #F4ECDC 100%)',
-                          color: '#6E4B19',
-                          borderColor: 'rgba(170, 122, 50, 0.55)',
+                          borderRadius: "999px",
+                          background:
+                            "linear-gradient(180deg, #FFFDF9 0%, #F4ECDC 100%)",
+                          color: "#6E4B19",
+                          borderColor: "rgba(170, 122, 50, 0.55)",
                           fontWeight: 600,
-                          letterSpacing: '0.08em',
-                          boxShadow: '0 6px 16px rgba(41, 37, 31, 0.06)',
-                          transition: 'transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease',
-                          '&:hover': {
-                            borderColor: '#AA7A32',
-                            background: 'linear-gradient(180deg, #FFFFFF 0%, #F7F0E2 100%)',
-                            transform: 'translateY(-1px)',
-                            boxShadow: '0 10px 20px rgba(142, 98, 34, 0.14)',
+                          letterSpacing: "0.08em",
+                          boxShadow: "0 6px 16px rgba(41, 37, 31, 0.06)",
+                          transition:
+                            "transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease",
+                          "&:hover": {
+                            borderColor: "#AA7A32",
+                            background:
+                              "linear-gradient(180deg, #FFFFFF 0%, #F7F0E2 100%)",
+                            transform: "translateY(-1px)",
+                            boxShadow: "0 10px 20px rgba(142, 98, 34, 0.14)",
                           },
                         }}
                       >
-                        {videoBusyAction === 'native'
-                          ? 'Preparing Video…'
-                          : 'Share Playable Video'}
+                        {videoBusyAction === "native"
+                          ? "Preparing Video…"
+                          : "Share Playable Video"}
                       </Button>
                     </Stack>
 
                     <Box
                       sx={{
-                        display: 'grid',
-                        gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, auto)' },
+                        display: "grid",
+                        gridTemplateColumns: {
+                          xs: "repeat(2, 1fr)",
+                          sm: "repeat(4, auto)",
+                        },
                         gap: 1,
-                        justifyContent: 'center',
+                        justifyContent: "center",
                       }}
                     >
                       {[
                         {
-                          key: 'whatsapp' as const,
-                          label: 'WhatsApp',
-                          color: '#1F7A4C',
-                          borderColor: 'rgba(31, 122, 76, 0.32)',
-                          badgeBg: 'rgba(31, 122, 76, 0.11)',
-                          hoverBg: 'rgba(31, 122, 76, 0.06)',
+                          key: "whatsapp" as const,
+                          label: "WhatsApp",
+                          color: "#1F7A4C",
+                          borderColor: "rgba(31, 122, 76, 0.32)",
+                          badgeBg: "rgba(31, 122, 76, 0.11)",
+                          hoverBg: "rgba(31, 122, 76, 0.06)",
                           icon: (
                             <Box
                               component="svg"
@@ -1167,12 +1417,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           ),
                         },
                         {
-                          key: 'instagram' as const,
-                          label: 'Instagram',
-                          color: '#B1356B',
-                          borderColor: 'rgba(177, 53, 107, 0.32)',
-                          badgeBg: 'rgba(177, 53, 107, 0.11)',
-                          hoverBg: 'rgba(177, 53, 107, 0.06)',
+                          key: "instagram" as const,
+                          label: "Instagram",
+                          color: "#B1356B",
+                          borderColor: "rgba(177, 53, 107, 0.32)",
+                          badgeBg: "rgba(177, 53, 107, 0.11)",
+                          hoverBg: "rgba(177, 53, 107, 0.06)",
                           icon: (
                             <Box
                               component="svg"
@@ -1184,19 +1434,26 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                               strokeLinecap="round"
                               strokeLinejoin="round"
                             >
-                              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                              <rect
+                                width="20"
+                                height="20"
+                                x="2"
+                                y="2"
+                                rx="5"
+                                ry="5"
+                              />
                               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                               <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                             </Box>
                           ),
                         },
                         {
-                          key: 'facebook' as const,
-                          label: 'Facebook',
-                          color: '#1877F2',
-                          borderColor: 'rgba(24, 119, 242, 0.32)',
-                          badgeBg: 'rgba(24, 119, 242, 0.11)',
-                          hoverBg: 'rgba(24, 119, 242, 0.06)',
+                          key: "facebook" as const,
+                          label: "Facebook",
+                          color: "#1877F2",
+                          borderColor: "rgba(24, 119, 242, 0.32)",
+                          badgeBg: "rgba(24, 119, 242, 0.11)",
+                          hoverBg: "rgba(24, 119, 242, 0.06)",
                           icon: (
                             <Box
                               component="svg"
@@ -1209,12 +1466,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           ),
                         },
                         {
-                          key: 'message' as const,
-                          label: 'Message',
-                          color: '#8E6222',
-                          borderColor: 'rgba(170, 122, 50, 0.38)',
-                          badgeBg: 'rgba(170, 122, 50, 0.12)',
-                          hoverBg: 'rgba(170, 122, 50, 0.08)',
+                          key: "message" as const,
+                          label: "Message",
+                          color: "#8E6222",
+                          borderColor: "rgba(170, 122, 50, 0.38)",
+                          badgeBg: "rgba(170, 122, 50, 0.12)",
+                          hoverBg: "rgba(170, 122, 50, 0.08)",
                           icon: <MessageSquare size={13} strokeWidth={2.2} />,
                         },
                       ].map((item) => (
@@ -1223,24 +1480,27 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           size="small"
                           variant="outlined"
                           disabled={videoBusyAction !== null}
-                          onClick={() => void handleSharePlayableVideo(item.key)}
+                          onClick={() =>
+                            void handleSharePlayableVideo(item.key)
+                          }
                           sx={{
                             px: 1.75,
                             py: 0.75,
-                            borderRadius: '999px',
-                            bgcolor: 'rgba(255, 253, 249, 0.92)',
+                            borderRadius: "999px",
+                            bgcolor: "rgba(255, 253, 249, 0.92)",
                             color: item.color,
                             borderColor: item.borderColor,
                             fontWeight: 600,
-                            fontSize: '0.75rem',
-                            letterSpacing: '0.06em',
+                            fontSize: "0.75rem",
+                            letterSpacing: "0.06em",
                             gap: 0.85,
-                            boxShadow: '0 4px 12px rgba(41, 37, 31, 0.05)',
-                            transition: 'transform 160ms ease, background-color 160ms ease, border-color 160ms ease',
-                            '&:hover': {
+                            boxShadow: "0 4px 12px rgba(41, 37, 31, 0.05)",
+                            transition:
+                              "transform 160ms ease, background-color 160ms ease, border-color 160ms ease",
+                            "&:hover": {
                               bgcolor: item.hoverBg,
                               borderColor: item.color,
-                              transform: 'translateY(-1px)',
+                              transform: "translateY(-1px)",
                             },
                           }}
                         >
@@ -1249,10 +1509,10 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                             sx={{
                               width: 24,
                               height: 24,
-                              borderRadius: '50%',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
+                              borderRadius: "50%",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
                               bgcolor: item.badgeBg,
                               color: item.color,
                               flexShrink: 0,
@@ -1276,15 +1536,18 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
 
           {/* PAGE 2 — THE WEDDING CELEBRATIONS & VENUE NAVIGATION */}
           <StationerySheet delay={0.12}>
-            <Stack spacing={4} sx={{ alignItems: 'center' }}>
-              <Stack spacing={0.75} sx={{ alignItems: 'center', textAlign: 'center' }}>
+            <Stack spacing={4} sx={{ alignItems: "center" }}>
+              <Stack
+                spacing={0.75}
+                sx={{ alignItems: "center", textAlign: "center" }}
+              >
                 <JagannathCrest />
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: { xs: '0.98rem', md: '1.08rem' },
-                    color: 'primary.dark',
+                    fontStyle: "italic",
+                    fontSize: { xs: "0.98rem", md: "1.08rem" },
+                    color: "primary.dark",
                   }}
                 >
                   omm shree shree prajapataye Namah
@@ -1292,9 +1555,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: { xs: '0.96rem', md: '1.04rem' },
-                    color: 'text.secondary',
+                    fontStyle: "italic",
+                    fontSize: { xs: "0.96rem", md: "1.04rem" },
+                    color: "text.secondary",
                   }}
                 >
                   With the blessings of Lord Sri Jagarnath
@@ -1303,8 +1566,8 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   component="h2"
                   sx={{
                     fontFamily: '"Great Vibes", cursive',
-                    fontSize: { xs: '2.35rem', sm: '3rem' },
-                    color: 'primary.dark',
+                    fontSize: { xs: "2.35rem", sm: "3rem" },
+                    color: "primary.dark",
                     lineHeight: 1.15,
                     pt: 0.5,
                   }}
@@ -1315,62 +1578,122 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               </Stack>
 
               {/* Haldi & Mehendi */}
-              <Grid container spacing={3} sx={{ alignItems: 'center', width: '100%' }}>
+              <Grid
+                container
+                spacing={3}
+                sx={{ alignItems: "center", width: "100%" }}
+              >
                 <Grid size={{ xs: 12, sm: 5 }}>
                   <Box
                     sx={{
                       p: 0.75,
-                      borderRadius: '12px',
-                      bgcolor: '#FFFDF9',
-                      border: '1px solid rgba(170, 122, 50, 0.35)',
-                      boxShadow: '0 10px 26px rgba(41, 37, 31, 0.08)',
+                      borderRadius: "12px",
+                      bgcolor: "#FFFDF9",
+                      border: "1px solid rgba(170, 122, 50, 0.35)",
+                      boxShadow: "0 10px 26px rgba(41, 37, 31, 0.08)",
                     }}
                   >
                     <Box
                       component="img"
                       src={resolveAssetUrl(config.haldi.imageUrl)}
                       alt="Haldi & Mehendi"
-                      sx={{ width: '100%', borderRadius: '8px', display: 'block', aspectRatio: '16 / 10', objectFit: 'cover' }}
+                      sx={{
+                        width: "100%",
+                        borderRadius: "8px",
+                        display: "block",
+                        aspectRatio: "16 / 10",
+                        objectFit: "cover",
+                      }}
                     />
                   </Box>
                 </Grid>
                 <Grid size={{ xs: 12, sm: 7 }}>
-                  <Stack spacing={0.9} sx={{ pl: { sm: 2 }, borderLeft: { sm: '1px solid rgba(170, 122, 50, 0.35)' } }}>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
+                  <Stack
+                    spacing={0.9}
+                    sx={{
+                      pl: { sm: 2 },
+                      borderLeft: { sm: "1px solid rgba(170, 122, 50, 0.35)" },
+                    }}
+                  >
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center", flexWrap: "wrap" }}
+                    >
                       <LeafPair />
                       <Sun size={15} color="#8E6222" />
                       <Typography
                         sx={{
                           fontFamily: '"Cormorant Garamond", Georgia, serif',
                           fontWeight: 600,
-                          fontSize: '1.18rem',
-                          letterSpacing: '0.2em',
-                          color: 'primary.dark',
+                          fontSize: "1.18rem",
+                          letterSpacing: "0.2em",
+                          color: "primary.dark",
                         }}
                       >
                         HALDI &amp; MEHENDI
                       </Typography>
                       <LeafPair flip />
                     </Stack>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Calendar size={15} color="#8E6222" />
-                      <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '1.08rem', fontWeight: 600 }}>
+                      <Typography
+                        sx={{
+                          fontFamily: '"Cormorant Garamond", Georgia, serif',
+                          fontSize: "1.08rem",
+                          fontWeight: 600,
+                        }}
+                      >
                         Thursday · 28 January 2027
                       </Typography>
                     </Stack>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Clock size={15} color="#8E6222" />
-                      <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '1.05rem' }}>
+                      <Typography
+                        sx={{
+                          fontFamily: '"Cormorant Garamond", Georgia, serif',
+                          fontSize: "1.05rem",
+                        }}
+                      >
                         10:00 AM – 10:00 PM
                       </Typography>
                     </Stack>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-                      <MapPin size={15} color="#8E6222" style={{ marginTop: 4, flexShrink: 0 }} />
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "flex-start" }}
+                    >
+                      <MapPin
+                        size={15}
+                        color="#8E6222"
+                        style={{ marginTop: 4, flexShrink: 0 }}
+                      />
                       <Box>
-                        <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontWeight: 700, fontSize: '1.1rem' }}>
+                        <Typography
+                          sx={{
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            fontWeight: 700,
+                            fontSize: "1.1rem",
+                          }}
+                        >
                           {config.haldi.venueName}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary" sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '0.98rem' }}>
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            fontSize: "0.98rem",
+                          }}
+                        >
                           {config.haldi.venueAddress}
                         </Typography>
                       </Box>
@@ -1380,18 +1703,23 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                       label={config.haldi.attire}
                       size="small"
                       sx={{
-                        alignSelf: 'flex-start',
-                        bgcolor: 'champagne.light',
-                        color: 'primary.dark',
-                        border: '1px solid rgba(170, 122, 50, 0.3)',
-                        fontSize: '0.72rem',
+                        alignSelf: "flex-start",
+                        bgcolor: "champagne.light",
+                        color: "primary.dark",
+                        border: "1px solid rgba(170, 122, 50, 0.3)",
+                        fontSize: "0.72rem",
                       }}
                     />
                     <Stack
-                      direction={{ xs: 'column', sm: 'row' }}
+                      direction={{ xs: "column", sm: "row" }}
                       spacing={1}
                       useFlexGap
-                      sx={{ pt: 0.5, width: { xs: '100%', sm: 'auto' }, flexWrap: 'wrap', '@media print': { display: 'none' } }}
+                      sx={{
+                        pt: 0.5,
+                        width: { xs: "100%", sm: "auto" },
+                        flexWrap: "wrap",
+                        "@media print": { display: "none" },
+                      }}
                     >
                       <Button
                         component="a"
@@ -1402,7 +1730,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                         variant="outlined"
                         color="primary"
                         startIcon={<Navigation size={12} />}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        sx={{ width: { xs: "100%", sm: "auto" } }}
                       >
                         Get Directions
                       </Button>
@@ -1415,7 +1743,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                         variant="text"
                         color="primary"
                         startIcon={<CalendarPlus size={12} />}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        sx={{ width: { xs: "100%", sm: "auto" } }}
                       >
                         Add to Calendar
                       </Button>
@@ -1427,62 +1755,124 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               <BotanicalDivider tone="gold" />
 
               {/* Wedding */}
-              <Grid container spacing={3} sx={{ alignItems: 'center', width: '100%' }}>
+              <Grid
+                container
+                spacing={3}
+                sx={{ alignItems: "center", width: "100%" }}
+              >
                 <Grid size={{ xs: 12, sm: 5 }}>
                   <Box
                     sx={{
                       p: 0.75,
-                      borderRadius: '12px',
-                      bgcolor: '#FFFDF9',
-                      border: '1px solid rgba(170, 122, 50, 0.35)',
-                      boxShadow: '0 10px 26px rgba(41, 37, 31, 0.08)',
+                      borderRadius: "12px",
+                      bgcolor: "#FFFDF9",
+                      border: "1px solid rgba(170, 122, 50, 0.35)",
+                      boxShadow: "0 10px 26px rgba(41, 37, 31, 0.08)",
                     }}
                   >
                     <Box
                       component="img"
-                      src={resolveAssetUrl('/images/events/wedding-ceremony.webp')}
+                      src={resolveAssetUrl(
+                        "/images/events/wedding-ceremony.webp",
+                      )}
                       alt="Wedding Ceremony"
-                      sx={{ width: '100%', borderRadius: '8px', display: 'block', aspectRatio: '16 / 10', objectFit: 'cover' }}
+                      sx={{
+                        width: "100%",
+                        borderRadius: "8px",
+                        display: "block",
+                        aspectRatio: "16 / 10",
+                        objectFit: "cover",
+                      }}
                     />
                   </Box>
                 </Grid>
                 <Grid size={{ xs: 12, sm: 7 }}>
-                  <Stack spacing={0.9} sx={{ pl: { sm: 2 }, borderLeft: { sm: '1px solid rgba(170, 122, 50, 0.35)' } }}>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                  <Stack
+                    spacing={0.9}
+                    sx={{
+                      pl: { sm: 2 },
+                      borderLeft: { sm: "1px solid rgba(170, 122, 50, 0.35)" },
+                    }}
+                  >
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <LeafPair />
                       <Crown size={15} color="#8E6222" />
                       <Typography
                         sx={{
                           fontFamily: '"Cormorant Garamond", Georgia, serif',
                           fontWeight: 600,
-                          fontSize: '1.18rem',
-                          letterSpacing: '0.2em',
-                          color: 'primary.dark',
+                          fontSize: "1.18rem",
+                          letterSpacing: "0.2em",
+                          color: "primary.dark",
                         }}
                       >
                         WEDDING
                       </Typography>
                       <LeafPair flip />
                     </Stack>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Calendar size={15} color="#8E6222" />
-                      <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '1.08rem', fontWeight: 600 }}>
+                      <Typography
+                        sx={{
+                          fontFamily: '"Cormorant Garamond", Georgia, serif',
+                          fontSize: "1.08rem",
+                          fontWeight: 600,
+                        }}
+                      >
                         Friday · 29 January 2027
                       </Typography>
                     </Stack>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Clock size={15} color="#8E6222" />
-                      <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '1.05rem' }}>
+                      <Typography
+                        sx={{
+                          fontFamily: '"Cormorant Garamond", Georgia, serif',
+                          fontSize: "1.05rem",
+                        }}
+                      >
                         7:00 PM onwards
                       </Typography>
                     </Stack>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-                      <MapPin size={15} color="#8E6222" style={{ marginTop: 4, flexShrink: 0 }} />
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "flex-start" }}
+                    >
+                      <MapPin
+                        size={15}
+                        color="#8E6222"
+                        style={{ marginTop: 4, flexShrink: 0 }}
+                      />
                       <Box>
-                        <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontWeight: 700, fontSize: '1.1rem' }}>
+                        <Typography
+                          sx={{
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            fontWeight: 700,
+                            fontSize: "1.1rem",
+                          }}
+                        >
                           Prakash Mandap and Conference Hall
                         </Typography>
-                        <Typography variant="body2" color="text.secondary" sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '0.98rem' }}>
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            fontSize: "0.98rem",
+                          }}
+                        >
                           Baruneswar Road, Murbil, Jajpur, Odisha – 755027
                         </Typography>
                       </Box>
@@ -1492,29 +1882,34 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                       label="Attire: Traditional Ethnic & Silk"
                       size="small"
                       sx={{
-                        alignSelf: 'flex-start',
-                        bgcolor: 'champagne.light',
-                        color: 'primary.dark',
-                        border: '1px solid rgba(170, 122, 50, 0.3)',
-                        fontSize: '0.72rem',
+                        alignSelf: "flex-start",
+                        bgcolor: "champagne.light",
+                        color: "primary.dark",
+                        border: "1px solid rgba(170, 122, 50, 0.3)",
+                        fontSize: "0.72rem",
                       }}
                     />
                     <Stack
-                      direction={{ xs: 'column', sm: 'row' }}
+                      direction={{ xs: "column", sm: "row" }}
                       spacing={1}
                       useFlexGap
-                      sx={{ pt: 0.5, width: { xs: '100%', sm: 'auto' }, flexWrap: 'wrap', '@media print': { display: 'none' } }}
+                      sx={{
+                        pt: 0.5,
+                        width: { xs: "100%", sm: "auto" },
+                        flexWrap: "wrap",
+                        "@media print": { display: "none" },
+                      }}
                     >
                       <Button
                         component="a"
-                        href={VENUES['prakash-mandap'].googleMapsUrl}
+                        href={VENUES["prakash-mandap"].googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         size="small"
                         variant="outlined"
                         color="primary"
                         startIcon={<Navigation size={12} />}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        sx={{ width: { xs: "100%", sm: "auto" } }}
                       >
                         Get Directions
                       </Button>
@@ -1527,7 +1922,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                         variant="text"
                         color="primary"
                         startIcon={<CalendarPlus size={12} />}
-                        sx={{ width: { xs: '100%', sm: 'auto' } }}
+                        sx={{ width: { xs: "100%", sm: "auto" } }}
                       >
                         Add to Calendar
                       </Button>
@@ -1539,27 +1934,32 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               {/* Featured Reception Box */}
               <Box
                 sx={{
-                  width: '100%',
-                  borderRadius: '14px',
+                  width: "100%",
+                  borderRadius: "14px",
                   p: { xs: 2.5, sm: 3.5 },
-                  bgcolor: 'rgba(255, 253, 249, 0.72)',
-                  border: '1px solid rgba(170, 122, 50, 0.5)',
-                  boxShadow: 'inset 0 0 0 5px rgba(252, 248, 239, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.22)',
-                  textAlign: 'center',
+                  bgcolor: "rgba(255, 253, 249, 0.72)",
+                  border: "1px solid rgba(170, 122, 50, 0.5)",
+                  boxShadow:
+                    "inset 0 0 0 5px rgba(252, 248, 239, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.22)",
+                  textAlign: "center",
                 }}
               >
-                <Stack spacing={1.15} sx={{ alignItems: 'center' }}>
+                <Stack spacing={1.15} sx={{ alignItems: "center" }}>
                   <ChandelierSwagSvg />
-                  <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+                  <Stack
+                    direction="row"
+                    spacing={1.25}
+                    sx={{ alignItems: "center" }}
+                  >
                     <LeafPair />
                     <Wine size={16} color="#8E6222" />
                     <Typography
                       sx={{
                         fontFamily: '"Cormorant Garamond", Georgia, serif',
                         fontWeight: 600,
-                        fontSize: { xs: '1.1rem', md: '1.25rem' },
-                        letterSpacing: '0.26em',
-                        color: 'primary.dark',
+                        fontSize: { xs: "1.1rem", md: "1.25rem" },
+                        letterSpacing: "0.26em",
+                        color: "primary.dark",
                       }}
                     >
                       RECEPTION
@@ -1571,37 +1971,51 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
                       fontWeight: 600,
-                      fontSize: { xs: '1.85rem', sm: '2.4rem' },
-                      letterSpacing: '0.08em',
-                      color: 'primary.dark',
+                      fontSize: { xs: "1.85rem", sm: "2.4rem" },
+                      letterSpacing: "0.08em",
+                      color: "primary.dark",
                       lineHeight: 1.1,
                     }}
                   >
                     31 JANUARY 2027
                   </Typography>
 
-                  <Box sx={{ width: '60%', height: '1px', bgcolor: 'rgba(170, 122, 50, 0.45)' }} />
+                  <Box
+                    sx={{
+                      width: "60%",
+                      height: "1px",
+                      bgcolor: "rgba(170, 122, 50, 0.45)",
+                    }}
+                  />
 
-                  <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                  <Stack
+                    direction="row"
+                    spacing={0.75}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Clock size={15} color="#8E6222" />
                     <Typography
                       sx={{
                         fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontStyle: 'italic',
-                        fontSize: { xs: '1.15rem', md: '1.25rem' },
+                        fontStyle: "italic",
+                        fontSize: { xs: "1.15rem", md: "1.25rem" },
                       }}
                     >
                       Sunday · 7:00 PM onwards
                     </Typography>
                   </Stack>
 
-                  <Stack direction="row" spacing={0.65} sx={{ alignItems: 'center', pt: 0.5 }}>
+                  <Stack
+                    direction="row"
+                    spacing={0.65}
+                    sx={{ alignItems: "center", pt: 0.5 }}
+                  >
                     <MapPin size={16} color="#8E6222" />
                     <Typography
                       sx={{
                         fontFamily: '"Cormorant Garamond", Georgia, serif',
                         fontWeight: 700,
-                        fontSize: { xs: '1.18rem', md: '1.3rem' },
+                        fontSize: { xs: "1.18rem", md: "1.3rem" },
                       }}
                     >
                       Sindoor Convention &amp; Residency
@@ -1610,12 +2024,13 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   <Typography
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
-                      fontSize: '1rem',
-                      color: 'text.secondary',
+                      fontSize: "1rem",
+                      color: "text.secondary",
                       maxWidth: 460,
                     }}
                   >
-                    Plot No. 1122/225, Cuttack–Puri Bypass Road, Near SR Valley, Bhubaneswar, Odisha – 751002
+                    Plot No. 1122/225, Cuttack–Puri Bypass Road, Near SR Valley,
+                    Bhubaneswar, Odisha – 751002
                   </Typography>
 
                   <Chip
@@ -1624,29 +2039,35 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                     size="small"
                     sx={{
                       mt: 0.5,
-                      bgcolor: 'champagne.light',
-                      color: 'primary.dark',
-                      border: '1px solid rgba(170, 122, 50, 0.3)',
-                      fontSize: '0.72rem',
+                      bgcolor: "champagne.light",
+                      color: "primary.dark",
+                      border: "1px solid rgba(170, 122, 50, 0.3)",
+                      fontSize: "0.72rem",
                     }}
                   />
 
                   <Stack
-                    direction={{ xs: 'column', sm: 'row' }}
+                    direction={{ xs: "column", sm: "row" }}
                     spacing={1}
                     useFlexGap
-                    sx={{ pt: 0.75, width: { xs: '100%', sm: 'auto' }, flexWrap: 'wrap', justifyContent: 'center', '@media print': { display: 'none' } }}
+                    sx={{
+                      pt: 0.75,
+                      width: { xs: "100%", sm: "auto" },
+                      flexWrap: "wrap",
+                      justifyContent: "center",
+                      "@media print": { display: "none" },
+                    }}
                   >
                     <Button
                       component="a"
-                      href={VENUES['sindoor-convention'].googleMapsUrl}
+                      href={VENUES["sindoor-convention"].googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       size="small"
                       variant="contained"
                       color="primary"
                       startIcon={<Navigation size={12} />}
-                      sx={{ width: { xs: '100%', sm: 'auto' } }}
+                      sx={{ width: { xs: "100%", sm: "auto" } }}
                     >
                       Get Directions
                     </Button>
@@ -1659,7 +2080,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                       variant="outlined"
                       color="primary"
                       startIcon={<CalendarPlus size={12} />}
-                      sx={{ width: { xs: '100%', sm: 'auto' } }}
+                      sx={{ width: { xs: "100%", sm: "auto" } }}
                     >
                       Add to Calendar
                     </Button>
@@ -1668,17 +2089,21 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               </Box>
 
               {/* Venue Navigation QR Strip */}
-              <Stack spacing={2} sx={{ width: '100%', alignItems: 'center' }}>
-                <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+              <Stack spacing={2} sx={{ width: "100%", alignItems: "center" }}>
+                <Stack
+                  direction="row"
+                  spacing={1.25}
+                  sx={{ alignItems: "center" }}
+                >
                   <LeafPair />
                   <Compass size={16} color="#8E6222" />
                   <Typography
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
-                      fontStyle: 'italic',
+                      fontStyle: "italic",
                       fontWeight: 600,
-                      fontSize: '1.35rem',
-                      color: 'primary.dark',
+                      fontSize: "1.35rem",
+                      color: "primary.dark",
                     }}
                   >
                     Venue navigation
@@ -1688,15 +2113,18 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
 
                 <Box
                   sx={{
-                    width: '100%',
+                    width: "100%",
                     p: { xs: 2, sm: 2.5 },
-                    borderRadius: '12px',
-                    bgcolor: 'rgba(255, 253, 249, 0.85)',
-                    border: '1px solid rgba(170, 122, 50, 0.45)',
-                    display: 'grid',
-                    gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' },
+                    borderRadius: "12px",
+                    bgcolor: "rgba(255, 253, 249, 0.85)",
+                    border: "1px solid rgba(170, 122, 50, 0.45)",
+                    display: "grid",
+                    gridTemplateColumns: {
+                      xs: "repeat(2, 1fr)",
+                      sm: "repeat(4, 1fr)",
+                    },
                     gap: 2.5,
-                    justifyItems: 'center',
+                    justifyItems: "center",
                   }}
                 >
                   {qrItems.map((item) => (
@@ -1707,21 +2135,24 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                       target="_blank"
                       rel="noopener noreferrer"
                       sx={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        textDecoration: 'none',
-                        color: 'text.primary',
-                        transition: 'transform 200ms ease',
-                        '&:hover': { transform: 'translateY(-3px)', color: 'primary.dark' },
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        textDecoration: "none",
+                        color: "text.primary",
+                        transition: "transform 200ms ease",
+                        "&:hover": {
+                          transform: "translateY(-3px)",
+                          color: "primary.dark",
+                        },
                       }}
                     >
                       <Box
                         sx={{
                           p: 0.75,
-                          borderRadius: '6px',
-                          bgcolor: '#FFFFFF',
-                          border: '1px solid rgba(170, 122, 50, 0.35)',
+                          borderRadius: "6px",
+                          bgcolor: "#FFFFFF",
+                          border: "1px solid rgba(170, 122, 50, 0.35)",
                           mb: 0.85,
                         }}
                       >
@@ -1733,15 +2164,19 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                           level="M"
                         />
                       </Box>
-                      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'primary.dark' }}>
+                      <Stack
+                        direction="row"
+                        spacing={0.5}
+                        sx={{ alignItems: "center", color: "primary.dark" }}
+                      >
                         {item.icon}
                         <Typography
                           variant="caption"
                           sx={{
                             fontFamily: '"Cormorant Garamond", Georgia, serif',
                             fontWeight: 600,
-                            fontSize: '0.9rem',
-                            textAlign: 'center',
+                            fontSize: "0.9rem",
+                            textAlign: "center",
                           }}
                         >
                           {item.label}
@@ -1751,19 +2186,37 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
                   ))}
                 </Box>
 
-                <Stack direction="row" spacing={2} sx={{ alignItems: 'center', pt: 0.5 }}>
-                  <Box sx={{ width: 42, height: '1px', bgcolor: 'primary.main', opacity: 0.45 }} />
+                <Stack
+                  direction="row"
+                  spacing={2}
+                  sx={{ alignItems: "center", pt: 0.5 }}
+                >
+                  <Box
+                    sx={{
+                      width: 42,
+                      height: "1px",
+                      bgcolor: "primary.main",
+                      opacity: 0.45,
+                    }}
+                  />
                   <Typography
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
-                      fontStyle: 'italic',
-                      fontSize: { xs: '1.08rem', md: '1.18rem' },
-                      color: 'primary.dark',
+                      fontStyle: "italic",
+                      fontSize: { xs: "1.08rem", md: "1.18rem" },
+                      color: "primary.dark",
                     }}
                   >
                     We look forward to celebrating with you!
                   </Typography>
-                  <Box sx={{ width: 42, height: '1px', bgcolor: 'primary.main', opacity: 0.45 }} />
+                  <Box
+                    sx={{
+                      width: 42,
+                      height: "1px",
+                      bgcolor: "primary.main",
+                      opacity: 0.45,
+                    }}
+                  />
                 </Stack>
               </Stack>
             </Stack>
@@ -1771,14 +2224,14 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
         </Stack>
       </Container>
 
-      <Box sx={{ '@media print': { display: 'none' } }}>
+      <Box sx={{ "@media print": { display: "none" } }}>
         <QuickLinksFab />
 
         <Box
           sx={{
-            position: 'fixed',
+            position: "fixed",
             bottom: {
-              xs: 'calc(86px + env(safe-area-inset-bottom))',
+              xs: "calc(86px + env(safe-area-inset-bottom))",
               md: 24,
             },
             right: { xs: 16, md: 24 },
@@ -1793,42 +2246,42 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
           component="nav"
           aria-label="Invitation Quick Actions"
           sx={{
-            position: 'fixed',
-            bottom: 'calc(14px + env(safe-area-inset-bottom))',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 'calc(100% - 20px)',
+            position: "fixed",
+            bottom: "calc(14px + env(safe-area-inset-bottom))",
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "calc(100% - 20px)",
             maxWidth: 540,
             zIndex: 1200,
-            display: 'flex',
-            borderRadius: '999px',
-            bgcolor: 'rgba(248, 245, 239, 0.88)',
-            backdropFilter: 'blur(20px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-            border: '1px solid rgba(170, 122, 50, 0.3)',
-            boxShadow: '0 12px 32px rgba(20, 29, 23, 0.25)',
-            py: 0.6,
-            px: 0.75,
-            justifyContent: 'space-between',
-            alignItems: 'center',
+            display: "flex",
+            borderRadius: "999px",
+            bgcolor: "rgba(31, 42, 34, 0.58)",
+            backdropFilter: "blur(20px) saturate(180%)",
+            WebkitBackdropFilter: "blur(20px) saturate(180%)",
+            border: "1px solid rgba(255, 248, 237, 0.28)",
+            boxShadow: "0 12px 32px rgba(10, 14, 11, 0.28)",
+            py: 0.65,
+            px: 1,
+            overflow: "visible",
+            justifyContent: "space-between",
+            alignItems: "center",
           }}
         >
           {[
             {
-              label: 'Home',
-              icon: <Home size={18} />,
-              component: RouterLink as React.ElementType,
-              to: ROUTES.home,
-            },
-            {
-              label: copied ? 'Copied' : 'Copy',
+              label: copied ? "Copied" : "Copy",
               icon: copied ? <Check size={18} /> : <Copy size={18} />,
               onClick: () => void handleCopyLink(),
             },
             {
-              label: 'WhatsApp',
+              label: "WhatsApp",
               icon: (
-                <Box component="svg" viewBox="0 0 24 24" sx={{ width: 18, height: 18 }} fill="currentColor">
+                <Box
+                  component="svg"
+                  viewBox="0 0 24 24"
+                  sx={{ width: 18, height: 18 }}
+                  fill="currentColor"
+                >
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
                 </Box>
               ),
@@ -1836,7 +2289,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               external: true,
             },
             {
-              label: 'Insta',
+              label: "Insta",
               icon: (
                 <Box
                   component="svg"
@@ -1856,146 +2309,56 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               onClick: handleInstagramShare,
             },
             {
-              label: 'Facebook',
+              label: "Home",
+              hideLabel: true,
               icon: (
-                <Box component="svg" viewBox="0 0 24 24" sx={{ width: 18, height: 18 }} fill="currentColor">
-                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                <Box
+                  sx={{
+                    width: { xs: 56, sm: 62 },
+                    height: { xs: 56, sm: 62 },
+                    my: "-14px",
+                    borderRadius: "50%",
+                    overflow: "hidden",
+                    border: "2.5px solid #AA7A32",
+                    boxShadow:
+                      "0 0 0 3px rgba(31, 42, 34, 0.8), 0 8px 22px rgba(0, 0, 0, 0.35)",
+                    flexShrink: 0,
+                    transition: "transform 200ms ease",
+                    "&:hover": {
+                      transform: "scale(1.06)",
+                    },
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={resolveAssetUrl(
+                      "/images/rahul-ankita-our-dream-world-invitation-backdrop.webp",
+                    )}
+                    alt="Rahul & Ankita"
+                    sx={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "center center",
+                      transform: "scale(6.2)",
+                      transformOrigin: "56% 48%",
+                      display: "block",
+                    }}
+                  />
                 </Box>
               ),
-              href: facebookUrl,
-              external: true,
-            },
-            {
-              label: 'Message',
-              icon: <MessageSquare size={18} />,
-              href: smsUrl,
-            },
-            {
-              label: 'Print',
-              icon: <Printer size={18} />,
-              onClick: () => window.print(),
-            },
-          ].map((action) => (
-            <Button
-              key={action.label}
-              variant="text"
-              aria-label={action.label}
-              {...(action.component ? { component: action.component, to: action.to } : {})}
-              {...(action.href
-                ? {
-                    component: 'a',
-                    href: action.href,
-                    ...(action.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {}),
-                  }
-                : {})}
-              onClick={action.onClick}
-              sx={{
-                minWidth: 0,
-                flex: 1,
-                py: 0.85,
-                px: 0.25,
-                borderRadius: '999px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 0.25,
-                color: action.label === 'Copied' ? 'success.main' : 'text.primary',
-                '&:hover': {
-                  bgcolor: 'rgba(170, 122, 50, 0.14)',
-                  color: 'primary.dark',
-                },
-              }}
-            >
-              {action.icon}
-              <Typography
-                variant="caption"
-                sx={{
-                  fontSize: '0.56rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.02em',
-                  lineHeight: 1.1,
-                  textTransform: 'none',
-                }}
-              >
-                {action.label}
-              </Typography>
-            </Button>
-          ))}
-        </Box>
-
-        {/* Floating Frosted-Glass Action Pill Bar */}
-        <Box
-          component="nav"
-          aria-label="Invitation Quick Actions"
-          sx={{
-            position: 'fixed',
-            bottom: 'calc(14px + env(safe-area-inset-bottom))',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 'calc(100% - 20px)',
-            maxWidth: 540,
-            zIndex: 1200,
-            display: 'flex',
-            borderRadius: '999px',
-            bgcolor: 'rgba(248, 245, 239, 0.88)',
-            backdropFilter: 'blur(20px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-            border: '1px solid rgba(170, 122, 50, 0.3)',
-            boxShadow: '0 12px 32px rgba(20, 29, 23, 0.25)',
-            py: 0.6,
-            px: 0.75,
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          {[
-            {
-              label: 'Home',
-              icon: <Home size={18} />,
               component: RouterLink as React.ElementType,
               to: ROUTES.home,
             },
             {
-              label: copied ? 'Copied' : 'Copy',
-              icon: copied ? <Check size={18} /> : <Copy size={18} />,
-              onClick: () => void handleCopyLink(),
-            },
-            {
-              label: 'WhatsApp',
-              icon: (
-                <Box component="svg" viewBox="0 0 24 24" sx={{ width: 18, height: 18 }} fill="currentColor">
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
-                </Box>
-              ),
-              href: whatsappUrl,
-              external: true,
-            },
-            {
-              label: 'Insta',
+              label: "Facebook",
               icon: (
                 <Box
                   component="svg"
                   viewBox="0 0 24 24"
                   sx={{ width: 18, height: 18 }}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  fill="currentColor"
                 >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </Box>
-              ),
-              onClick: handleInstagramShare,
-            },
-            {
-              label: 'Facebook',
-              icon: (
-                <Box component="svg" viewBox="0 0 24 24" sx={{ width: 18, height: 18 }} fill="currentColor">
                   <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
                 </Box>
               ),
@@ -2003,12 +2366,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               external: true,
             },
             {
-              label: 'Message',
+              label: "Message",
               icon: <MessageSquare size={18} />,
               href: smsUrl,
             },
             {
-              label: 'Print',
+              label: "Print",
               icon: <Printer size={18} />,
               onClick: () => window.print(),
             },
@@ -2017,47 +2380,54 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({ side }) => 
               key={action.label}
               variant="text"
               aria-label={action.label}
-              {...(action.component ? { component: action.component, to: action.to } : {})}
+              {...(action.component
+                ? { component: action.component, to: action.to }
+                : {})}
               {...(action.href
                 ? {
-                    component: 'a',
+                    component: "a",
                     href: action.href,
                     ...(action.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      ? { target: "_blank", rel: "noopener noreferrer" }
                       : {}),
                   }
                 : {})}
               onClick={action.onClick}
               sx={{
                 minWidth: 0,
-                flex: 1,
-                py: 0.85,
-                px: 0.25,
-                borderRadius: '999px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
+                flex: action.hideLabel ? "0 0 auto" : 1,
+                py: action.hideLabel ? 0 : 0.85,
+                px: action.hideLabel ? 0 : 0.25,
+                mx: action.hideLabel ? { xs: 0.5, sm: 0.75 } : 0,
+                borderRadius: "999px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
                 gap: 0.25,
-                color: action.label === 'Copied' ? 'success.main' : 'text.primary',
-                '&:hover': {
-                  bgcolor: 'rgba(170, 122, 50, 0.14)',
-                  color: 'primary.dark',
+                color: action.label === "Copied" ? "#F5E3BC" : "#FFF8ED",
+                "&:hover": {
+                  bgcolor: action.hideLabel
+                    ? "transparent"
+                    : "rgba(255, 248, 237, 0.14)",
+                  color: "#F5E3BC",
                 },
               }}
             >
               {action.icon}
-              <Typography
-                variant="caption"
-                sx={{
-                  fontSize: '0.56rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.02em',
-                  lineHeight: 1.1,
-                  textTransform: 'none',
-                }}
-              >
-                {action.label}
-              </Typography>
+              {!action.hideLabel ? (
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontSize: "0.56rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.02em",
+                    lineHeight: 1.1,
+                    textTransform: "none",
+                  }}
+                >
+                  {action.label}
+                </Typography>
+              ) : null}
             </Button>
           ))}
         </Box>

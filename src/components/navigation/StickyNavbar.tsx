@@ -24,6 +24,7 @@ import {
 import { Link as RouterLink } from "react-router-dom";
 import {
   NAVIGATION_ITEMS,
+  resolveAssetUrl,
   ROUTES,
   SECTION_IDS,
   WEDDING_META,
@@ -42,30 +43,12 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
   onReplayOpening,
 }) => {
   const { scrollToTarget } = useScrollController();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(`#${SECTION_IDS.couple}`);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const heroEl = document.getElementById(SECTION_IDS.top);
-      let scrolledPastHero = window.scrollY > 48;
-      if (heroEl) {
-        const heroBottom = heroEl.getBoundingClientRect().bottom;
-        scrolledPastHero = heroBottom <= 72;
-      }
-      setIsScrolled(scrolledPastHero);
-      document.documentElement.style.setProperty(
-        "--page-background",
-        scrolledPastHero ? "#F8F5EF" : "#1F2A22",
-      );
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    document.documentElement.style.setProperty("--page-background", "#141D17");
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
       document.documentElement.style.setProperty("--page-background", "#F8F5EF");
     };
   }, []);
@@ -96,13 +79,10 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
         elevation={0}
         sx={{
           display: { xs: "none", md: "block" },
-          bgcolor: isScrolled ? "rgba(248, 245, 239, 0.96)" : "transparent",
-          color: isScrolled ? "text.primary" : "#FFF8ED",
-          borderBottom: isScrolled
-            ? "1px solid rgba(170, 122, 50, 0.22)"
-            : "1px solid transparent",
-          transition:
-            "background-color 260ms ease, color 260ms ease, border-color 260ms ease",
+          bgcolor: "transparent",
+          color: "#FFF8ED",
+          borderBottom: "1px solid transparent",
+          textShadow: "0 2px 10px rgba(0, 0, 0, 0.45)",
           zIndex: 1150,
         }}
       >
@@ -148,9 +128,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
                     fontSize: "0.75rem",
                     letterSpacing: "0.12em",
                     "&:hover": {
-                      bgcolor: isScrolled
-                        ? "rgba(170, 122, 50, 0.08)"
-                        : "rgba(255, 248, 237, 0.12)",
+                      bgcolor: "rgba(255, 248, 237, 0.12)",
                     },
                   }}
                 >
@@ -166,13 +144,13 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
                   ml: 1,
                   px: 1.75,
                   py: 0.5,
-                  color: isScrolled ? "primary.dark" : "champagne.main",
-                  borderColor: isScrolled
-                    ? "rgba(170, 122, 50, 0.45)"
-                    : "rgba(232, 217, 188, 0.5)",
+                  color: "champagne.main",
+                  borderColor: "rgba(232, 217, 188, 0.5)",
+                  bgcolor: "rgba(20, 29, 23, 0.35)",
+                  backdropFilter: "blur(8px)",
                   "&:hover": {
-                    borderColor: "primary.main",
-                    bgcolor: "rgba(170, 122, 50, 0.08)",
+                    borderColor: "#F5E3BC",
+                    bgcolor: "rgba(20, 29, 23, 0.58)",
                   },
                 }}
               >
@@ -191,37 +169,35 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
         </Container>
       </AppBar>
 
-      {/* Instagram-style Floating Glass Pill Mobile Bottom Navigation */}
+      {/* Permanent Floating Glass Pill Bottom Navigation with Center Couple Cameo */}
       <Box
         component="nav"
-        aria-label="Mobile Bottom Navigation"
+        aria-label="Floating Bottom Navigation"
         sx={{
-          display: { xs: "flex", md: "none" },
+          display: "flex",
           position: "fixed",
-          bottom: "calc(12px + env(safe-area-inset-bottom))",
-          left: 16,
-          right: 16,
-          maxWidth: 420,
-          mx: "auto",
+          bottom: "calc(14px + env(safe-area-inset-bottom))",
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "calc(100% - 20px)",
+          maxWidth: 540,
           zIndex: 1150,
           borderRadius: "999px",
-          bgcolor: isScrolled
-            ? "rgba(248, 245, 239, 0.72)"
-            : "rgba(31, 42, 34, 0.45)",
+          bgcolor: "rgba(31, 42, 34, 0.58)",
           backdropFilter: "blur(20px) saturate(180%)",
           WebkitBackdropFilter: "blur(20px) saturate(180%)",
-          border: isScrolled
-            ? "1px solid rgba(170, 122, 50, 0.25)"
-            : "1px solid rgba(255, 248, 237, 0.28)",
+          border: "1px solid rgba(255, 248, 237, 0.28)",
+          boxShadow: "0 12px 32px rgba(10, 14, 11, 0.28)",
           py: 0.65,
           px: 1,
+          overflow: "visible",
           justifyContent: "space-between",
           alignItems: "center",
           transition:
             "background-color 260ms ease, border-color 260ms ease",
         }}
       >
-        {mobileTabs.map((tab) => {
+        {mobileTabs.slice(0, 3).map((tab) => {
           const isActive = activeSection === tab.path && !drawerOpen;
           return (
             <Button
@@ -232,29 +208,111 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
               sx={{
                 minWidth: 0,
                 flex: 1,
-                py: 1,
-                px: 0.5,
+                py: 0.85,
+                px: 0.25,
                 borderRadius: "999px",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 gap: 0.25,
-                bgcolor: isActive
-                  ? isScrolled
-                    ? "rgba(170, 122, 50, 0.14)"
-                    : "rgba(255, 248, 237, 0.18)"
-                  : "transparent",
-                color: isActive
-                  ? isScrolled
-                    ? "primary.dark"
-                    : "#F5E3BC"
-                  : isScrolled
-                  ? "text.primary"
-                  : "#FFF8ED",
+                bgcolor: isActive ? "rgba(255, 248, 237, 0.18)" : "transparent",
+                color: isActive ? "#F5E3BC" : "#FFF8ED",
                 "&:hover": {
-                  bgcolor: isScrolled
-                    ? "rgba(170, 122, 50, 0.1)"
-                    : "rgba(255, 248, 237, 0.12)",
+                  bgcolor: "rgba(255, 248, 237, 0.12)",
+                },
+              }}
+            >
+              {tab.icon}
+              <Typography
+                variant="caption"
+                sx={{
+                  fontSize: "0.58rem",
+                  fontWeight: isActive ? 700 : 500,
+                  letterSpacing: "0.03em",
+                  lineHeight: 1,
+                  color: "inherit",
+                  textTransform: "none",
+                }}
+              >
+                {tab.label}
+              </Typography>
+            </Button>
+          );
+        })}
+
+        <Button
+          variant="text"
+          aria-label="Back to top"
+          onClick={() => handleNavigateSection(`#${SECTION_IDS.top}`)}
+          sx={{
+            minWidth: 0,
+            flex: "0 0 auto",
+            py: 0,
+            px: 0,
+            mx: { xs: 0.5, sm: 0.75 },
+            borderRadius: "999px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            "&:hover": { bgcolor: "transparent" },
+          }}
+        >
+          <Box
+            sx={{
+              width: { xs: 56, sm: 62 },
+              height: { xs: 56, sm: 62 },
+              my: "-14px",
+              borderRadius: "50%",
+              overflow: "hidden",
+              border: "2.5px solid #AA7A32",
+              boxShadow:
+                "0 0 0 3px rgba(31, 42, 34, 0.8), 0 8px 22px rgba(0, 0, 0, 0.35)",
+              flexShrink: 0,
+              transition: "transform 200ms ease",
+              "&:hover": { transform: "scale(1.06)" },
+            }}
+          >
+            <Box
+              component="img"
+              src={resolveAssetUrl(
+                "/images/rahul-ankita-our-dream-world-invitation-backdrop.webp",
+              )}
+              alt="Rahul & Ankita"
+              sx={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center center",
+                transform: "scale(6.2)",
+                transformOrigin: "56% 48%",
+                display: "block",
+              }}
+            />
+          </Box>
+        </Button>
+
+        {mobileTabs.slice(3).map((tab) => {
+          const isActive = activeSection === tab.path && !drawerOpen;
+          return (
+            <Button
+              key={tab.path}
+              variant="text"
+              aria-label={tab.label}
+              onClick={() => handleNavigateSection(tab.path)}
+              sx={{
+                minWidth: 0,
+                flex: 1,
+                py: 0.85,
+                px: 0.25,
+                borderRadius: "999px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 0.25,
+                bgcolor: isActive ? "rgba(255, 248, 237, 0.18)" : "transparent",
+                color: isActive ? "#F5E3BC" : "#FFF8ED",
+                "&:hover": {
+                  bgcolor: "rgba(255, 248, 237, 0.12)",
                 },
               }}
             >
@@ -290,22 +348,10 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
             flexDirection: "column",
             alignItems: "center",
             gap: 0.25,
-            bgcolor: drawerOpen
-              ? isScrolled
-                ? "rgba(170, 122, 50, 0.14)"
-                : "rgba(255, 248, 237, 0.18)"
-              : "transparent",
-            color: drawerOpen
-              ? isScrolled
-                ? "primary.dark"
-                : "#F5E3BC"
-              : isScrolled
-              ? "text.primary"
-              : "#FFF8ED",
+            bgcolor: drawerOpen ? "rgba(255, 248, 237, 0.18)" : "transparent",
+            color: drawerOpen ? "#F5E3BC" : "#FFF8ED",
             "&:hover": {
-              bgcolor: isScrolled
-                ? "rgba(170, 122, 50, 0.1)"
-                : "rgba(255, 248, 237, 0.12)",
+              bgcolor: "rgba(255, 248, 237, 0.12)",
             },
           }}
         >

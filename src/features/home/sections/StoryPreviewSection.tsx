@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Calendar, Crown, ExternalLink, Heart, MapPin, MessageCircle, Sparkles, Sun, Wine } from 'lucide-react';
-import { HERO_MEDIA, INVITATION_REEL_URL, SECTION_IDS, VENUES, WEDDING_EVENTS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
+import { INVITATION_REEL_URL, SECTION_IDS, VENUES, WEDDING_EVENTS, formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
 import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { CeremonyArtwork } from '../components/CeremonyArtwork';
@@ -70,20 +70,38 @@ export const StoryPreviewSection: React.FC = () => {
         position: 'relative',
         scrollMarginTop: { xs: '72px', md: '84px' },
         py: { xs: 7, md: 10 },
-        bgcolor: 'background.paper',
+        bgcolor: '#141D17',
         borderBottom: '1px solid',
         borderColor: 'divider',
         overflow: 'hidden',
       }}
     >
-      <SectionBackdrop imageUrl={HERO_MEDIA.storyPrimaryUrl} opacity={0.22} />
+      <SectionBackdrop
+        imageUrl={resolveAssetUrl('/images/couple/rahul-ankita-always-choose-you-waterfall.webp')}
+        opacity={0.85}
+        objectPosition={{ xs: '46% 65%', md: '50% 60%' }}
+        darkScrim
+      />
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 7 } }}>
-            <Typography variant="decorative" color="primary.main">
+            <Typography
+              variant="decorative"
+              sx={{
+                color: '#F5E3BC',
+                textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+              }}
+            >
               Written in Moments
             </Typography>
-            <Typography variant="h2" component="h2">
+            <Typography
+              variant="h2"
+              component="h2"
+              sx={{
+                color: '#FFFDF9',
+                textShadow: '0 2px 16px rgba(0, 0, 0, 0.6)',
+              }}
+            >
               Our Journey to Forever
             </Typography>
             <BotanicalDivider tone="gold" />
@@ -165,16 +183,13 @@ export const StoryPreviewSection: React.FC = () => {
                 event.id === 'engagement' ? (
                   <Box
                     sx={{
-                      p: 1,
-                      bgcolor: 'background.default',
-                      border: '1px solid',
-                      borderColor: 'divider',
-                      boxShadow: '0 18px 44px rgba(41, 37, 31, 0.1)',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      maxWidth: { xs: '100%', md: 420 },
+                      width: 'fit-content',
+                      maxWidth: { xs: '100%', md: 360 },
                       mx: 'auto',
+                      borderRadius: '14px',
+                      overflow: 'hidden',
+                      border: '1.5px solid rgba(245, 227, 188, 0.55)',
+                      boxShadow: '0 18px 44px rgba(10, 14, 11, 0.35)',
                     }}
                   >
                     <Box
@@ -186,8 +201,8 @@ export const StoryPreviewSection: React.FC = () => {
                       sx={{
                         width: '100%',
                         height: 'auto',
-                        maxHeight: { xs: 360, md: 420 },
-                        objectFit: 'contain',
+                        maxHeight: { xs: 380, md: 420 },
+                        objectFit: 'cover',
                         display: 'block',
                       }}
                     />
@@ -200,7 +215,13 @@ export const StoryPreviewSection: React.FC = () => {
                 );
 
               const contentNode = (
-                <Stack spacing={1.25} sx={{ textAlign: { xs: 'left', md: isEven ? 'right' : 'left' } }}>
+                <Stack
+                  spacing={1.25}
+                  sx={{
+                    textAlign: { xs: 'left', md: isEven ? 'right' : 'left' },
+                    textShadow: '0 2px 10px rgba(0, 0, 0, 0.55)',
+                  }}
+                >
                   <Stack
                     direction="row"
                     spacing={1}
@@ -215,24 +236,33 @@ export const StoryPreviewSection: React.FC = () => {
                       size="small"
                       color={isCompleted ? 'default' : 'primary'}
                       variant={isCompleted ? 'outlined' : 'filled'}
+                      sx={
+                        isCompleted
+                          ? {
+                              color: '#FFF8ED',
+                              borderColor: 'rgba(255, 248, 237, 0.5)',
+                              bgcolor: 'rgba(20, 29, 23, 0.4)',
+                            }
+                          : undefined
+                      }
                     />
-                    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: 'primary.dark' }}>
+                    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: '#F5E3BC' }}>
                       <Calendar size={14} />
-                      <Typography variant="overline" sx={{ color: 'primary.dark', letterSpacing: '0.16em' }}>
+                      <Typography variant="overline" sx={{ color: '#F5E3BC', fontWeight: 700, letterSpacing: '0.16em' }}>
                         {event.displayDate}
                       </Typography>
                     </Stack>
                   </Stack>
 
-                  <Typography variant="overline" sx={{ color: 'primary.main', letterSpacing: '0.18em' }}>
+                  <Typography variant="overline" sx={{ color: '#F5E3BC', fontWeight: 700, letterSpacing: '0.18em' }}>
                     {getSideLabel(event.side)}
                   </Typography>
 
-                  <Typography variant="h3" component="h3">
+                  <Typography variant="h3" component="h3" sx={{ color: '#FFFDF9', fontWeight: 600 }}>
                     {meta.headline}
                   </Typography>
 
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: 'rgba(255, 248, 237, 0.92)', fontWeight: 600 }}>
                     {event.displayTime}
                   </Typography>
 
@@ -242,11 +272,11 @@ export const StoryPreviewSection: React.FC = () => {
                     sx={{
                       alignItems: 'center',
                       justifyContent: { xs: 'flex-start', md: isEven ? 'flex-end' : 'flex-start' },
-                      color: 'text.secondary',
+                      color: 'rgba(255, 248, 237, 0.88)',
                     }}
                   >
                     <MapPin size={14} />
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{ color: 'rgba(255, 248, 237, 0.88)', fontWeight: 500 }}>
                       {venueLabel}
                     </Typography>
                   </Stack>
@@ -258,7 +288,11 @@ export const StoryPreviewSection: React.FC = () => {
                         justifyContent: { xs: 'flex-start', md: isEven ? 'flex-end' : 'flex-start' },
                       }}
                     >
-                      <EventCountdown targetISO={event.dateISO} />
+                      <EventCountdown
+                        targetISO={event.dateISO}
+                        accentColor="#F5E3BC"
+                        mutedColor="rgba(255, 248, 237, 0.85)"
+                      />
                     </Box>
                   ) : null}
 
@@ -280,9 +314,18 @@ export const StoryPreviewSection: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="outlined"
-                        color="primary"
                         size="small"
                         endIcon={<ExternalLink size={13} />}
+                        sx={{
+                          color: '#FFF8ED',
+                          borderColor: 'rgba(245, 227, 188, 0.55)',
+                          bgcolor: 'rgba(20, 29, 23, 0.38)',
+                          backdropFilter: 'blur(8px)',
+                          '&:hover': {
+                            borderColor: '#F5E3BC',
+                            bgcolor: 'rgba(20, 29, 23, 0.6)',
+                          },
+                        }}
                       >
                         Open in Google Maps
                       </Button>
@@ -294,9 +337,18 @@ export const StoryPreviewSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       variant="outlined"
-                      color="primary"
                       size="small"
                       startIcon={<MessageCircle size={14} />}
+                      sx={{
+                        color: '#FFF8ED',
+                        borderColor: 'rgba(245, 227, 188, 0.55)',
+                        bgcolor: 'rgba(20, 29, 23, 0.38)',
+                        backdropFilter: 'blur(8px)',
+                        '&:hover': {
+                          borderColor: '#F5E3BC',
+                          bgcolor: 'rgba(20, 29, 23, 0.6)',
+                        },
+                      }}
                     >
                       Share on WhatsApp
                     </Button>
@@ -307,8 +359,17 @@ export const StoryPreviewSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       variant="outlined"
-                      color="primary"
                       size="small"
+                      sx={{
+                        color: '#FFF8ED',
+                        borderColor: 'rgba(245, 227, 188, 0.55)',
+                        bgcolor: 'rgba(20, 29, 23, 0.38)',
+                        backdropFilter: 'blur(8px)',
+                        '&:hover': {
+                          borderColor: '#F5E3BC',
+                          bgcolor: 'rgba(20, 29, 23, 0.6)',
+                        },
+                      }}
                       startIcon={
                         <Box
                           component="svg"

@@ -9,7 +9,6 @@ import {
 import {
   BRIDE_FAMILY,
   GROOM_FAMILY,
-  HERO_MEDIA,
   SECTION_IDS,
   type FamilyDirectory,
   type FamilyMember,
@@ -49,19 +48,22 @@ const MemberPortraitGroup: React.FC<MemberGroupProps> = ({
 
   return (
     <Stack spacing={3} sx={{ alignItems: 'center' }}>
-      <Stack spacing={0.5} sx={{ textAlign: 'center', alignItems: 'center' }}>
+      <Stack
+        spacing={0.5}
+        sx={{ textAlign: 'center', alignItems: 'center', textShadow: '0 2px 10px rgba(0, 0, 0, 0.55)' }}
+      >
         <Typography
           variant="overline"
           sx={{
-            color: 'primary.dark',
+            color: '#F5E3BC',
             letterSpacing: '0.2em',
-            fontWeight: 600,
+            fontWeight: 700,
           }}
         >
           {title}
         </Typography>
         {subtitle ? (
-          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 480 }}>
+          <Typography variant="body2" sx={{ maxWidth: 480, color: 'rgba(255, 248, 237, 0.88)' }}>
             {subtitle}
           </Typography>
         ) : null}
@@ -102,7 +104,8 @@ interface FamilySideBlockProps {
   eyebrow: string;
   heading: string;
   locationLabel: string;
-  bgcolor: string;
+  backdropUrl: string;
+  backdropPosition?: string | { xs?: string; sm?: string; md?: string };
   dividerTone: 'gold' | 'sage';
 }
 
@@ -111,7 +114,8 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
   eyebrow,
   heading,
   locationLabel,
-  bgcolor,
+  backdropUrl,
+  backdropPosition = '50% 35%',
   dividerTone,
 }) => {
   const topElderIds = new Set(['gf-uncle', 'gf-aunt']);
@@ -148,25 +152,39 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
       component="section"
       aria-label={heading}
       sx={{
+        position: 'relative',
+        overflow: 'hidden',
         py: { xs: 8, md: 12 },
-        bgcolor,
+        bgcolor: '#141D17',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <Container maxWidth="lg">
+      <SectionBackdrop
+        imageUrl={backdropUrl}
+        opacity={0.78}
+        objectPosition={backdropPosition}
+        darkScrim
+        repeat
+      />
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1}
-            sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 7 } }}
+            sx={{
+              alignItems: 'center',
+              textAlign: 'center',
+              mb: { xs: 5, md: 7 },
+              textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+            }}
           >
             <Typography
               variant="overline"
-              sx={{ color: 'primary.dark', letterSpacing: '0.22em' }}
+              sx={{ color: '#F5E3BC', letterSpacing: '0.22em', fontWeight: 700 }}
             >
               {eyebrow} · {locationLabel}
             </Typography>
-            <Typography variant="h2" component="h2">
+            <Typography variant="h2" component="h2" sx={{ color: '#FFFDF9' }}>
               {heading}
             </Typography>
             <BotanicalDivider tone={dividerTone} />
@@ -299,10 +317,10 @@ export const FamiliesPreviewSection: React.FC = () => {
       sx={{
         position: 'relative',
         overflow: 'hidden',
+        bgcolor: '#141D17',
         scrollMarginTop: { xs: '64px', md: '72px' },
       }}
     >
-      <SectionBackdrop imageUrl={HERO_MEDIA.familiesAccentUrl} opacity={0.22} />
       <Box sx={{ position: 'relative', zIndex: 1 }}>
         {/* 1. Rahul's Family — Groom's Side */}
         <FamilySideBlock
@@ -310,7 +328,8 @@ export const FamiliesPreviewSection: React.FC = () => {
           eyebrow="Groom's Side"
           heading="Rahul's Family"
           locationLabel="Bhubaneswar, Odisha"
-          bgcolor="rgba(248, 245, 239, 0.55)"
+          backdropUrl="/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp"
+          backdropPosition={{ xs: '50% 50%', md: '50% 45%' }}
           dividerTone="gold"
         />
 
@@ -320,8 +339,9 @@ export const FamiliesPreviewSection: React.FC = () => {
           eyebrow="Bride's Side"
           heading="Ankita's Family"
           locationLabel="Jajpur, Odisha"
-          bgcolor="rgba(242, 245, 241, 0.55)"
-          dividerTone="sage"
+          backdropUrl="/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp"
+          backdropPosition={{ xs: '50% 50%', md: '50% 45%' }}
+          dividerTone="gold"
         />
       </Box>
     </Box>

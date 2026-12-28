@@ -5,6 +5,7 @@ import { SECTION_IDS, SOCIAL_MEDIA_ITEMS } from '../../../content';
 import { InstagramEmbed } from '../../social-gallery/InstagramEmbed';
 import { BotanicalDivider } from '../components/BotanicalDivider';
 import { EditorialReveal } from '../components/EditorialReveal';
+import { SectionBackdrop } from '../components/SectionBackdrop';
 
 /**
  * Editorial Instagram Gallery showcasing curated posts, carousels, and Reels
@@ -45,23 +46,35 @@ export const InstagramGallerySection: React.FC = () => {
       component="section"
       aria-label="Instagram Gallery"
       sx={{
+        position: 'relative',
+        overflow: 'hidden',
         scrollMarginTop: { xs: '64px', md: '72px' },
         py: { xs: 9, md: 13 },
-        bgcolor: 'background.default',
+        bgcolor: '#141D17',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <Container maxWidth="lg">
+      <SectionBackdrop
+        imageUrl="/images/rahul-ranjan-nayak-ankita-behera-forest-walk-portrait.webp"
+        opacity={0.85}
+        darkScrim
+      />
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1.25}
-            sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 5, md: 7 } }}
+            sx={{
+              alignItems: 'center',
+              textAlign: 'center',
+              mb: { xs: 5, md: 7 },
+              textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+            }}
           >
-            <Typography variant="decorative" color="primary.main">
+            <Typography variant="decorative" sx={{ color: '#F5E3BC' }}>
               From Our Instagram
             </Typography>
-            <Typography variant="h2" component="h2">
+            <Typography variant="h2" component="h2" sx={{ color: '#FFFDF9' }}>
               Instagram Gallery
             </Typography>
             <BotanicalDivider tone="gold" />
@@ -77,10 +90,19 @@ export const InstagramGallerySection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="outlined"
-                color="primary"
                 size="small"
                 endIcon={<ExternalLink size={13} />}
-                sx={{ textTransform: 'none' }}
+                sx={{
+                  textTransform: 'none',
+                  color: '#FFF8ED',
+                  borderColor: 'rgba(245, 227, 188, 0.55)',
+                  bgcolor: 'rgba(20, 29, 23, 0.38)',
+                  backdropFilter: 'blur(8px)',
+                  '&:hover': {
+                    borderColor: '#F5E3BC',
+                    bgcolor: 'rgba(20, 29, 23, 0.6)',
+                  },
+                }}
               >
                 @rahulnk04
               </Button>
@@ -90,10 +112,19 @@ export const InstagramGallerySection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="outlined"
-                color="primary"
                 size="small"
                 endIcon={<ExternalLink size={13} />}
-                sx={{ textTransform: 'none' }}
+                sx={{
+                  textTransform: 'none',
+                  color: '#FFF8ED',
+                  borderColor: 'rgba(245, 227, 188, 0.55)',
+                  bgcolor: 'rgba(20, 29, 23, 0.38)',
+                  backdropFilter: 'blur(8px)',
+                  '&:hover': {
+                    borderColor: '#F5E3BC',
+                    bgcolor: 'rgba(20, 29, 23, 0.6)',
+                  },
+                }}
               >
                 @scarlett.ankita
               </Button>

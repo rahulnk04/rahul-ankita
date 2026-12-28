@@ -39,7 +39,7 @@ export const components: Components<Theme> = {
     },
     styleOverrides: {
       root: {
-        borderRadius: 2,
+        borderRadius: '999px',
         padding: '11px 26px',
         transition:
           'background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease',

@@ -29,22 +29,29 @@ export const CoupleSection: React.FC = () => {
         position: 'relative',
         overflow: 'hidden',
         py: { xs: 9, md: 14 },
-        bgcolor: 'background.default',
+        bgcolor: '#141D17',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <SectionBackdrop imageUrl={HERO_MEDIA.storySecondaryUrl} opacity={0.24} />
+      <SectionBackdrop imageUrl={HERO_MEDIA.storySecondaryUrl} opacity={0.85} darkScrim />
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
         <EditorialReveal>
           <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', mb: { xs: 6, md: 9 } }}>
-            <Typography variant="decorative" color="primary.main">
+            <Typography
+              variant="decorative"
+              sx={{ color: '#F5E3BC', textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)' }}
+            >
               Two Hearts, One Promise
             </Typography>
-            <Typography variant="h2" component="h2">
+            <Typography
+              variant="h2"
+              component="h2"
+              sx={{ color: '#FFFDF9', textShadow: '0 2px 16px rgba(0, 0, 0, 0.6)' }}
+            >
               Meet Rahul &amp; Ankita
             </Typography>
-            <BotanicalDivider tone="sage" />
+            <BotanicalDivider tone="gold" />
           </Stack>
         </EditorialReveal>
 
@@ -100,17 +107,20 @@ export const CoupleSection: React.FC = () => {
                   </motion.div>
                 ) : null}
               </Box>
-              <Stack spacing={1} sx={{ mt: 2.5, pl: { xs: 2, md: 3 } }}>
-                <Typography variant="overline" sx={{ color: '#5F7161', letterSpacing: '0.2em' }}>
+              <Stack
+                spacing={1}
+                sx={{ mt: 2.5, pl: { xs: 2, md: 3 }, textShadow: '0 2px 10px rgba(0, 0, 0, 0.55)' }}
+              >
+                <Typography variant="overline" sx={{ color: '#F5E3BC', letterSpacing: '0.2em', fontWeight: 700 }}>
                   {groom.roleTitle}
                 </Typography>
-                <Typography variant="h3" component="h3">
+                <Typography variant="h3" component="h3" sx={{ color: '#FFFDF9' }}>
                   {groom.name}{' '}
-                  <Box component="span" sx={{ fontStyle: 'italic', color: 'text.secondary', fontWeight: 400 }}>
+                  <Box component="span" sx={{ fontStyle: 'italic', color: 'rgba(255, 248, 237, 0.82)', fontWeight: 400 }}>
                     ({groom.nickname})
                   </Box>
                 </Typography>
-                <Typography variant="body1" color="text.secondary">
+                <Typography variant="body1" sx={{ color: 'rgba(255, 248, 237, 0.9)' }}>
                   {groom.profession}
                 </Typography>
               </Stack>
@@ -168,17 +178,20 @@ export const CoupleSection: React.FC = () => {
                     </motion.div>
                   ) : null}
                 </Box>
-                <Stack spacing={1} sx={{ mt: 2.5, pr: { xs: 2, md: 3 } }}>
-                  <Typography variant="overline" color="primary.main" sx={{ letterSpacing: '0.2em' }}>
+                <Stack
+                  spacing={1}
+                  sx={{ mt: 2.5, pr: { xs: 2, md: 3 }, textShadow: '0 2px 10px rgba(0, 0, 0, 0.55)' }}
+                >
+                  <Typography variant="overline" sx={{ color: '#F5E3BC', letterSpacing: '0.2em', fontWeight: 700 }}>
                     {bride.roleTitle}
                   </Typography>
-                  <Typography variant="h3" component="h3">
+                  <Typography variant="h3" component="h3" sx={{ color: '#FFFDF9' }}>
                     {bride.name}{' '}
-                    <Box component="span" sx={{ fontStyle: 'italic', color: 'text.secondary', fontWeight: 400 }}>
+                    <Box component="span" sx={{ fontStyle: 'italic', color: 'rgba(255, 248, 237, 0.82)', fontWeight: 400 }}>
                       ({bride.nickname})
                     </Box>
                   </Typography>
-                  <Typography variant="body1" color="text.secondary">
+                  <Typography variant="body1" sx={{ color: 'rgba(255, 248, 237, 0.9)' }}>
                     {bride.profession}
                   </Typography>
                 </Stack>

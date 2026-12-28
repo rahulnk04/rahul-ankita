@@ -2,12 +2,21 @@
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
 >
   <url>
     <loc>https://rahul-ankita-ten.vercel.app/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-wedding-og-preview.jpg</video:thumbnail_loc>
+      <video:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Wedding Save the Date Film</video:title>
+      <video:description>Official wedding save-the-date film celebrating Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) on 29 January 2027 in Odisha, India.</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/AQP0Gcl3hF0ZQEBwec_MWv5PN5LCi7tsRJ52_DgGz9i4EIzpKAw58q56jRYHMcbUfR83UBOuZNzDiaH_RN7efhS07PFAaQ4Ryl_sjUA.mp4</video:content_loc>
+      <video:publication_date>2026-12-20T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
     <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-wedding-og-preview.jpg</image:loc>
       <image:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) Wedding</image:title>
@@ -24,22 +33,47 @@
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp</image:loc>
       <image:title>Ankita Behera (Pooja) — Teacher at Greenland Public School</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ankita-always-choose-you-waterfall.webp</image:loc>
+      <image:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Always Choose You Waterfall Story</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp</image:loc>
+      <image:title>Rahul Ranjan Nayak and Ankita Behera — Forest Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp</image:loc>
+      <image:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Engagement Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-forest-walk-portrait.webp</image:loc>
+      <image:title>Rahul Ranjan Nayak and Ankita Behera — Forest Walk Portrait</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://rahul-ankita-ten.vercel.app/invite</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rahul-ankita-ten.vercel.app/invite/groom</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp</video:thumbnail_loc>
+      <video:title>Rahul Ranjan Nayak (Lucky) &amp; Ankita Behera (Pooja) — Groom Side Wedding Invitation Video</video:title>
+      <video:description>Official Groom Side Wedding Invitation Video of Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — 29 January 2027 in Odisha, India.</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4</video:content_loc>
+      <video:duration>85</video:duration>
+      <video:publication_date>2026-12-28T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://rahul-ankita-ten.vercel.app/invite/bride</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
