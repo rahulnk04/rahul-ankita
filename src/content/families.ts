@@ -251,7 +251,7 @@ export const BRIDE_FAMILY: FamilyDirectory = {
     },
     {
       id: "bf-ua-2",
-      name: "Srimati Shika",
+      name: "Srimati Rashmita",
       relationship: "Aunt",
       photoUrl: "/images/families/bride/aunt-shika.webp",
     },

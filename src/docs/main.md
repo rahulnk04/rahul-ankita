@@ -574,7 +574,7 @@ Jackleen is the mother of Cuty, Sweety and Beauty.
 ### Uncles & Aunts
 
 - Sri Susant Kumar.
-- Srimati Shika.
+- Srimati Rashmita.
 - Sri Amar Kumar.
 - Sri Biswanath.
 - Srimati Sorojini.

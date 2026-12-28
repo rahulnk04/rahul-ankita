@@ -121,7 +121,7 @@
 | Relationship | Name             |
 | ------------ | ---------------- |
 | Uncle        | Sri Susant Kumar |
-| Aunt         | Srimati Shika    |
+| Aunt         | Srimati Rashmita |
 | Uncle        | Sri Amar Kumar   |
 | Uncle        | Sri Biswanath    |
 | Aunt         | Srimati Sorojini |

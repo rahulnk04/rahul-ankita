@@ -413,7 +413,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
     familyLines: [
       "Sri Govardhan Behera & Srimati Parbati",
       "Sri Ankit Behera",
-      "Sri Susant Kumar & Srimati Shika",
+      "Sri Susant Kumar & Srimati Rashmita",
       "Sri Amar Kumar, Sri Biswanath & Srimati Sorojini",
       "Cousins: Anshuman, Ayushman, Krishna, Itishree, Charchika & Bijay",
     ],
