@@ -66,7 +66,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
       sx={{
         position: 'relative',
         width: '100%',
-        maxWidth: 440,
+        maxWidth: { xs: 340, sm: 380 },
         p: 1,
         borderRadius: '16px',
         background: 'linear-gradient(180deg, #FFFDF9 0%, #F3EBD9 100%)',
@@ -104,8 +104,9 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
           }
           sx={{
             width: '100%',
-            maxHeight: 540,
+            height: 'auto',
             display: 'block',
+            objectFit: 'cover',
             bgcolor: '#162019',
           }}
         />
