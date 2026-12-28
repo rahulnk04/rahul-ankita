@@ -85,12 +85,17 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({
       void loadEnvelopeScene();
       if (typeof Image !== "undefined") {
         const preloadCard = new Image();
-        preloadCard.src = resolveAssetUrl("/images/rahul-ankita-invitation-envelope-card.webp");
+        preloadCard.src = resolveAssetUrl(
+          "/images/rahul-ankita-invitation-envelope-card.webp",
+        );
       }
     };
 
     const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout: number },
+      ) => number;
       cancelIdleCallback?: (id: number) => void;
     };
 

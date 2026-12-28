@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React from "react";
+import { motion } from "motion/react";
 
 export interface EditorialRevealProps {
   children: React.ReactNode;
@@ -30,7 +30,7 @@ export const EditorialReveal: React.FC<EditorialRevealProps> = ({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      style={fullHeight ? { height: '100%' } : undefined}
+      style={fullHeight ? { height: "100%" } : undefined}
     >
       {children}
     </motion.div>

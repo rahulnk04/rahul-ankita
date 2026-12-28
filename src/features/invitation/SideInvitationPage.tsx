@@ -444,7 +444,10 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     document.documentElement.style.setProperty("--page-background", "#141D17");
     return () => {
       document.title = previousTitle;
-      document.documentElement.style.setProperty("--page-background", "#F8F5EF");
+      document.documentElement.style.setProperty(
+        "--page-background",
+        "#F8F5EF",
+      );
     };
   }, [config.pageTitle]);
 
@@ -456,7 +459,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     if (!resolvedVideoUrl) return;
 
     const scriptId = "invite-video-jsonld";
-    let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
+    let scriptEl = document.getElementById(
+      scriptId,
+    ) as HTMLScriptElement | null;
     if (!scriptEl) {
       scriptEl = document.createElement("script");
       scriptEl.id = scriptId;
@@ -507,7 +512,13 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
         }
       });
     };
-  }, [resolvedVideoUrl, config.pageTitle, side, config.portraitUrl, config.route]);
+  }, [
+    resolvedVideoUrl,
+    config.pageTitle,
+    side,
+    config.portraitUrl,
+    config.route,
+  ]);
 
   const publicSiteUrl = "https://rahul-ankita-ten.vercel.app/";
 

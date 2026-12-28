@@ -21,8 +21,12 @@ export const StationeryBackdrop: React.FC = () => {
     >
       <Box
         component="img"
-        src={resolveAssetUrl("/images/rahul-ankita-our-dream-world-invitation-backdrop.webp")}
-        alt={formatCoupleImageAlt("Rahul and Ankita wedding invitation backdrop")}
+        src={resolveAssetUrl(
+          "/images/rahul-ankita-our-dream-world-invitation-backdrop.webp",
+        )}
+        alt={formatCoupleImageAlt(
+          "Rahul and Ankita wedding invitation backdrop",
+        )}
         fetchPriority="high"
         decoding="async"
         sx={{

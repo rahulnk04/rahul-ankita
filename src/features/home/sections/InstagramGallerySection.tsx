@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
-import { ExternalLink } from 'lucide-react';
-import { SECTION_IDS, SOCIAL_MEDIA_ITEMS } from '../../../content';
-import { InstagramEmbed } from '../../social-gallery/InstagramEmbed';
-import { BotanicalDivider } from '../components/BotanicalDivider';
-import { EditorialReveal } from '../components/EditorialReveal';
-import { SectionBackdrop } from '../components/SectionBackdrop';
+import React, { useEffect, useRef, useState } from "react";
+import { Box, Button, Container, Grid, Stack, Typography } from "@mui/material";
+import { ExternalLink } from "lucide-react";
+import { SECTION_IDS, SOCIAL_MEDIA_ITEMS } from "../../../content";
+import { InstagramEmbed } from "../../social-gallery/InstagramEmbed";
+import { BotanicalDivider } from "../components/BotanicalDivider";
+import { EditorialReveal } from "../components/EditorialReveal";
+import { SectionBackdrop } from "../components/SectionBackdrop";
 
 /**
  * Editorial Instagram Gallery showcasing curated posts, carousels, and Reels
@@ -20,7 +20,7 @@ export const InstagramGallerySection: React.FC = () => {
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    if (!el || typeof IntersectionObserver === "undefined") {
       setShouldMountEmbeds(true);
       return undefined;
     }
@@ -32,7 +32,7 @@ export const InstagramGallerySection: React.FC = () => {
           observer.disconnect();
         }
       },
-      { rootMargin: '300px' }
+      { rootMargin: "300px" },
     );
 
     observer.observe(el);
@@ -46,13 +46,13 @@ export const InstagramGallerySection: React.FC = () => {
       component="section"
       aria-label="Instagram Gallery"
       sx={{
-        position: 'relative',
-        overflow: 'hidden',
-        scrollMarginTop: { xs: '64px', md: '72px' },
+        position: "relative",
+        overflow: "hidden",
+        scrollMarginTop: { xs: "64px", md: "72px" },
         py: { xs: 9, md: 13 },
-        bgcolor: '#141D17',
-        borderBottom: '1px solid',
-        borderColor: 'divider',
+        bgcolor: "#141D17",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
       <SectionBackdrop
@@ -60,21 +60,21 @@ export const InstagramGallerySection: React.FC = () => {
         opacity={0.85}
         darkScrim
       />
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1.25}
             sx={{
-              alignItems: 'center',
-              textAlign: 'center',
+              alignItems: "center",
+              textAlign: "center",
               mb: { xs: 5, md: 7 },
-              textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+              textShadow: "0 2px 14px rgba(0, 0, 0, 0.55)",
             }}
           >
-            <Typography variant="decorative" sx={{ color: '#F5E3BC' }}>
+            <Typography variant="decorative" sx={{ color: "#F5E3BC" }}>
               From Our Instagram
             </Typography>
-            <Typography variant="h2" component="h2" sx={{ color: '#FFFDF9' }}>
+            <Typography variant="h2" component="h2" sx={{ color: "#FFFDF9" }}>
               Instagram Gallery
             </Typography>
             <BotanicalDivider tone="gold" />
@@ -82,7 +82,7 @@ export const InstagramGallerySection: React.FC = () => {
               direction="row"
               spacing={2}
               useFlexGap
-              sx={{ pt: 1, flexWrap: 'wrap', justifyContent: 'center' }}
+              sx={{ pt: 1, flexWrap: "wrap", justifyContent: "center" }}
             >
               <Button
                 component="a"
@@ -93,14 +93,14 @@ export const InstagramGallerySection: React.FC = () => {
                 size="small"
                 endIcon={<ExternalLink size={13} />}
                 sx={{
-                  textTransform: 'none',
-                  color: '#FFF8ED',
-                  borderColor: 'rgba(245, 227, 188, 0.55)',
-                  bgcolor: 'rgba(20, 29, 23, 0.38)',
-                  backdropFilter: 'blur(8px)',
-                  '&:hover': {
-                    borderColor: '#F5E3BC',
-                    bgcolor: 'rgba(20, 29, 23, 0.6)',
+                  textTransform: "none",
+                  color: "#FFF8ED",
+                  borderColor: "rgba(245, 227, 188, 0.55)",
+                  bgcolor: "rgba(20, 29, 23, 0.38)",
+                  backdropFilter: "blur(8px)",
+                  "&:hover": {
+                    borderColor: "#F5E3BC",
+                    bgcolor: "rgba(20, 29, 23, 0.6)",
                   },
                 }}
               >
@@ -115,14 +115,14 @@ export const InstagramGallerySection: React.FC = () => {
                 size="small"
                 endIcon={<ExternalLink size={13} />}
                 sx={{
-                  textTransform: 'none',
-                  color: '#FFF8ED',
-                  borderColor: 'rgba(245, 227, 188, 0.55)',
-                  bgcolor: 'rgba(20, 29, 23, 0.38)',
-                  backdropFilter: 'blur(8px)',
-                  '&:hover': {
-                    borderColor: '#F5E3BC',
-                    bgcolor: 'rgba(20, 29, 23, 0.6)',
+                  textTransform: "none",
+                  color: "#FFF8ED",
+                  borderColor: "rgba(245, 227, 188, 0.55)",
+                  bgcolor: "rgba(20, 29, 23, 0.38)",
+                  backdropFilter: "blur(8px)",
+                  "&:hover": {
+                    borderColor: "#F5E3BC",
+                    bgcolor: "rgba(20, 29, 23, 0.6)",
                   },
                 }}
               >
@@ -132,25 +132,33 @@ export const InstagramGallerySection: React.FC = () => {
           </Stack>
         </EditorialReveal>
 
-        <Grid container spacing={{ xs: 3, md: 3.5 }} sx={{ alignItems: 'stretch', justifyContent: 'center' }}>
+        <Grid
+          container
+          spacing={{ xs: 3, md: 3.5 }}
+          sx={{ alignItems: "stretch", justifyContent: "center" }}
+        >
           {items.map((item, idx) => (
             <Grid key={item.id} size={{ xs: 12, sm: 6, md: 4 }}>
               <EditorialReveal delay={(idx % 3) * 0.06} yOffset={16}>
                 {shouldMountEmbeds ? (
-                  <InstagramEmbed url={item.url} title={item.title} maxWidth="100%" />
+                  <InstagramEmbed
+                    url={item.url}
+                    title={item.title}
+                    maxWidth="100%"
+                  />
                 ) : (
                   <Box
                     sx={{
-                      width: '100%',
-                      aspectRatio: '4 / 5',
-                      bgcolor: 'background.paper',
-                      border: '1px solid',
-                      borderColor: 'divider',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      width: "100%",
+                      aspectRatio: "4 / 5",
+                      bgcolor: "background.paper",
+                      border: "1px solid",
+                      borderColor: "divider",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                       p: 3,
-                      textAlign: 'center',
+                      textAlign: "center",
                     }}
                   >
                     <Typography variant="caption" color="text.secondary">

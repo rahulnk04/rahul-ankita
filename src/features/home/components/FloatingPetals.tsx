@@ -1,14 +1,44 @@
-import React from 'react';
-import { Box } from '@mui/material';
-import { motion } from 'motion/react';
-import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
+import React from "react";
+import { Box } from "@mui/material";
+import { motion } from "motion/react";
+import { useReducedMotionPreference } from "../../../hooks/useReducedMotionPreference";
 
 const PETALS = [
-  { left: '8%', delay: 0, duration: 15, size: 12, color: 'rgba(232, 217, 188, 0.42)' },
-  { left: '24%', delay: 3.5, duration: 18, size: 10, color: 'rgba(95, 113, 97, 0.24)' },
-  { left: '48%', delay: 1.8, duration: 16, size: 11, color: 'rgba(232, 217, 188, 0.36)' },
-  { left: '72%', delay: 5, duration: 19, size: 13, color: 'rgba(170, 122, 50, 0.22)' },
-  { left: '90%', delay: 2.4, duration: 17, size: 10, color: 'rgba(95, 113, 97, 0.26)' },
+  {
+    left: "8%",
+    delay: 0,
+    duration: 15,
+    size: 12,
+    color: "rgba(232, 217, 188, 0.42)",
+  },
+  {
+    left: "24%",
+    delay: 3.5,
+    duration: 18,
+    size: 10,
+    color: "rgba(95, 113, 97, 0.24)",
+  },
+  {
+    left: "48%",
+    delay: 1.8,
+    duration: 16,
+    size: 11,
+    color: "rgba(232, 217, 188, 0.36)",
+  },
+  {
+    left: "72%",
+    delay: 5,
+    duration: 19,
+    size: 13,
+    color: "rgba(170, 122, 50, 0.22)",
+  },
+  {
+    left: "90%",
+    delay: 2.4,
+    duration: 17,
+    size: 10,
+    color: "rgba(95, 113, 97, 0.26)",
+  },
 ];
 
 /**
@@ -25,11 +55,11 @@ export const FloatingPetals: React.FC = () => {
     <Box
       aria-hidden="true"
       sx={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        pointerEvents: 'none',
+        pointerEvents: "none",
         zIndex: 10,
-        overflow: 'hidden',
+        overflow: "hidden",
       }}
     >
       {PETALS.map((petal, idx) => (
@@ -37,7 +67,7 @@ export const FloatingPetals: React.FC = () => {
           key={idx}
           initial={{ y: -30, x: 0, rotate: 0, opacity: 0 }}
           animate={{
-            y: ['0vh', '105vh'],
+            y: ["0vh", "105vh"],
             x: [0, idx % 2 === 0 ? 28 : -28, 0],
             rotate: [0, idx % 2 === 0 ? 180 : -180],
             opacity: [0, 0.85, 0.85, 0],
@@ -46,10 +76,10 @@ export const FloatingPetals: React.FC = () => {
             duration: petal.duration,
             delay: petal.delay,
             repeat: Infinity,
-            ease: 'linear',
+            ease: "linear",
           }}
           style={{
-            position: 'absolute',
+            position: "absolute",
             top: -20,
             left: petal.left,
             width: petal.size,

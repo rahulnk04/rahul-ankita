@@ -77,7 +77,10 @@ export const HomePage: React.FC = () => {
       if (typeof window !== "undefined") {
         window.scrollTo(0, 0);
       }
-      document.documentElement.style.setProperty("--page-background", "#1F2A22");
+      document.documentElement.style.setProperty(
+        "--page-background",
+        "#1F2A22",
+      );
       return undefined;
     }
     const heroEl = document.getElementById("top");

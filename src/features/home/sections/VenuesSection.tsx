@@ -1,6 +1,16 @@
-import React, { useState } from 'react';
-import { Box, Button, Chip, Container, Grid, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import { motion } from 'motion/react';
+import React, { useState } from "react";
+import {
+  Box,
+  Button,
+  Chip,
+  Container,
+  Grid,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import { motion } from "motion/react";
 import {
   Check,
   Clock,
@@ -12,8 +22,8 @@ import {
   MapPin,
   Navigation,
   QrCode,
-} from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
+} from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import {
   HERO_MEDIA,
   SECTION_IDS,
@@ -22,10 +32,10 @@ import {
   formatCoupleImageAlt,
   resolveAssetUrl,
   type Venue,
-} from '../../../content';
-import { BotanicalDivider } from '../components/BotanicalDivider';
-import { EditorialReveal } from '../components/EditorialReveal';
-import { SectionBackdrop } from '../components/SectionBackdrop';
+} from "../../../content";
+import { BotanicalDivider } from "../components/BotanicalDivider";
+import { EditorialReveal } from "../components/EditorialReveal";
+import { SectionBackdrop } from "../components/SectionBackdrop";
 
 interface VenueScheduleItem {
   label: string;
@@ -34,12 +44,12 @@ interface VenueScheduleItem {
 }
 
 type CardEventKind =
-  | 'wedding'
-  | 'reception'
-  | 'engagement'
-  | 'groomHaldi'
-  | 'brideHaldi'
-  | 'familyHome';
+  | "wedding"
+  | "reception"
+  | "engagement"
+  | "groomHaldi"
+  | "brideHaldi"
+  | "familyHome";
 
 interface VenueGroupEntry {
   key: string;
@@ -53,20 +63,20 @@ interface VenueGroupEntry {
 }
 
 interface VenueGroup {
-  id: 'main' | 'other';
+  id: "main" | "other";
   eyebrow: string;
   heading: string;
   subtitle: string;
-  dividerTone: 'sage' | 'gold';
+  dividerTone: "sage" | "gold";
   items: VenueGroupEntry[];
 }
 
 function getWeekdayName(dateISO: string): string {
   const parsed = new Date(dateISO);
-  if (Number.isNaN(parsed.getTime())) return '';
-  return parsed.toLocaleDateString('en-US', {
-    weekday: 'long',
-    timeZone: 'Asia/Kolkata',
+  if (Number.isNaN(parsed.getTime())) return "";
+  return parsed.toLocaleDateString("en-US", {
+    weekday: "long",
+    timeZone: "Asia/Kolkata",
   });
 }
 
@@ -81,88 +91,95 @@ function getScheduleForEvent(eventId: string): VenueScheduleItem {
     };
   }
   return {
-    label: 'Family Hospitality & Ceremonies',
-    dateUpper: '28 – 29 JANUARY 2027',
-    dayTimeLine: 'Thursday – Friday · All Day',
+    label: "Family Hospitality & Ceremonies",
+    dateUpper: "28 – 29 JANUARY 2027",
+    dayTimeLine: "Thursday – Friday · All Day",
   };
 }
 
 const VENUE_GROUPS: VenueGroup[] = [
   {
-    id: 'main',
-    eyebrow: 'Main Celebrations',
-    heading: 'Wedding & Reception',
-    subtitle: 'Sacred wedding vows in Jajpur followed by the grand evening reception in Bhubaneswar',
-    dividerTone: 'gold',
+    id: "main",
+    eyebrow: "Main Celebrations",
+    heading: "Wedding & Reception",
+    subtitle:
+      "Sacred wedding vows in Jajpur followed by the grand evening reception in Bhubaneswar",
+    dividerTone: "gold",
     items: [
       {
-        key: 'wedding-prakash-mandap',
-        eventKind: 'wedding',
-        venue: VENUES['prakash-mandap'],
-        occasionTag: 'Sacred Wedding',
-        regionLabel: 'Murbil · Jajpur',
-        photoUrl: '/images/couple/rahul-ranjan-nayak-ankita-behera-pre-wedding-story.webp',
-        photoPosition: '50% 18%',
-        schedule: getScheduleForEvent('wedding'),
+        key: "wedding-prakash-mandap",
+        eventKind: "wedding",
+        venue: VENUES["prakash-mandap"],
+        occasionTag: "Sacred Wedding",
+        regionLabel: "Murbil · Jajpur",
+        photoUrl:
+          "/images/couple/rahul-ranjan-nayak-ankita-behera-pre-wedding-story.webp",
+        photoPosition: "50% 18%",
+        schedule: getScheduleForEvent("wedding"),
       },
       {
-        key: 'sindoor-convention',
-        eventKind: 'reception',
-        venue: VENUES['sindoor-convention'],
-        occasionTag: 'Grand Reception',
-        regionLabel: 'Cuttack–Puri Bypass · Bhubaneswar',
-        photoUrl: '/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp',
-        photoPosition: '50% 20%',
-        schedule: getScheduleForEvent('reception'),
+        key: "sindoor-convention",
+        eventKind: "reception",
+        venue: VENUES["sindoor-convention"],
+        occasionTag: "Grand Reception",
+        regionLabel: "Cuttack–Puri Bypass · Bhubaneswar",
+        photoUrl:
+          "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
+        photoPosition: "50% 20%",
+        schedule: getScheduleForEvent("reception"),
       },
     ],
   },
   {
-    id: 'other',
-    eyebrow: 'Pre-Wedding & Family',
-    heading: 'Engagement, Haldi & Family Venues',
-    subtitle: 'Intimate pre-wedding rituals, blessings, and family gatherings',
-    dividerTone: 'sage',
+    id: "other",
+    eyebrow: "Pre-Wedding & Family",
+    heading: "Engagement, Haldi & Family Venues",
+    subtitle: "Intimate pre-wedding rituals, blessings, and family gatherings",
+    dividerTone: "sage",
     items: [
       {
-        key: 'engagement-prakash-mandap',
-        eventKind: 'engagement',
-        venue: VENUES['prakash-mandap'],
-        occasionTag: 'Engagement',
-        regionLabel: 'Murbil · Jajpur',
-        photoUrl: '/images/couple/rahul-ankita-engagement-milestone-portrait.webp',
-        photoPosition: '50% 18%',
-        schedule: getScheduleForEvent('engagement'),
+        key: "engagement-prakash-mandap",
+        eventKind: "engagement",
+        venue: VENUES["prakash-mandap"],
+        occasionTag: "Engagement",
+        regionLabel: "Murbil · Jajpur",
+        photoUrl:
+          "/images/couple/rahul-ankita-engagement-milestone-portrait.webp",
+        photoPosition: "50% 18%",
+        schedule: getScheduleForEvent("engagement"),
       },
       {
-        key: 'groom-haldi-venue',
-        eventKind: 'groomHaldi',
-        venue: VENUES['groom-haldi-venue'],
+        key: "groom-haldi-venue",
+        eventKind: "groomHaldi",
+        venue: VENUES["groom-haldi-venue"],
         occasionTag: "Groom's Haldi & Mehendi",
-        regionLabel: 'Bomikhal · Bhubaneswar',
-        photoUrl: '/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp',
-        photoPosition: '50% 18%',
-        schedule: getScheduleForEvent('groom-haldi-mehendi'),
+        regionLabel: "Bomikhal · Bhubaneswar",
+        photoUrl:
+          "/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp",
+        photoPosition: "50% 18%",
+        schedule: getScheduleForEvent("groom-haldi-mehendi"),
       },
       {
-        key: 'bride-haldi-venue',
-        eventKind: 'brideHaldi',
-        venue: VENUES['bride-haldi-venue'],
+        key: "bride-haldi-venue",
+        eventKind: "brideHaldi",
+        venue: VENUES["bride-haldi-venue"],
         occasionTag: "Bride's Haldi & Mehendi",
-        regionLabel: 'Binjharpur · Jajpur',
-        photoUrl: '/images/couple/ankita-pooja-rahul-lucky-haldi-celebration.webp',
-        photoPosition: '50% 18%',
-        schedule: getScheduleForEvent('bride-haldi-mehendi'),
+        regionLabel: "Binjharpur · Jajpur",
+        photoUrl:
+          "/images/couple/ankita-pooja-rahul-lucky-haldi-celebration.webp",
+        photoPosition: "50% 18%",
+        schedule: getScheduleForEvent("bride-haldi-mehendi"),
       },
       {
-        key: 'bride-residence',
-        eventKind: 'familyHome',
-        venue: VENUES['bride-residence'],
+        key: "bride-residence",
+        eventKind: "familyHome",
+        venue: VENUES["bride-residence"],
         occasionTag: "Bride's Family Home",
-        regionLabel: 'Kanikapada · Jajpur',
-        photoUrl: '/images/couple/rahul-ankita-family-love-jajpur-portrait.webp',
-        photoPosition: '50% 12%',
-        schedule: getScheduleForEvent('bride-residence'),
+        regionLabel: "Kanikapada · Jajpur",
+        photoUrl:
+          "/images/couple/rahul-ankita-family-love-jajpur-portrait.webp",
+        photoPosition: "50% 12%",
+        schedule: getScheduleForEvent("bride-residence"),
       },
     ],
   },
@@ -183,9 +200,9 @@ const LeafFlourish: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
     sx={{
       width: 24,
       height: 12,
-      color: 'primary.main',
+      color: "primary.main",
       opacity: 0.85,
-      transform: flip ? 'scaleX(-1)' : 'none',
+      transform: flip ? "scaleX(-1)" : "none",
       flexShrink: 0,
     }}
   >
@@ -202,10 +219,21 @@ const LeafFlourish: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
 /** Bespoke fine-art SVG crest tailored to each ceremony */
 const EventCrest: React.FC<{ kind: CardEventKind }> = ({ kind }) => {
   switch (kind) {
-    case 'wedding':
+    case "wedding":
       return (
-        <Box component="svg" viewBox="0 0 120 34" aria-hidden="true" sx={{ width: 108, height: 32, color: 'primary.main' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+        <Box
+          component="svg"
+          viewBox="0 0 120 34"
+          aria-hidden="true"
+          sx={{ width: 108, height: 32, color: "primary.main" }}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M22 31 L22 15 C22 7, 42 3, 60 3 C78 3, 98 7, 98 15 L98 31" />
             <path d="M34 14 Q47 21 60 14 Q73 21 86 14" />
             <circle cx="60" cy="21" r="2" fill="currentColor" />
@@ -213,10 +241,20 @@ const EventCrest: React.FC<{ kind: CardEventKind }> = ({ kind }) => {
           </g>
         </Box>
       );
-    case 'reception':
+    case "reception":
       return (
-        <Box component="svg" viewBox="0 0 120 34" aria-hidden="true" sx={{ width: 108, height: 32, color: 'primary.main' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+        <Box
+          component="svg"
+          viewBox="0 0 120 34"
+          aria-hidden="true"
+          sx={{ width: 108, height: 32, color: "primary.main" }}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          >
             <path d="M60 2 L60 10" />
             <path d="M40 16 C48 10, 72 10, 80 16" />
             <path d="M32 21 C44 15, 76 15, 88 21" />
@@ -227,20 +265,44 @@ const EventCrest: React.FC<{ kind: CardEventKind }> = ({ kind }) => {
           </g>
         </Box>
       );
-    case 'engagement':
+    case "engagement":
       return (
-        <Box component="svg" viewBox="0 0 100 32" aria-hidden="true" sx={{ width: 92, height: 30, color: 'primary.main' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+        <Box
+          component="svg"
+          viewBox="0 0 100 32"
+          aria-hidden="true"
+          sx={{ width: 92, height: 30, color: "primary.main" }}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          >
             <circle cx="43" cy="18" r="9" />
             <circle cx="57" cy="18" r="9" />
-            <path d="M50 7 L53 3.5 L50 1.5 L47 3.5 Z" fill="currentColor" opacity="0.75" />
+            <path
+              d="M50 7 L53 3.5 L50 1.5 L47 3.5 Z"
+              fill="currentColor"
+              opacity="0.75"
+            />
           </g>
         </Box>
       );
-    case 'groomHaldi':
+    case "groomHaldi":
       return (
-        <Box component="svg" viewBox="0 0 100 32" aria-hidden="true" sx={{ width: 92, height: 30, color: 'primary.main' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+        <Box
+          component="svg"
+          viewBox="0 0 100 32"
+          aria-hidden="true"
+          sx={{ width: 92, height: 30, color: "primary.main" }}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          >
             <path d="M32 18 C32 28, 68 28, 68 18 Z" />
             <path d="M36 18 C42 11, 58 11, 64 18" />
             <circle cx="24" cy="22" r="3.5" />
@@ -248,23 +310,49 @@ const EventCrest: React.FC<{ kind: CardEventKind }> = ({ kind }) => {
           </g>
         </Box>
       );
-    case 'brideHaldi':
+    case "brideHaldi":
       return (
-        <Box component="svg" viewBox="0 0 100 32" aria-hidden="true" sx={{ width: 92, height: 30, color: 'primary.main' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+        <Box
+          component="svg"
+          viewBox="0 0 100 32"
+          aria-hidden="true"
+          sx={{ width: 92, height: 30, color: "primary.main" }}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          >
             <path d="M22 22 C32 10, 46 10, 50 18 C54 10, 68 10, 78 22" />
             <circle cx="50" cy="9" r="2" fill="currentColor" opacity="0.8" />
-            <path d="M35 16 C36 22, 41 26, 50 26 C59 26, 64 22, 65 16" opacity="0.7" />
+            <path
+              d="M35 16 C36 22, 41 26, 50 26 C59 26, 64 22, 65 16"
+              opacity="0.7"
+            />
           </g>
         </Box>
       );
-    case 'familyHome':
+    case "familyHome":
     default:
       return (
-        <Box component="svg" viewBox="0 0 100 32" aria-hidden="true" sx={{ width: 92, height: 30, color: 'primary.main' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+        <Box
+          component="svg"
+          viewBox="0 0 100 32"
+          aria-hidden="true"
+          sx={{ width: 92, height: 30, color: "primary.main" }}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          >
             <path d="M16 9 Q33 22 50 9 Q67 22 84 9" />
-            <path d="M33 16 L33 23 M50 13 L50 25 M67 16 L67 23" opacity="0.75" />
+            <path
+              d="M33 16 L33 23 M50 13 L50 25 M67 16 L67 23"
+              opacity="0.75"
+            />
             <circle cx="33" cy="24.5" r="1.5" fill="currentColor" />
             <circle cx="50" cy="26.5" r="1.7" fill="currentColor" />
             <circle cx="67" cy="24.5" r="1.5" fill="currentColor" />
@@ -279,13 +367,21 @@ const VenueCard: React.FC<{
   delay: number;
 }> = ({ entry, delay }) => {
   const [showMap, setShowMap] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<'copy' | 'instagram' | null>(null);
-  const { eventKind, venue, occasionTag, regionLabel, photoUrl, photoPosition, schedule } = entry;
+  const [copiedKey, setCopiedKey] = useState<"copy" | "instagram" | null>(null);
+  const {
+    eventKind,
+    venue,
+    occasionTag,
+    regionLabel,
+    photoUrl,
+    photoPosition,
+    schedule,
+  } = entry;
   const mapEmbedUrl = buildGoogleMapEmbedUrl(venue);
   const addressText = venue.publicAddress ?? venue.areaLabel;
   const mapUrl = venue.googleMapsUrl;
 
-  const shareText = `Rahul & Ankita — ${occasionTag}\n${schedule.dateUpper} (${schedule.dayTimeLine})\n${venue.name}\n${addressText}${mapUrl ? `\nGoogle Maps: ${mapUrl}` : ''}`;
+  const shareText = `Rahul & Ankita — ${occasionTag}\n${schedule.dateUpper} (${schedule.dayTimeLine})\n${venue.name}\n${addressText}${mapUrl ? `\nGoogle Maps: ${mapUrl}` : ""}`;
 
   const whatsappShareUrl = mapUrl
     ? `https://wa.me/?text=${encodeURIComponent(shareText)}`
@@ -295,9 +391,9 @@ const VenueCard: React.FC<{
     ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(mapUrl)}&quote=${encodeURIComponent(shareText)}`
     : null;
 
-  const copyToClipboard = async (mode: 'copy' | 'instagram') => {
+  const copyToClipboard = async (mode: "copy" | "instagram") => {
     try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareText);
       }
       setCopiedKey(mode);
@@ -312,11 +408,16 @@ const VenueCard: React.FC<{
   const handleInstagramShare = () => {
     const shareUrl =
       mapUrl ??
-      (typeof window !== 'undefined' ? `${window.location.origin}/#${SECTION_IDS.venues}` : '');
+      (typeof window !== "undefined"
+        ? `${window.location.origin}/#${SECTION_IDS.venues}`
+        : "");
 
-    void copyToClipboard('instagram');
+    void copyToClipboard("instagram");
 
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function"
+    ) {
       void navigator
         .share({
           title: `Rahul & Ankita — ${occasionTag}`,
@@ -329,8 +430,12 @@ const VenueCard: React.FC<{
       return;
     }
 
-    if (typeof window !== 'undefined') {
-      window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener,noreferrer');
+    if (typeof window !== "undefined") {
+      window.open(
+        "https://www.instagram.com/direct/inbox/",
+        "_blank",
+        "noopener,noreferrer",
+      );
     }
   };
 
@@ -338,50 +443,50 @@ const VenueCard: React.FC<{
     <EditorialReveal delay={delay} yOffset={18} fullHeight>
       <motion.div
         whileHover={{ y: -4 }}
-        transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-        style={{ height: '100%' }}
+        transition={{ type: "spring", stiffness: 280, damping: 24 }}
+        style={{ height: "100%" }}
       >
         <Box
           sx={{
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            position: 'relative',
-            borderRadius: '14px',
-            background: 'linear-gradient(180deg, #FCF9F2 0%, #F7F0E2 100%)',
-            border: '1px solid rgba(170, 122, 50, 0.45)',
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            position: "relative",
+            borderRadius: "14px",
+            background: "linear-gradient(180deg, #FCF9F2 0%, #F7F0E2 100%)",
+            border: "1px solid rgba(170, 122, 50, 0.45)",
             boxShadow:
-              '0 18px 44px rgba(41, 37, 31, 0.08), inset 0 0 0 6px rgba(252, 249, 242, 0.8), inset 0 0 0 7px rgba(170, 122, 50, 0.2)',
-            overflow: 'hidden',
+              "0 18px 44px rgba(41, 37, 31, 0.08), inset 0 0 0 6px rgba(252, 249, 242, 0.8), inset 0 0 0 7px rgba(170, 122, 50, 0.2)",
+            overflow: "hidden",
             p: { xs: 2, md: 2.5 },
           }}
         >
           {/* Clean Couple Photo (Default) or Interactive Google Map (On Toggle) */}
           <Box
             sx={{
-              position: 'relative',
-              width: '100%',
+              position: "relative",
+              width: "100%",
               height: 235,
-              borderRadius: '10px',
-              bgcolor: 'champagne.light',
-              border: '1px solid rgba(170, 122, 50, 0.35)',
-              overflow: 'hidden',
+              borderRadius: "10px",
+              bgcolor: "champagne.light",
+              border: "1px solid rgba(170, 122, 50, 0.35)",
+              overflow: "hidden",
             }}
           >
             <Chip
               label={regionLabel}
               size="small"
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 top: 10,
                 left: 10,
                 zIndex: 3,
-                bgcolor: 'rgba(252, 249, 242, 0.94)',
-                color: 'text.primary',
-                backdropFilter: 'blur(6px)',
-                border: '1px solid rgba(170, 122, 50, 0.4)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.06em',
+                bgcolor: "rgba(252, 249, 242, 0.94)",
+                color: "text.primary",
+                backdropFilter: "blur(6px)",
+                border: "1px solid rgba(170, 122, 50, 0.4)",
+                fontSize: "0.68rem",
+                letterSpacing: "0.06em",
                 fontWeight: 600,
               }}
             />
@@ -391,24 +496,26 @@ const VenueCard: React.FC<{
                 size="small"
                 variant="contained"
                 onClick={() => setShowMap((prev) => !prev)}
-                startIcon={showMap ? <ImageIcon size={13} /> : <MapIcon size={13} />}
+                startIcon={
+                  showMap ? <ImageIcon size={13} /> : <MapIcon size={13} />
+                }
                 sx={{
-                  position: 'absolute',
+                  position: "absolute",
                   top: 10,
                   right: 10,
                   zIndex: 3,
                   minHeight: 28,
                   px: 1.25,
                   py: 0.25,
-                  fontSize: '0.68rem',
-                  letterSpacing: '0.06em',
-                  bgcolor: 'rgba(31, 42, 34, 0.88)',
-                  color: '#FFF8ED',
-                  border: '1px solid rgba(232, 217, 188, 0.45)',
-                  '&:hover': { bgcolor: '#1F2A22' },
+                  fontSize: "0.68rem",
+                  letterSpacing: "0.06em",
+                  bgcolor: "rgba(31, 42, 34, 0.88)",
+                  color: "#FFF8ED",
+                  border: "1px solid rgba(232, 217, 188, 0.45)",
+                  "&:hover": { bgcolor: "#1F2A22" },
                 }}
               >
-                {showMap ? 'Show Photo' : 'View Map'}
+                {showMap ? "Show Photo" : "View Map"}
               </Button>
             ) : null}
 
@@ -420,14 +527,14 @@ const VenueCard: React.FC<{
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 sx={{
-                  width: '100%',
-                  height: '100%',
+                  width: "100%",
+                  height: "100%",
                   border: 0,
-                  display: 'block',
+                  display: "block",
                 }}
               />
             ) : (
-              <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
+              <Box sx={{ position: "relative", width: "100%", height: "100%" }}>
                 <Box
                   component="img"
                   loading="lazy"
@@ -435,11 +542,11 @@ const VenueCard: React.FC<{
                   src={resolveAssetUrl(photoUrl)}
                   alt={formatCoupleImageAlt(`Rahul and Ankita — ${venue.name}`)}
                   sx={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
                     objectPosition: photoPosition,
-                    display: 'block',
+                    display: "block",
                   }}
                 />
                 {!mapEmbedUrl ? (
@@ -447,27 +554,30 @@ const VenueCard: React.FC<{
                     <Box
                       aria-hidden="true"
                       sx={{
-                        position: 'absolute',
+                        position: "absolute",
                         inset: 0,
                         background:
-                          'linear-gradient(180deg, rgba(41, 37, 31, 0.04) 45%, rgba(41, 37, 31, 0.72) 100%)',
+                          "linear-gradient(180deg, rgba(41, 37, 31, 0.04) 45%, rgba(41, 37, 31, 0.72) 100%)",
                       }}
                     />
                     <Stack
                       direction="row"
                       spacing={0.75}
                       sx={{
-                        position: 'absolute',
+                        position: "absolute",
                         bottom: 12,
                         left: 12,
                         right: 12,
                         zIndex: 2,
-                        alignItems: 'center',
-                        color: '#FFF8ED',
+                        alignItems: "center",
+                        color: "#FFF8ED",
                       }}
                     >
                       <Lock size={14} />
-                      <Typography variant="caption" sx={{ color: '#FFF8ED', fontWeight: 500 }}>
+                      <Typography
+                        variant="caption"
+                        sx={{ color: "#FFF8ED", fontWeight: 500 }}
+                      >
                         Private family residence · Address shared personally
                       </Typography>
                     </Stack>
@@ -484,22 +594,29 @@ const VenueCard: React.FC<{
               pt: { xs: 2, md: 2.25 },
               px: { xs: 0.75, md: 1.5 },
               flex: 1,
-              justifyContent: 'space-between',
+              justifyContent: "space-between",
             }}
           >
-            <Stack spacing={1.15} sx={{ alignItems: 'center', textAlign: 'center' }}>
+            <Stack
+              spacing={1.15}
+              sx={{ alignItems: "center", textAlign: "center" }}
+            >
               <EventCrest kind={eventKind} />
 
-              <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', justifyContent: 'center' }}>
+              <Stack
+                direction="row"
+                spacing={1.25}
+                sx={{ alignItems: "center", justifyContent: "center" }}
+              >
                 <LeafFlourish />
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontWeight: 600,
-                    fontSize: { xs: '0.95rem', md: '1.05rem' },
-                    letterSpacing: '0.26em',
-                    textTransform: 'uppercase',
-                    color: 'primary.dark',
+                    fontSize: { xs: "0.95rem", md: "1.05rem" },
+                    letterSpacing: "0.26em",
+                    textTransform: "uppercase",
+                    color: "primary.dark",
                   }}
                 >
                   {occasionTag}
@@ -511,11 +628,11 @@ const VenueCard: React.FC<{
                 sx={{
                   fontFamily: '"Cormorant Garamond", Georgia, serif',
                   fontWeight: 600,
-                  fontSize: { xs: '1.7rem', sm: '1.95rem', md: '2.1rem' },
-                  letterSpacing: '0.07em',
+                  fontSize: { xs: "1.7rem", sm: "1.95rem", md: "2.1rem" },
+                  letterSpacing: "0.07em",
                   lineHeight: 1.1,
-                  color: 'primary.dark',
-                  fontVariantNumeric: 'lining-nums',
+                  color: "primary.dark",
+                  fontVariantNumeric: "lining-nums",
                 }}
               >
                 {schedule.dateUpper}
@@ -523,37 +640,41 @@ const VenueCard: React.FC<{
 
               <Box
                 sx={{
-                  width: '72%',
-                  height: '1px',
+                  width: "72%",
+                  height: "1px",
                   background:
-                    'linear-gradient(90deg, transparent 0%, rgba(170, 122, 50, 0.55) 50%, transparent 100%)',
+                    "linear-gradient(90deg, transparent 0%, rgba(170, 122, 50, 0.55) 50%, transparent 100%)",
                 }}
               />
 
               <Stack
                 direction="row"
                 spacing={0.75}
-                sx={{ alignItems: 'center', justifyContent: 'center', color: 'text.primary' }}
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "text.primary",
+                }}
               >
                 <Clock size={15} color="#8E6222" />
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
+                    fontStyle: "italic",
                     fontWeight: 500,
-                    fontSize: { xs: '1.12rem', md: '1.22rem' },
-                    color: 'text.primary',
+                    fontSize: { xs: "1.12rem", md: "1.22rem" },
+                    color: "text.primary",
                   }}
                 >
                   {schedule.dayTimeLine}
                 </Typography>
               </Stack>
 
-              <Stack spacing={0.5} sx={{ alignItems: 'center', pt: 0.5 }}>
+              <Stack spacing={0.5} sx={{ alignItems: "center", pt: 0.5 }}>
                 <Stack
                   direction="row"
                   spacing={0.65}
-                  sx={{ alignItems: 'center', justifyContent: 'center' }}
+                  sx={{ alignItems: "center", justifyContent: "center" }}
                 >
                   <MapPin size={16} color="#8E6222" style={{ flexShrink: 0 }} />
                   <Typography
@@ -561,9 +682,9 @@ const VenueCard: React.FC<{
                     sx={{
                       fontFamily: '"Cormorant Garamond", Georgia, serif',
                       fontWeight: 700,
-                      fontSize: { xs: '1.22rem', md: '1.32rem' },
+                      fontSize: { xs: "1.22rem", md: "1.32rem" },
                       lineHeight: 1.25,
-                      color: 'text.primary',
+                      color: "text.primary",
                     }}
                   >
                     {venue.name}
@@ -573,9 +694,9 @@ const VenueCard: React.FC<{
                   variant="body2"
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontSize: '0.98rem',
+                    fontSize: "0.98rem",
                     fontWeight: 500,
-                    color: 'text.secondary',
+                    color: "text.secondary",
                     lineHeight: 1.45,
                     maxWidth: 380,
                   }}
@@ -590,25 +711,29 @@ const VenueCard: React.FC<{
               <Box
                 sx={{
                   p: 1.5,
-                  borderRadius: '10px',
-                  bgcolor: 'rgba(255, 253, 249, 0.8)',
-                  border: '1px solid rgba(170, 122, 50, 0.38)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
+                  borderRadius: "10px",
+                  bgcolor: "rgba(255, 253, 249, 0.8)",
+                  border: "1px solid rgba(170, 122, 50, 0.38)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
                   gap: 2,
-                  flexWrap: { xs: 'wrap', sm: 'nowrap' },
+                  flexWrap: { xs: "wrap", sm: "nowrap" },
                   minHeight: 108,
                 }}
               >
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexShrink: 0 }}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  sx={{ alignItems: "center", flexShrink: 0 }}
+                >
                   <Box
                     sx={{
                       p: 0.65,
-                      borderRadius: '6px',
-                      bgcolor: '#FFFFFF',
-                      border: '1px solid rgba(170, 122, 50, 0.35)',
-                      display: 'inline-flex',
+                      borderRadius: "6px",
+                      bgcolor: "#FFFFFF",
+                      border: "1px solid rgba(170, 122, 50, 0.35)",
+                      display: "inline-flex",
                       flexShrink: 0,
                     }}
                   >
@@ -621,18 +746,25 @@ const VenueCard: React.FC<{
                     />
                   </Box>
                   <Stack spacing={0.2}>
-                    <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'primary.dark' }}>
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      sx={{ alignItems: "center", color: "primary.dark" }}
+                    >
                       <QrCode size={13} />
-                      <Typography variant="overline" sx={{ fontSize: '0.62rem', letterSpacing: '0.14em' }}>
+                      <Typography
+                        variant="overline"
+                        sx={{ fontSize: "0.62rem", letterSpacing: "0.14em" }}
+                      >
                         Venue Navigation
                       </Typography>
                     </Stack>
                     <Typography
                       sx={{
                         fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontStyle: 'italic',
-                        fontSize: '0.96rem',
-                        color: 'text.secondary',
+                        fontStyle: "italic",
+                        fontSize: "0.96rem",
+                        color: "text.secondary",
                         lineHeight: 1.25,
                       }}
                     >
@@ -641,7 +773,10 @@ const VenueCard: React.FC<{
                   </Stack>
                 </Stack>
 
-                <Stack spacing={1} sx={{ flex: { xs: '1 1 100%', sm: '0 1 200px' } }}>
+                <Stack
+                  spacing={1}
+                  sx={{ flex: { xs: "1 1 100%", sm: "0 1 200px" } }}
+                >
                   <Button
                     component="a"
                     href={mapUrl}
@@ -652,7 +787,7 @@ const VenueCard: React.FC<{
                     size="small"
                     startIcon={<Navigation size={13} />}
                     fullWidth
-                    sx={{ whiteSpace: 'nowrap' }}
+                    sx={{ whiteSpace: "nowrap" }}
                   >
                     Get Directions
                   </Button>
@@ -660,22 +795,35 @@ const VenueCard: React.FC<{
                   <Stack
                     direction="row"
                     spacing={1}
-                    sx={{ alignItems: 'center', justifyContent: 'center' }}
+                    sx={{ alignItems: "center", justifyContent: "center" }}
                   >
-                    <Tooltip title={copiedKey === 'copy' ? 'Copied!' : 'Copy details & map link'}>
+                    <Tooltip
+                      title={
+                        copiedKey === "copy"
+                          ? "Copied!"
+                          : "Copy details & map link"
+                      }
+                    >
                       <IconButton
                         size="small"
                         aria-label={`Copy ${venue.name} details`}
-                        onClick={() => void copyToClipboard('copy')}
+                        onClick={() => void copyToClipboard("copy")}
                         sx={{
-                          border: '1px solid rgba(170, 122, 50, 0.4)',
-                          borderRadius: '50%',
-                          color: copiedKey === 'copy' ? 'success.main' : 'primary.dark',
-                          bgcolor: 'background.default',
-                          '&:hover': { bgcolor: 'champagne.light' },
+                          border: "1px solid rgba(170, 122, 50, 0.4)",
+                          borderRadius: "50%",
+                          color:
+                            copiedKey === "copy"
+                              ? "success.main"
+                              : "primary.dark",
+                          bgcolor: "background.default",
+                          "&:hover": { bgcolor: "champagne.light" },
                         }}
                       >
-                        {copiedKey === 'copy' ? <Check size={15} /> : <Copy size={15} />}
+                        {copiedKey === "copy" ? (
+                          <Check size={15} />
+                        ) : (
+                          <Copy size={15} />
+                        )}
                       </IconButton>
                     </Tooltip>
 
@@ -689,11 +837,11 @@ const VenueCard: React.FC<{
                           size="small"
                           aria-label={`Share ${venue.name} on WhatsApp`}
                           sx={{
-                            border: '1px solid rgba(170, 122, 50, 0.4)',
-                            borderRadius: '50%',
-                            color: '#1F7A4C',
-                            bgcolor: 'background.default',
-                            '&:hover': { bgcolor: 'champagne.light' },
+                            border: "1px solid rgba(170, 122, 50, 0.4)",
+                            borderRadius: "50%",
+                            color: "#1F7A4C",
+                            bgcolor: "background.default",
+                            "&:hover": { bgcolor: "champagne.light" },
                           }}
                         >
                           <Box
@@ -710,9 +858,9 @@ const VenueCard: React.FC<{
 
                     <Tooltip
                       title={
-                        copiedKey === 'instagram'
-                          ? 'Details copied for Instagram!'
-                          : 'Share on Instagram'
+                        copiedKey === "instagram"
+                          ? "Details copied for Instagram!"
+                          : "Share on Instagram"
                       }
                     >
                       <IconButton
@@ -720,11 +868,11 @@ const VenueCard: React.FC<{
                         aria-label={`Share ${venue.name} on Instagram`}
                         onClick={() => void handleInstagramShare()}
                         sx={{
-                          border: '1px solid rgba(170, 122, 50, 0.4)',
-                          borderRadius: '50%',
-                          color: '#B1356B',
-                          bgcolor: 'background.default',
-                          '&:hover': { bgcolor: 'champagne.light' },
+                          border: "1px solid rgba(170, 122, 50, 0.4)",
+                          borderRadius: "50%",
+                          color: "#B1356B",
+                          bgcolor: "background.default",
+                          "&:hover": { bgcolor: "champagne.light" },
                         }}
                       >
                         <Box
@@ -737,7 +885,14 @@ const VenueCard: React.FC<{
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
-                          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                          <rect
+                            width="20"
+                            height="20"
+                            x="2"
+                            y="2"
+                            rx="5"
+                            ry="5"
+                          />
                           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                           <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                         </Box>
@@ -754,11 +909,11 @@ const VenueCard: React.FC<{
                           size="small"
                           aria-label={`Share ${venue.name} on Facebook`}
                           sx={{
-                            border: '1px solid rgba(170, 122, 50, 0.4)',
-                            borderRadius: '50%',
-                            color: '#1877F2',
-                            bgcolor: 'background.default',
-                            '&:hover': { bgcolor: 'champagne.light' },
+                            border: "1px solid rgba(170, 122, 50, 0.4)",
+                            borderRadius: "50%",
+                            color: "#1877F2",
+                            bgcolor: "background.default",
+                            "&:hover": { bgcolor: "champagne.light" },
                           }}
                         >
                           <Box
@@ -779,27 +934,27 @@ const VenueCard: React.FC<{
               <Box
                 sx={{
                   p: 1.5,
-                  borderRadius: '10px',
-                  bgcolor: 'rgba(255, 253, 249, 0.8)',
-                  border: '1px solid rgba(170, 122, 50, 0.38)',
+                  borderRadius: "10px",
+                  bgcolor: "rgba(255, 253, 249, 0.8)",
+                  border: "1px solid rgba(170, 122, 50, 0.38)",
                   minHeight: 108,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  textAlign: 'center',
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textAlign: "center",
                 }}
               >
                 <Typography
                   sx={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
-                    fontStyle: 'italic',
-                    fontSize: '1.02rem',
-                    color: 'text.secondary',
+                    fontStyle: "italic",
+                    fontSize: "1.02rem",
+                    color: "text.secondary",
                     lineHeight: 1.45,
                   }}
                 >
                   {venue.privacyNote ??
-                    'Exact residential address and coordinates are shared personally with invited family and guests.'}
+                    "Exact residential address and coordinates are shared personally with invited family and guests."}
                 </Typography>
               </Box>
             )}
@@ -817,39 +972,51 @@ export const VenuesSection: React.FC = () => {
       component="section"
       aria-label="Wedding Venues and Directions"
       sx={{
-        position: 'relative',
-        overflow: 'hidden',
-        scrollMarginTop: { xs: '72px', md: '84px' },
+        position: "relative",
+        overflow: "hidden",
+        scrollMarginTop: { xs: "72px", md: "84px" },
         py: { xs: 9, md: 14 },
-        bgcolor: '#141D17',
-        borderBottom: '1px solid',
-        borderColor: 'divider',
+        bgcolor: "#141D17",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
-      <SectionBackdrop imageUrl={HERO_MEDIA.celebrationsBackdropUrl} opacity={0.85} darkScrim />
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+      <SectionBackdrop
+        imageUrl={HERO_MEDIA.celebrationsBackdropUrl}
+        opacity={0.85}
+        darkScrim
+      />
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1}
             sx={{
-              alignItems: 'center',
-              textAlign: 'center',
+              alignItems: "center",
+              textAlign: "center",
               mb: { xs: 6, md: 9 },
-              textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+              textShadow: "0 2px 14px rgba(0, 0, 0, 0.55)",
             }}
           >
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', color: '#F5E3BC' }}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              sx={{ alignItems: "center", color: "#F5E3BC" }}
+            >
               <Compass size={18} />
-              <Typography variant="decorative" sx={{ color: '#F5E3BC' }}>
+              <Typography variant="decorative" sx={{ color: "#F5E3BC" }}>
                 The Wedding Celebrations
               </Typography>
             </Stack>
-            <Typography variant="h2" component="h2" sx={{ color: '#FFFDF9' }}>
+            <Typography variant="h2" component="h2" sx={{ color: "#FFFDF9" }}>
               Wedding Venues
             </Typography>
-            <Typography variant="body1" sx={{ maxWidth: 580, color: 'rgba(255, 248, 237, 0.9)' }}>
-              Wedding, Reception, and pre-wedding celebration venues — with ceremony timings,
-              addresses, interactive maps, and scannable QR codes.
+            <Typography
+              variant="body1"
+              sx={{ maxWidth: 580, color: "rgba(255, 248, 237, 0.9)" }}
+            >
+              Wedding, Reception, and pre-wedding celebration venues — with
+              ceremony timings, addresses, interactive maps, and scannable QR
+              codes.
             </Typography>
             <BotanicalDivider tone="gold" />
           </Stack>
@@ -862,22 +1029,32 @@ export const VenuesSection: React.FC = () => {
                 <Stack
                   spacing={0.5}
                   sx={{
-                    alignItems: 'center',
-                    textAlign: 'center',
+                    alignItems: "center",
+                    textAlign: "center",
                     mb: { xs: 4, md: 5 },
-                    textShadow: '0 2px 12px rgba(0, 0, 0, 0.55)',
+                    textShadow: "0 2px 12px rgba(0, 0, 0, 0.55)",
                   }}
                 >
                   <Typography
                     variant="decorative"
-                    sx={{ fontSize: { xs: '1.85rem', md: '2.2rem' }, color: '#F5E3BC' }}
+                    sx={{
+                      fontSize: { xs: "1.85rem", md: "2.2rem" },
+                      color: "#F5E3BC",
+                    }}
                   >
                     {group.eyebrow}
                   </Typography>
-                  <Typography variant="h3" component="h3" sx={{ color: '#FFFDF9' }}>
+                  <Typography
+                    variant="h3"
+                    component="h3"
+                    sx={{ color: "#FFFDF9" }}
+                  >
                     {group.heading}
                   </Typography>
-                  <Typography variant="body2" sx={{ maxWidth: 480, color: 'rgba(255, 248, 237, 0.88)' }}>
+                  <Typography
+                    variant="body2"
+                    sx={{ maxWidth: 480, color: "rgba(255, 248, 237, 0.88)" }}
+                  >
                     {group.subtitle}
                   </Typography>
                   <BotanicalDivider tone={group.dividerTone} />
@@ -887,15 +1064,15 @@ export const VenuesSection: React.FC = () => {
               <Grid
                 container
                 spacing={{ xs: 3, md: 4 }}
-                sx={{ justifyContent: 'center', alignItems: 'stretch' }}
+                sx={{ justifyContent: "center", alignItems: "stretch" }}
               >
                 {group.items.map((entry, idx) => (
                   <Grid
                     key={entry.key}
                     size={{ xs: 12, md: 6 }}
-                    sx={{ display: 'flex' }}
+                    sx={{ display: "flex" }}
                   >
-                    <Box sx={{ width: '100%' }}>
+                    <Box sx={{ width: "100%" }}>
                       <VenueCard entry={entry} delay={idx * 0.08} />
                     </Box>
                   </Grid>

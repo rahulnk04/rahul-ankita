@@ -1,8 +1,20 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import { AlertCircle, ExternalLink, Play, Volume2, VolumeX } from 'lucide-react';
-import { useAudio } from '../../experience/audio/AudioProvider';
-import { formatCoupleImageAlt } from '../../content';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
+import {
+  AlertCircle,
+  ExternalLink,
+  Play,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { useAudio } from "../../experience/audio/AudioProvider";
+import { formatCoupleImageAlt } from "../../content";
 
 export interface DirectMediaVideoProps {
   videoUrl?: string;
@@ -10,12 +22,12 @@ export interface DirectMediaVideoProps {
   originalUrl: string;
   title?: string;
   maxWidth?: number | string;
-  variant?: 'card' | 'fullscreen';
+  variant?: "card" | "fullscreen";
   /** When true, attempts sound-on video.play() once without restarting on rerenders. */
   shouldAutoplay?: boolean;
 }
 
-type VideoStatus = 'idle' | 'loading' | 'ready' | 'error' | 'unavailable';
+type VideoStatus = "idle" | "loading" | "ready" | "error" | "unavailable";
 
 /**
  * Experimental direct HTML5 <video> playback component for supplied CDN MP4 URLs.
@@ -27,9 +39,9 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   videoUrl,
   posterUrl,
   originalUrl,
-  title = 'Instagram Reel',
+  title = "Instagram Reel",
   maxWidth = 340,
-  variant = 'fullscreen',
+  variant = "fullscreen",
   shouldAutoplay = false,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -42,14 +54,14 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   }, [resumeAfterVideo]);
 
   const [status, setStatus] = useState<VideoStatus>(() =>
-    videoUrl ? 'idle' : 'unavailable'
+    videoUrl ? "idle" : "unavailable",
   );
   const [isBuffering, setIsBuffering] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
 
   const handleLoadStart = useCallback(() => {
-    setStatus((prev) => (prev === 'ready' ? prev : 'loading'));
+    setStatus((prev) => (prev === "ready" ? prev : "loading"));
     setIsBuffering(true);
   }, []);
 
@@ -58,12 +70,12 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   }, []);
 
   const handleCanPlay = useCallback(() => {
-    setStatus('ready');
+    setStatus("ready");
     setIsBuffering(false);
   }, []);
 
   const handlePlaying = useCallback(() => {
-    setStatus('ready');
+    setStatus("ready");
     setIsBuffering(false);
     setAutoplayBlocked(false);
     if (videoRef.current && !videoRef.current.muted) {
@@ -76,7 +88,7 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   }, [resumeAfterVideo]);
 
   const handleError = useCallback(() => {
-    setStatus('error');
+    setStatus("error");
     setIsBuffering(false);
   }, []);
 
@@ -91,7 +103,7 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   // Attempt sound-on autoplay once when Stage D becomes active; pause if deactivated.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || status === 'error' || status === 'unavailable') {
+    if (!video || status === "error" || status === "unavailable") {
       return;
     }
 
@@ -120,7 +132,7 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
     return () => {
       if (video) {
         video.pause();
-        video.removeAttribute('src');
+        video.removeAttribute("src");
         video.load();
       }
       resumeAfterVideoRef.current();
@@ -157,28 +169,28 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
     }
   }, [pauseForVideo, resumeAfterVideo]);
 
-  const showFallback = status === 'error' || status === 'unavailable';
+  const showFallback = status === "error" || status === "unavailable";
 
-  if (variant === 'fullscreen') {
+  if (variant === "fullscreen") {
     return (
       <Box
         sx={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          overflow: 'hidden',
-          bgcolor: '#191612',
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          overflow: "hidden",
+          bgcolor: "#191612",
         }}
       >
         {showFallback ? (
           <Box
             sx={{
-              position: 'relative',
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              position: "relative",
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
             {posterUrl ? (
@@ -187,33 +199,36 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
                 src={posterUrl}
                 alt={formatCoupleImageAlt(title)}
                 sx={{
-                  position: 'absolute',
+                  position: "absolute",
                   inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: { xs: '50% 35%', md: '50% 42%' },
-                  filter: 'brightness(0.65)',
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: { xs: "50% 35%", md: "50% 42%" },
+                  filter: "brightness(0.65)",
                 }}
               />
             ) : null}
             <Stack
               spacing={1.5}
               sx={{
-                position: 'relative',
+                position: "relative",
                 zIndex: 2,
-                alignItems: 'center',
-                textAlign: 'center',
+                alignItems: "center",
+                textAlign: "center",
                 px: 3,
                 maxWidth: 420,
-                color: 'background.default',
+                color: "background.default",
               }}
             >
               <AlertCircle size={24} />
-              <Typography variant="overline" sx={{ color: 'champagne.main' }}>
+              <Typography variant="overline" sx={{ color: "champagne.main" }}>
                 Invitation Film Unavailable
               </Typography>
-              <Typography variant="body2" sx={{ color: 'rgba(248, 245, 239, 0.86)' }}>
+              <Typography
+                variant="body2"
+                sx={{ color: "rgba(248, 245, 239, 0.86)" }}
+              >
                 The temporary media source could not be loaded in this browser.
               </Typography>
               <Button
@@ -225,11 +240,11 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
                 size="small"
                 endIcon={<ExternalLink size={14} />}
                 sx={{
-                  color: 'champagne.main',
-                  borderColor: 'rgba(232, 217, 188, 0.55)',
-                  '&:hover': {
-                    borderColor: 'champagne.main',
-                    bgcolor: 'rgba(232, 217, 188, 0.12)',
+                  color: "champagne.main",
+                  borderColor: "rgba(232, 217, 188, 0.55)",
+                  "&:hover": {
+                    borderColor: "champagne.main",
+                    bgcolor: "rgba(232, 217, 188, 0.12)",
                   },
                 }}
               >
@@ -255,13 +270,13 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
               onEnded={handleVideoPauseOrEnded}
               onError={handleError}
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: { xs: '50% 35%', md: '50% 42%' },
-                display: 'block',
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: { xs: "50% 35%", md: "50% 42%" },
+                display: "block",
               }}
             >
               <source src={videoUrl} type="video/mp4" onError={handleError} />
@@ -271,11 +286,11 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
             <Box
               aria-hidden="true"
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 inset: 0,
-                pointerEvents: 'none',
+                pointerEvents: "none",
                 background:
-                  'linear-gradient(180deg, rgba(25,22,18,0.42) 0%, rgba(25,22,18,0.06) 28%, rgba(25,22,18,0.08) 58%, rgba(25,22,18,0.74) 100%)',
+                  "linear-gradient(180deg, rgba(25,22,18,0.42) 0%, rgba(25,22,18,0.06) 28%, rgba(25,22,18,0.08) 58%, rgba(25,22,18,0.74) 100%)",
               }}
             />
 
@@ -283,15 +298,15 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
               <Stack
                 spacing={1}
                 sx={{
-                  position: 'absolute',
+                  position: "absolute",
                   inset: 0,
                   zIndex: 2,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  pointerEvents: 'none',
+                  alignItems: "center",
+                  justifyContent: "center",
+                  pointerEvents: "none",
                 }}
               >
-                <CircularProgress size={28} sx={{ color: 'champagne.main' }} />
+                <CircularProgress size={28} sx={{ color: "champagne.main" }} />
               </Stack>
             ) : null}
 
@@ -299,12 +314,12 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
               <Stack
                 spacing={1.5}
                 sx={{
-                  position: 'absolute',
+                  position: "absolute",
                   inset: 0,
                   zIndex: 4,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  bgcolor: 'rgba(25, 22, 18, 0.32)',
+                  alignItems: "center",
+                  justifyContent: "center",
+                  bgcolor: "rgba(25, 22, 18, 0.32)",
                 }}
               >
                 <Button
@@ -316,12 +331,12 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
                   sx={{
                     px: 3.5,
                     py: 1.4,
-                    bgcolor: 'rgba(170, 122, 50, 0.94)',
-                    color: 'common.white',
-                    border: '1px solid rgba(232, 217, 188, 0.5)',
-                    boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35)',
-                    '&:hover': {
-                      bgcolor: 'primary.dark',
+                    bgcolor: "rgba(170, 122, 50, 0.94)",
+                    color: "common.white",
+                    border: "1px solid rgba(232, 217, 188, 0.5)",
+                    boxShadow: "0 12px 32px rgba(0, 0, 0, 0.35)",
+                    "&:hover": {
+                      bgcolor: "primary.dark",
                     },
                   }}
                 >
@@ -336,24 +351,31 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
                 variant="text"
                 size="small"
                 onClick={handleToggleMute}
-                aria-label={isMuted ? 'Unmute invitation film' : 'Mute invitation film'}
-                startIcon={isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+                aria-label={
+                  isMuted ? "Unmute invitation film" : "Mute invitation film"
+                }
+                startIcon={
+                  isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />
+                }
                 sx={{
-                  position: 'absolute',
-                  bottom: { xs: 'calc(16px + env(safe-area-inset-bottom))', md: 28 },
+                  position: "absolute",
+                  bottom: {
+                    xs: "calc(16px + env(safe-area-inset-bottom))",
+                    md: 28,
+                  },
                   right: { xs: 16, md: 32 },
                   zIndex: 5,
-                  color: 'rgba(248, 245, 239, 0.88)',
-                  minWidth: 'auto',
+                  color: "rgba(248, 245, 239, 0.88)",
+                  minWidth: "auto",
                   px: 1.25,
                   py: 0.6,
-                  fontSize: '0.72rem',
-                  '&:hover': {
-                    bgcolor: 'rgba(248, 245, 239, 0.12)',
+                  fontSize: "0.72rem",
+                  "&:hover": {
+                    bgcolor: "rgba(248, 245, 239, 0.12)",
                   },
                 }}
               >
-                {isMuted ? 'Sound Off' : 'Sound On'}
+                {isMuted ? "Sound Off" : "Sound On"}
               </Button>
             ) : null}
           </>
@@ -365,25 +387,25 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
   return (
     <Box
       sx={{
-        position: 'relative',
-        width: '100%',
+        position: "relative",
+        width: "100%",
         maxWidth,
-        mx: 'auto',
-        bgcolor: 'background.paper',
-        border: '1px solid',
-        borderColor: 'divider',
+        mx: "auto",
+        bgcolor: "background.paper",
+        border: "1px solid",
+        borderColor: "divider",
         p: 1,
-        boxShadow: '0 18px 46px rgba(41, 37, 31, 0.10)',
+        boxShadow: "0 18px 46px rgba(41, 37, 31, 0.10)",
       }}
     >
       <Box
         sx={{
-          position: 'relative',
-          width: '100%',
-          aspectRatio: '9 / 16',
-          maxHeight: { xs: '50vh', md: '56vh' },
-          bgcolor: '#191612',
-          overflow: 'hidden',
+          position: "relative",
+          width: "100%",
+          aspectRatio: "9 / 16",
+          maxHeight: { xs: "50vh", md: "56vh" },
+          bgcolor: "#191612",
+          overflow: "hidden",
         }}
       >
         <video
@@ -402,10 +424,10 @@ export const DirectMediaVideo: React.FC<DirectMediaVideoProps> = ({
           onEnded={handleVideoPauseOrEnded}
           onError={handleError}
           style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
           }}
         >
           <source src={videoUrl} type="video/mp4" onError={handleError} />

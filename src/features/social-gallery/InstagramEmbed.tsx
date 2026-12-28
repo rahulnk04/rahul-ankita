@@ -1,6 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import { ExternalLink } from 'lucide-react';
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { ExternalLink } from "lucide-react";
 
 declare global {
   interface Window {
@@ -12,12 +18,12 @@ declare global {
   }
 }
 
-const INSTAGRAM_EMBED_SCRIPT_URL = 'https://www.instagram.com/embed.js';
+const INSTAGRAM_EMBED_SCRIPT_URL = "https://www.instagram.com/embed.js";
 let embedScriptPromise: Promise<void> | null = null;
 
 function loadInstagramEmbedScript(): Promise<void> {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return Promise.reject(new Error('No DOM environment'));
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return Promise.reject(new Error("No DOM environment"));
   }
   if (window.instgrm?.Embeds) {
     return Promise.resolve();
@@ -28,24 +34,28 @@ function loadInstagramEmbedScript(): Promise<void> {
 
   embedScriptPromise = new Promise<void>((resolve, reject) => {
     const existing = document.querySelector<HTMLScriptElement>(
-      `script[src="${INSTAGRAM_EMBED_SCRIPT_URL}"]`
+      `script[src="${INSTAGRAM_EMBED_SCRIPT_URL}"]`,
     );
     if (existing) {
-      existing.addEventListener('load', () => resolve(), { once: true });
-      existing.addEventListener('error', () => reject(new Error('Instagram script failed')), {
-        once: true,
-      });
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener(
+        "error",
+        () => reject(new Error("Instagram script failed")),
+        {
+          once: true,
+        },
+      );
       return;
     }
 
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.src = INSTAGRAM_EMBED_SCRIPT_URL;
     script.async = true;
     script.defer = true;
     script.onload = () => resolve();
     script.onerror = () => {
       embedScriptPromise = null;
-      reject(new Error('Instagram script failed to load'));
+      reject(new Error("Instagram script failed to load"));
     };
     document.body.appendChild(script);
   });
@@ -66,11 +76,13 @@ export interface InstagramEmbedProps {
  */
 export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
   url,
-  title = 'Instagram Reel',
+  title = "Instagram Reel",
   maxWidth = 340,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'fallback'>('loading');
+  const [status, setStatus] = useState<"loading" | "ready" | "fallback">(
+    "loading",
+  );
 
   useEffect(() => {
     let active = true;
@@ -78,24 +90,27 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
 
     const checkForIframe = () => {
       if (!active) return false;
-      const hasIframe = Boolean(containerRef.current?.querySelector('iframe'));
+      const hasIframe = Boolean(containerRef.current?.querySelector("iframe"));
       if (hasIframe) {
-        setStatus('ready');
+        setStatus("ready");
         observer?.disconnect();
       }
       return hasIframe;
     };
 
-    if (containerRef.current && typeof MutationObserver !== 'undefined') {
+    if (containerRef.current && typeof MutationObserver !== "undefined") {
       observer = new MutationObserver(() => {
         checkForIframe();
       });
-      observer.observe(containerRef.current, { childList: true, subtree: true });
+      observer.observe(containerRef.current, {
+        childList: true,
+        subtree: true,
+      });
     }
 
     const timeoutId = window.setTimeout(() => {
       if (active && !checkForIframe()) {
-        setStatus('fallback');
+        setStatus("fallback");
       }
     }, 6500);
 
@@ -107,7 +122,7 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
       })
       .catch(() => {
         if (active) {
-          setStatus('fallback');
+          setStatus("fallback");
         }
       });
 
@@ -122,27 +137,27 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
     <Box
       ref={containerRef}
       sx={{
-        position: 'relative',
-        width: '100%',
+        position: "relative",
+        width: "100%",
         maxWidth,
-        mx: 'auto',
-        bgcolor: 'background.paper',
-        border: '1px solid',
-        borderColor: 'divider',
+        mx: "auto",
+        bgcolor: "background.paper",
+        border: "1px solid",
+        borderColor: "divider",
         p: 1,
-        boxShadow: '0 18px 46px rgba(41, 37, 31, 0.10)',
+        boxShadow: "0 18px 46px rgba(41, 37, 31, 0.10)",
       }}
     >
-      {status === 'loading' ? (
+      {status === "loading" ? (
         <Stack
           spacing={1.5}
           sx={{
-            alignItems: 'center',
-            justifyContent: 'center',
+            alignItems: "center",
+            justifyContent: "center",
             minHeight: 360,
-            bgcolor: 'background.default',
+            bgcolor: "background.default",
             p: 3,
-            textAlign: 'center',
+            textAlign: "center",
           }}
         >
           <CircularProgress size={24} color="primary" />
@@ -152,18 +167,18 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
         </Stack>
       ) : null}
 
-      {status === 'fallback' ? (
+      {status === "fallback" ? (
         <Stack
           spacing={2}
           sx={{
-            alignItems: 'center',
-            justifyContent: 'center',
+            alignItems: "center",
+            justifyContent: "center",
             minHeight: 320,
-            bgcolor: 'background.default',
-            border: '1px dashed',
-            borderColor: 'champagne.dark',
+            bgcolor: "background.default",
+            border: "1px dashed",
+            borderColor: "champagne.dark",
             p: 3,
-            textAlign: 'center',
+            textAlign: "center",
           }}
         >
           <Typography variant="overline" color="primary.dark">
@@ -173,7 +188,8 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
             {title}
           </Typography>
           <Typography variant="caption" color="text.secondary">
-            Preview unavailable in this browser or restricted by Instagram embed settings.
+            Preview unavailable in this browser or restricted by Instagram embed
+            settings.
           </Typography>
           <Button
             component="a"
@@ -192,14 +208,14 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
 
       <Box
         sx={{
-          display: status === 'fallback' ? 'none' : 'block',
-          overflow: 'hidden',
-          '& .instagram-media': {
-            margin: '0 auto !important',
-            minWidth: '100% !important',
-            width: '100% !important',
-            border: 'none !important',
-            boxShadow: 'none !important',
+          display: status === "fallback" ? "none" : "block",
+          overflow: "hidden",
+          "& .instagram-media": {
+            margin: "0 auto !important",
+            minWidth: "100% !important",
+            width: "100% !important",
+            border: "none !important",
+            boxShadow: "none !important",
           },
         }}
       >
@@ -220,10 +236,10 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
           mt: 1,
           px: 1,
           py: 0.5,
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          borderTop: '1px solid',
-          borderColor: 'divider',
+          alignItems: "center",
+          justifyContent: "space-between",
+          borderTop: "1px solid",
+          borderColor: "divider",
         }}
       >
         <Typography variant="caption" color="text.secondary">
@@ -238,7 +254,7 @@ export const InstagramEmbed: React.FC<InstagramEmbedProps> = ({
           color="primary"
           size="small"
           endIcon={<ExternalLink size={12} />}
-          sx={{ py: 0.25, px: 1, fontSize: '0.7rem' }}
+          sx={{ py: 0.25, px: 1, fontSize: "0.7rem" }}
         >
           Open Original
         </Button>

@@ -265,7 +265,14 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
-                          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                          <rect
+                            width="20"
+                            height="20"
+                            x="2"
+                            y="2"
+                            rx="5"
+                            ry="5"
+                          />
                           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                           <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                         </Box>
@@ -312,7 +319,9 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                 <Box
                   component="img"
                   src={resolveAssetUrl(HERO_MEDIA.portraitUrl)}
-                  alt={formatCoupleImageAlt("Rahul and Ankita pre-wedding portrait")}
+                  alt={formatCoupleImageAlt(
+                    "Rahul and Ankita pre-wedding portrait",
+                  )}
                   sx={{
                     width: "100%",
                     aspectRatio: "4 / 5",
@@ -415,7 +424,11 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                         color: "champagne.main",
                         letterSpacing: { xs: "0.14em", md: "0.2em" },
                         textTransform: "uppercase",
-                        fontSize: { xs: "0.62rem", sm: "0.7rem", md: "0.75rem" },
+                        fontSize: {
+                          xs: "0.62rem",
+                          sm: "0.7rem",
+                          md: "0.75rem",
+                        },
                         textShadow: "0 1px 10px rgba(0, 0, 0, 0.5)",
                       }}
                     >

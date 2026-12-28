@@ -1,10 +1,10 @@
-import React from 'react';
-import { Box } from '@mui/material';
-import { motion } from 'motion/react';
-import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
+import React from "react";
+import { Box } from "@mui/material";
+import { motion } from "motion/react";
+import { useReducedMotionPreference } from "../../../hooks/useReducedMotionPreference";
 
 export interface BotanicalDividerProps {
-  tone?: 'gold' | 'champagne' | 'sage';
+  tone?: "gold" | "champagne" | "sage";
 }
 
 /**
@@ -12,23 +12,19 @@ export interface BotanicalDividerProps {
  * Draws its hairline rules and botanical stroke smoothly on scroll into view.
  */
 export const BotanicalDivider: React.FC<BotanicalDividerProps> = ({
-  tone = 'gold',
+  tone = "gold",
 }) => {
   const prefersReducedMotion = useReducedMotionPreference();
   const color =
-    tone === 'champagne'
-      ? '#E8D9BC'
-      : tone === 'sage'
-      ? '#5F7161'
-      : '#AA7A32';
+    tone === "champagne" ? "#E8D9BC" : tone === "sage" ? "#5F7161" : "#AA7A32";
 
   return (
     <Box
       aria-hidden="true"
       sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
         gap: 2,
         my: 1.5,
         color,
@@ -42,8 +38,8 @@ export const BotanicalDivider: React.FC<BotanicalDividerProps> = ({
         style={{
           width: 48,
           height: 1,
-          backgroundColor: 'currentColor',
-          transformOrigin: 'right center',
+          backgroundColor: "currentColor",
+          transformOrigin: "right center",
         }}
       />
       <Box
@@ -57,7 +53,9 @@ export const BotanicalDivider: React.FC<BotanicalDividerProps> = ({
           stroke="currentColor"
           strokeWidth="1.2"
           strokeLinecap="round"
-          initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.3 }}
+          initial={
+            prefersReducedMotion ? false : { pathLength: 0, opacity: 0.3 }
+          }
           whileInView={{ pathLength: 1, opacity: 1 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -71,8 +69,8 @@ export const BotanicalDivider: React.FC<BotanicalDividerProps> = ({
         style={{
           width: 48,
           height: 1,
-          backgroundColor: 'currentColor',
-          transformOrigin: 'left center',
+          backgroundColor: "currentColor",
+          transformOrigin: "left center",
         }}
       />
     </Box>

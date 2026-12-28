@@ -1,17 +1,17 @@
-import React, { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
-import * as THREE from 'three';
-import { resolveAssetUrl } from '../../../content';
-import { brandTokens } from '../../../theme';
+import React, { useEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import * as THREE from "three";
+import { resolveAssetUrl } from "../../../content";
+import { brandTokens } from "../../../theme";
 
 export type OpeningStage =
-  | 'landing'
-  | 'envelope-entering'
-  | 'sealed'
-  | 'opening'
-  | 'card-revealed'
-  | 'reel-revealed';
+  | "landing"
+  | "envelope-entering"
+  | "sealed"
+  | "opening"
+  | "card-revealed"
+  | "reel-revealed";
 
 export interface EnvelopeSceneProps {
   stage: OpeningStage;
@@ -23,19 +23,19 @@ export interface EnvelopeSceneProps {
 
 function createLinenPaperTexture(): THREE.CanvasTexture {
   const size = 256;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = '#808080';
+    ctx.fillStyle = "#808080";
     ctx.fillRect(0, 0, size, size);
     const imgData = ctx.getImageData(0, 0, size, size);
     const data = imgData.data;
     for (let y = 0; y < size; y += 1) {
       for (let x = 0; x < size; x += 1) {
         const idx = (y * size + x) * 4;
-        const weave = ((x % 4 === 0 ? 6 : 0) + (y % 4 === 0 ? 6 : 0));
+        const weave = (x % 4 === 0 ? 6 : 0) + (y % 4 === 0 ? 6 : 0);
         const fiber = Math.floor(Math.random() * 18);
         const val = 114 + weave + fiber;
         data[idx] = val;
@@ -66,12 +66,16 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
   const sealGroupRef = useRef<THREE.Group>(null);
   const ribbonRef = useRef<THREE.Mesh>(null);
 
-  const [cardTexture, setCardTexture] = React.useState<THREE.Texture | null>(null);
+  const [cardTexture, setCardTexture] = React.useState<THREE.Texture | null>(
+    null,
+  );
 
   useEffect(() => {
     let active = true;
     const loader = new THREE.TextureLoader();
-    const url = resolveAssetUrl('/images/rahul-ankita-invitation-envelope-card.webp');
+    const url = resolveAssetUrl(
+      "/images/rahul-ankita-invitation-envelope-card.webp",
+    );
     loader.load(url, (tex) => {
       if (!active) {
         tex.dispose();
@@ -93,7 +97,9 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
     };
   }, [cardTexture]);
   const isOpen =
-    stage === 'opening' || stage === 'card-revealed' || stage === 'reel-revealed';
+    stage === "opening" ||
+    stage === "card-revealed" ||
+    stage === "reel-revealed";
   const paperBump = useMemo(() => createLinenPaperTexture(), []);
 
   const geometries = useMemo(() => {
@@ -208,57 +214,66 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
 
-    const targetCamZ = stage === 'card-revealed' ? 5.05 : stage === 'opening' ? 4.95 : 5.15;
-    const targetCamY = stage === 'card-revealed' ? 0.52 : 0.14;
-    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, dt * 3);
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, dt * 3);
-    state.camera.lookAt(0, stage === 'card-revealed' ? 0.45 : 0.02, 0);
+    const targetCamZ =
+      stage === "card-revealed" ? 5.05 : stage === "opening" ? 4.95 : 5.15;
+    const targetCamY = stage === "card-revealed" ? 0.52 : 0.14;
+    state.camera.position.z = THREE.MathUtils.lerp(
+      state.camera.position.z,
+      targetCamZ,
+      dt * 3,
+    );
+    state.camera.position.y = THREE.MathUtils.lerp(
+      state.camera.position.y,
+      targetCamY,
+      dt * 3,
+    );
+    state.camera.lookAt(0, stage === "card-revealed" ? 0.45 : 0.02, 0);
 
     if (rootGroupRef.current) {
-      const isEntering = stage === 'envelope-entering';
+      const isEntering = stage === "envelope-entering";
       const targetRotY = isEntering
         ? -0.22
-        : stage === 'sealed'
-        ? isHovered
-          ? 0.1
-          : -0.06 + Math.sin(t * 0.45) * 0.025
-        : 0;
+        : stage === "sealed"
+          ? isHovered
+            ? 0.1
+            : -0.06 + Math.sin(t * 0.45) * 0.025
+          : 0;
       const targetRotX = isEntering
         ? 0.12
-        : stage === 'sealed'
-        ? isHovered
-          ? -0.06
-          : -0.11 + Math.cos(t * 0.35) * 0.012
-        : -0.04;
+        : stage === "sealed"
+          ? isHovered
+            ? -0.06
+            : -0.11 + Math.cos(t * 0.35) * 0.012
+          : -0.04;
       const targetY =
-        stage === 'card-revealed'
+        stage === "card-revealed"
           ? -0.42
-          : stage === 'opening'
-          ? -0.22
-          : isEntering
-          ? -0.15
-          : Math.sin(t * 0.85) * 0.028;
+          : stage === "opening"
+            ? -0.22
+            : isEntering
+              ? -0.15
+              : Math.sin(t * 0.85) * 0.028;
       const targetZ = isEntering ? -0.35 : 0;
 
       rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
         rootGroupRef.current.rotation.y,
         targetRotY,
-        dt * 3.8
+        dt * 3.8,
       );
       rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
         rootGroupRef.current.rotation.x,
         targetRotX,
-        dt * 3.8
+        dt * 3.8,
       );
       rootGroupRef.current.position.y = THREE.MathUtils.lerp(
         rootGroupRef.current.position.y,
         targetY,
-        dt * 3.5
+        dt * 3.5,
       );
       rootGroupRef.current.position.z = THREE.MathUtils.lerp(
         rootGroupRef.current.position.z,
         targetZ,
-        dt * 3.5
+        dt * 3.5,
       );
     }
 
@@ -267,44 +282,48 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
       flapGroupRef.current.rotation.x = THREE.MathUtils.lerp(
         flapGroupRef.current.rotation.x,
         targetFlapRot,
-        dt * 4.2
+        dt * 4.2,
       );
     }
 
     if (cardGroupRef.current) {
       const targetCardY =
-        stage === 'card-revealed' || stage === 'reel-revealed'
+        stage === "card-revealed" || stage === "reel-revealed"
           ? 1.48
-          : stage === 'opening'
-          ? 0.52
-          : 0.0;
+          : stage === "opening"
+            ? 0.52
+            : 0.0;
       const targetCardZ =
-        stage === 'card-revealed' || stage === 'reel-revealed'
+        stage === "card-revealed" || stage === "reel-revealed"
           ? 0.22
-          : stage === 'opening'
-          ? 0.08
-          : 0.0;
+          : stage === "opening"
+            ? 0.08
+            : 0.0;
       cardGroupRef.current.position.y = THREE.MathUtils.lerp(
         cardGroupRef.current.position.y,
         targetCardY,
-        dt * 3.6
+        dt * 3.6,
       );
       cardGroupRef.current.position.z = THREE.MathUtils.lerp(
         cardGroupRef.current.position.z,
         targetCardZ,
-        dt * 3.6
+        dt * 3.6,
       );
     }
 
     if (sealGroupRef.current) {
       const targetScale = isOpen ? 0.01 : isHovered ? 1.07 : 1;
       const targetZ = isOpen ? 0.36 : 0.095;
-      const nextScale = THREE.MathUtils.lerp(sealGroupRef.current.scale.x, targetScale, dt * 6);
+      const nextScale = THREE.MathUtils.lerp(
+        sealGroupRef.current.scale.x,
+        targetScale,
+        dt * 6,
+      );
       sealGroupRef.current.scale.setScalar(nextScale);
       sealGroupRef.current.position.z = THREE.MathUtils.lerp(
         sealGroupRef.current.position.z,
         targetZ,
-        dt * 5
+        dt * 5,
       );
       sealGroupRef.current.visible = nextScale > 0.04;
     }
@@ -358,18 +377,19 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
         scale={scale}
         onClick={(e) => {
           e.stopPropagation();
-          if (stage === 'sealed') {
+          if (stage === "sealed") {
             onActivate();
           }
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
           onHoverChange(true);
-          document.body.style.cursor = stage === 'sealed' ? 'pointer' : 'default';
+          document.body.style.cursor =
+            stage === "sealed" ? "pointer" : "default";
         }}
         onPointerOut={() => {
           onHoverChange(false);
-          document.body.style.cursor = 'default';
+          document.body.style.cursor = "default";
         }}
       >
         {/* Envelope Back Base */}
@@ -387,7 +407,11 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
         {/* Gold Inner Pocket Liner */}
         <mesh position={[0, 0, -0.034]}>
           <planeGeometry args={[3.28, 2.18]} />
-          <meshStandardMaterial color="#D9BA82" roughness={0.32} metalness={0.74} />
+          <meshStandardMaterial
+            color="#D9BA82"
+            roughness={0.32}
+            metalness={0.74}
+          />
         </mesh>
 
         {/* Emerging Invitation Card with Actual 4:5 Portrait Photograph */}
@@ -405,23 +429,32 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
           </mesh>
           {/* Subtle gold hairline border */}
           <mesh position={[0, 0, 0.013]}>
-            <boxGeometry args={[1.70, 2.115, 0.003]} />
-            <meshStandardMaterial color={brandTokens.gold} roughness={0.28} metalness={0.82} />
+            <boxGeometry args={[1.7, 2.115, 0.003]} />
+            <meshStandardMaterial
+              color={brandTokens.gold}
+              roughness={0.28}
+              metalness={0.82}
+            />
           </mesh>
           {/* Exact 4:5 (1536x1920) invitation image plane */}
           <mesh position={[0, 0, 0.022]} renderOrder={2}>
             <planeGeometry args={[1.66, 2.075]} />
             <meshBasicMaterial
-              key={cardTexture ? 'photo-loaded' : 'photo-pending'}
+              key={cardTexture ? "photo-loaded" : "photo-pending"}
               map={cardTexture ?? undefined}
-              color={cardTexture ? '#ffffff' : brandTokens.warmIvory}
+              color={cardTexture ? "#ffffff" : brandTokens.warmIvory}
               toneMapped={false}
             />
           </mesh>
         </group>
 
         {/* Left & Right Side Folds */}
-        <mesh geometry={geometries.leftFold} position={[0, 0, 0.022]} castShadow receiveShadow>
+        <mesh
+          geometry={geometries.leftFold}
+          position={[0, 0, 0.022]}
+          castShadow
+          receiveShadow
+        >
           <meshStandardMaterial
             color="#FAF6EE"
             roughness={0.85}
@@ -430,7 +463,12 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
             bumpScale={0.005}
           />
         </mesh>
-        <mesh geometry={geometries.rightFold} position={[0, 0, 0.022]} castShadow receiveShadow>
+        <mesh
+          geometry={geometries.rightFold}
+          position={[0, 0, 0.022]}
+          castShadow
+          receiveShadow
+        >
           <meshStandardMaterial
             color="#FAF6EE"
             roughness={0.85}
@@ -441,7 +479,12 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
         </mesh>
 
         {/* Bottom Folded Pocket */}
-        <mesh geometry={geometries.bottomFlap} position={[0, 0, 0.04]} castShadow receiveShadow>
+        <mesh
+          geometry={geometries.bottomFlap}
+          position={[0, 0, 0.04]}
+          castShadow
+          receiveShadow
+        >
           <meshStandardMaterial
             color="#FBF8F2"
             roughness={0.84}
@@ -462,7 +505,11 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
               bumpScale={0.005}
             />
           </mesh>
-          <mesh geometry={geometries.topLiner} position={[0, 0, -0.002]} rotation={[0, Math.PI, 0]}>
+          <mesh
+            geometry={geometries.topLiner}
+            position={[0, 0, -0.002]}
+            rotation={[0, Math.PI, 0]}
+          >
             <meshStandardMaterial
               color="#D9BA82"
               roughness={0.3}
@@ -499,19 +546,35 @@ const EnvelopeAssembly: React.FC<EnvelopeSceneProps> = ({
           </mesh>
           <mesh position={[0, 0, 0.046]}>
             <torusGeometry args={[0.185, 0.014, 16, 48]} />
-            <meshStandardMaterial color={brandTokens.goldLight} roughness={0.2} metalness={0.88} />
+            <meshStandardMaterial
+              color={brandTokens.goldLight}
+              roughness={0.2}
+              metalness={0.88}
+            />
           </mesh>
           <mesh position={[0, 0, 0.046]}>
             <torusGeometry args={[0.12, 0.007, 12, 36]} />
-            <meshStandardMaterial color={brandTokens.goldLight} roughness={0.22} metalness={0.86} />
+            <meshStandardMaterial
+              color={brandTokens.goldLight}
+              roughness={0.22}
+              metalness={0.86}
+            />
           </mesh>
           <mesh position={[0, 0, 0.046]} rotation={[0, 0, Math.PI / 4]}>
             <boxGeometry args={[0.12, 0.012, 0.012]} />
-            <meshStandardMaterial color={brandTokens.goldLight} roughness={0.22} metalness={0.88} />
+            <meshStandardMaterial
+              color={brandTokens.goldLight}
+              roughness={0.22}
+              metalness={0.88}
+            />
           </mesh>
           <mesh position={[0, 0, 0.046]} rotation={[0, 0, -Math.PI / 4]}>
             <boxGeometry args={[0.12, 0.012, 0.012]} />
-            <meshStandardMaterial color={brandTokens.goldLight} roughness={0.22} metalness={0.88} />
+            <meshStandardMaterial
+              color={brandTokens.goldLight}
+              roughness={0.22}
+              metalness={0.88}
+            />
           </mesh>
         </group>
       </group>
@@ -534,8 +597,8 @@ export const EnvelopeScene: React.FC<EnvelopeSceneProps> = (props) => {
       shadows
       dpr={[1, 2]}
       camera={{ position: [0, 0.14, 5.15], fov: 35 }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      style={{ width: '100%', height: '100%' }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      style={{ width: "100%", height: "100%" }}
     >
       <EnvelopeAssembly {...props} />
     </Canvas>

@@ -1,5 +1,5 @@
-import React from 'react';
-import { MotionConfig } from 'motion/react';
+import React from "react";
+import { MotionConfig } from "motion/react";
 
 export interface MotionProviderProps {
   children: React.ReactNode;

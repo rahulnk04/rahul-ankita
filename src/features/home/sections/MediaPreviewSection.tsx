@@ -119,7 +119,7 @@ export const MediaPreviewSection: React.FC = () => {
                       component="img"
                       loading="lazy"
                       decoding="async"
-                      src={resolveAssetUrl(item.thumbnailUrl ?? '')}
+                      src={resolveAssetUrl(item.thumbnailUrl ?? "")}
                       alt={item.alt}
                       sx={{
                         width: "100%",
@@ -289,7 +289,7 @@ export const MediaPreviewSection: React.FC = () => {
             >
               <Box
                 component="img"
-                src={resolveAssetUrl(selectedPhoto.fullUrl ?? '')}
+                src={resolveAssetUrl(selectedPhoto.fullUrl ?? "")}
                 alt={selectedPhoto.alt}
                 sx={{
                   maxWidth: "100%",

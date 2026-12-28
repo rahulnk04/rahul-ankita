@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { differenceInSeconds } from 'date-fns';
+import { useEffect, useState } from "react";
+import { differenceInSeconds } from "date-fns";
 
 export interface CountdownValues {
   days: number;
@@ -32,7 +32,7 @@ export function calculateCountdown(targetISO: string): CountdownValues {
  */
 export function useCountdown(targetISO: string): CountdownValues {
   const [countdown, setCountdown] = useState<CountdownValues>(() =>
-    calculateCountdown(targetISO)
+    calculateCountdown(targetISO),
   );
 
   useEffect(() => {

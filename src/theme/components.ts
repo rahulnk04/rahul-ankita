@@ -1,35 +1,35 @@
-import type { Components, Theme } from '@mui/material/styles';
-import { brandTokens } from './palette';
+import type { Components, Theme } from "@mui/material/styles";
+import { brandTokens } from "./palette";
 
 export const components: Components<Theme> = {
   MuiCssBaseline: {
     styleOverrides: {
-      '*, *::before, *::after': {
-        boxSizing: 'border-box',
+      "*, *::before, *::after": {
+        boxSizing: "border-box",
       },
       html: {
         backgroundColor: `var(--page-background, ${brandTokens.warmIvory})`,
-        WebkitFontSmoothing: 'antialiased',
-        MozOsxFontSmoothing: 'grayscale',
-        textRendering: 'optimizeLegibility',
+        WebkitFontSmoothing: "antialiased",
+        MozOsxFontSmoothing: "grayscale",
+        textRendering: "optimizeLegibility",
       },
       body: {
         margin: 0,
         backgroundColor: `var(--page-background, ${brandTokens.warmIvory})`,
         color: brandTokens.darkWarm,
       },
-      '::selection': {
+      "::selection": {
         backgroundColor: brandTokens.champagne,
         color: brandTokens.darkWarm,
       },
-      'img, picture, svg, video, canvas': {
-        display: 'block',
-        maxWidth: '100%',
+      "img, picture, svg, video, canvas": {
+        display: "block",
+        maxWidth: "100%",
       },
       a: {
-        color: 'inherit',
+        color: "inherit",
         textDecorationColor: brandTokens.borderStrong,
-        textUnderlineOffset: '0.22em',
+        textUnderlineOffset: "0.22em",
       },
     },
   },
@@ -39,40 +39,40 @@ export const components: Components<Theme> = {
     },
     styleOverrides: {
       root: {
-        borderRadius: '999px',
-        padding: '11px 26px',
+        borderRadius: "999px",
+        padding: "11px 26px",
         transition:
-          'background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease',
+          "background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease",
       },
     },
     variants: [
       {
-        props: { variant: 'contained', color: 'primary' },
+        props: { variant: "contained", color: "primary" },
         style: {
           backgroundColor: brandTokens.gold,
           color: brandTokens.white,
-          '&:hover': {
+          "&:hover": {
             backgroundColor: brandTokens.goldDark,
           },
         },
       },
       {
-        props: { variant: 'outlined', color: 'primary' },
+        props: { variant: "outlined", color: "primary" },
         style: {
           borderColor: brandTokens.borderStrong,
           color: brandTokens.goldDark,
-          '&:hover': {
+          "&:hover": {
             borderColor: brandTokens.gold,
-            backgroundColor: 'rgba(170, 122, 50, 0.06)',
+            backgroundColor: "rgba(170, 122, 50, 0.06)",
           },
         },
       },
       {
-        props: { variant: 'text', color: 'primary' },
+        props: { variant: "text", color: "primary" },
         style: {
           color: brandTokens.goldDark,
-          '&:hover': {
-            backgroundColor: 'rgba(170, 122, 50, 0.06)',
+          "&:hover": {
+            backgroundColor: "rgba(170, 122, 50, 0.06)",
           },
         },
       },
@@ -84,7 +84,7 @@ export const components: Components<Theme> = {
     },
     styleOverrides: {
       root: {
-        backgroundImage: 'none',
+        backgroundImage: "none",
         borderRadius: 4,
       },
       outlined: {
@@ -95,14 +95,14 @@ export const components: Components<Theme> = {
   MuiCard: {
     defaultProps: {
       elevation: 0,
-      variant: 'outlined',
+      variant: "outlined",
     },
     styleOverrides: {
       root: {
         backgroundColor: brandTokens.white,
         borderColor: brandTokens.borderSubtle,
         borderRadius: 4,
-        boxShadow: '0 8px 28px rgba(41, 37, 31, 0.04)',
+        boxShadow: "0 8px 28px rgba(41, 37, 31, 0.04)",
       },
     },
   },
@@ -115,7 +115,7 @@ export const components: Components<Theme> = {
   },
   MuiTextField: {
     defaultProps: {
-      variant: 'outlined',
+      variant: "outlined",
       fullWidth: true,
     },
   },
@@ -124,14 +124,14 @@ export const components: Components<Theme> = {
       root: {
         borderRadius: 2,
         backgroundColor: brandTokens.white,
-        '& .MuiOutlinedInput-notchedOutline': {
+        "& .MuiOutlinedInput-notchedOutline": {
           borderColor: brandTokens.borderSubtle,
-          transition: 'border-color 200ms ease',
+          transition: "border-color 200ms ease",
         },
-        '&:hover .MuiOutlinedInput-notchedOutline': {
+        "&:hover .MuiOutlinedInput-notchedOutline": {
           borderColor: brandTokens.borderStrong,
         },
-        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
           borderColor: brandTokens.gold,
           borderWidth: 1.5,
         },
@@ -142,7 +142,7 @@ export const components: Components<Theme> = {
     styleOverrides: {
       root: {
         color: brandTokens.mutedWarm,
-        '&.Mui-focused': {
+        "&.Mui-focused": {
           color: brandTokens.goldDark,
         },
       },
@@ -153,7 +153,7 @@ export const components: Components<Theme> = {
       root: {
         borderRadius: 2,
         fontWeight: 500,
-        letterSpacing: '0.04em',
+        letterSpacing: "0.04em",
       },
       outlined: {
         borderColor: brandTokens.borderStrong,
@@ -162,13 +162,13 @@ export const components: Components<Theme> = {
   },
   MuiLink: {
     defaultProps: {
-      underline: 'hover',
+      underline: "hover",
     },
     styleOverrides: {
       root: {
         color: brandTokens.goldDark,
-        transition: 'color 180ms ease',
-        '&:hover': {
+        transition: "color 180ms ease",
+        "&:hover": {
           color: brandTokens.gold,
         },
       },

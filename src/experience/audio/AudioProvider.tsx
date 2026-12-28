@@ -6,8 +6,8 @@ import React, {
   useMemo,
   useRef,
   useState,
-} from 'react';
-import { AUDIO_TRACKS, type AudioTrack } from '../../content';
+} from "react";
+import { AUDIO_TRACKS, type AudioTrack } from "../../content";
 
 interface YTPlayer {
   playVideo: () => void;
@@ -42,7 +42,7 @@ declare global {
             onAutoplayBlocked?: (event: YTPlayerEvent) => void;
             onError?: () => void;
           };
-        }
+        },
       ) => YTPlayer;
       PlayerState?: {
         ENDED: number;
@@ -74,14 +74,14 @@ export interface AudioContextValue {
 }
 
 const DEFAULT_VOLUME = 0.3;
-const YOUTUBE_API_SRC = 'https://www.youtube.com/iframe_api';
+const YOUTUBE_API_SRC = "https://www.youtube.com/iframe_api";
 const AudioContext = createContext<AudioContextValue | undefined>(undefined);
 
 let ytApiPromise: Promise<void> | null = null;
 
 function loadYouTubeIframeApi(): Promise<void> {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return Promise.reject(new Error('No DOM'));
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return Promise.reject(new Error("No DOM"));
   }
   if (window.YT?.Player) {
     return Promise.resolve();
@@ -98,15 +98,15 @@ function loadYouTubeIframeApi(): Promise<void> {
     };
 
     const existing = document.querySelector<HTMLScriptElement>(
-      `script[src="${YOUTUBE_API_SRC}"]`
+      `script[src="${YOUTUBE_API_SRC}"]`,
     );
     if (!existing) {
-      const script = document.createElement('script');
+      const script = document.createElement("script");
       script.src = YOUTUBE_API_SRC;
       script.async = true;
       script.onerror = () => {
         ytApiPromise = null;
-        reject(new Error('Failed to load YouTube IFrame API'));
+        reject(new Error("Failed to load YouTube IFrame API"));
       };
       document.body.appendChild(script);
     }
@@ -116,7 +116,7 @@ function loadYouTubeIframeApi(): Promise<void> {
 }
 
 function resolveTrackUrl(src: string): string {
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return src;
   }
   try {
@@ -158,7 +158,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const hasAttemptedReadyAutoplayRef = useRef(false);
 
   const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(
-    AUDIO_TRACKS[0] ?? null
+    AUDIO_TRACKS[0] ?? null,
   );
   const [isPlayerReady, setIsPlayerReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -189,11 +189,17 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
 
   // Single 50-second segment loop (63s -> 113s -> 63s) for YouTube IFrame Player
   useEffect(() => {
-    if (!isPlaying || currentTrack?.src || !currentTrack?.youtubeVideoId || !currentTrack.endAtSeconds) {
+    if (
+      !isPlaying ||
+      currentTrack?.src ||
+      !currentTrack?.youtubeVideoId ||
+      !currentTrack.endAtSeconds
+    ) {
       return undefined;
     }
     const endAt = currentTrack.endAtSeconds;
-    const loopAt = currentTrack.loopFromSeconds ?? currentTrack.startAtSeconds ?? 63;
+    const loopAt =
+      currentTrack.loopFromSeconds ?? currentTrack.startAtSeconds ?? 63;
     let lastSeekAt = 0;
 
     const timer = window.setInterval(() => {
@@ -218,7 +224,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       const playerWithState = ytPlayerRef.current as YTPlayer & {
         getPlayerState?: () => number;
       };
-      if (typeof playerWithState.getPlayerState === 'function') {
+      if (typeof playerWithState.getPlayerState === "function") {
         return playerWithState.getPlayerState() === 1;
       }
     }
@@ -242,12 +248,13 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       }
       let step = 0;
       const steps = 10;
-      const startPercent = targetPercent === 0 ? Math.round(volumeRef.current * 100) : 0;
+      const startPercent =
+        targetPercent === 0 ? Math.round(volumeRef.current * 100) : 0;
 
       fadeIntervalRef.current = window.setInterval(() => {
         step += 1;
         const next = Math.round(
-          startPercent + (targetPercent - startPercent) * (step / steps)
+          startPercent + (targetPercent - startPercent) * (step / steps),
         );
         player.setVolume(Math.min(100, Math.max(0, next)));
         if (step >= steps) {
@@ -256,7 +263,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         }
       }, 45);
     },
-    [clearFadeTimer]
+    [clearFadeTimer],
   );
 
   const fadeHtmlAudio = useCallback(
@@ -270,7 +277,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         step += 1;
         audio.volume = Math.min(
           1,
-          Math.max(0, startVol + (targetVol - startVol) * (step / steps))
+          Math.max(0, startVol + (targetVol - startVol) * (step / steps)),
         );
         if (step >= steps) {
           clearFadeTimer();
@@ -278,22 +285,22 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         }
       }, 45);
     },
-    [clearFadeTimer]
+    [clearFadeTimer],
   );
 
   const getOrCreateAudio = useCallback((): HTMLAudioElement | null => {
-    if (typeof window === 'undefined' || typeof Audio === 'undefined') {
+    if (typeof window === "undefined" || typeof Audio === "undefined") {
       return null;
     }
 
     if (!audioRef.current) {
       const audio = new Audio();
       audio.loop = false;
-      audio.preload = 'auto';
+      audio.preload = "auto";
       audio.volume = volumeRef.current;
       audio.muted = isMutedRef.current;
-      audio.setAttribute('playsinline', '');
-      audio.setAttribute('webkit-playsinline', '');
+      audio.setAttribute("playsinline", "");
+      audio.setAttribute("webkit-playsinline", "");
 
       const handlePlay = () => {
         isAttemptingPlayRef.current = false;
@@ -301,7 +308,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         setIsPlaying(true);
       };
       const handlePause = () => {
-        console.info('[AudioDebug] HTMLAudio paused', {
+        console.info("[AudioDebug] HTMLAudio paused", {
           videoActive: videoActiveRef.current,
           intendedToPlay: intendedToPlayRef.current,
           manuallyPaused: manuallyPausedRef.current,
@@ -339,20 +346,22 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         setIsPlayerReady(true);
       };
 
-      audio.addEventListener('play', handlePlay);
-      audio.addEventListener('pause', handlePause);
-      audio.addEventListener('timeupdate', handleTimeUpdate);
-      audio.addEventListener('ended', handleEnded);
-      audio.addEventListener('error', handleError);
-      audio.addEventListener('canplay', handleCanPlay);
+      audio.addEventListener("play", handlePlay);
+      audio.addEventListener("pause", handlePause);
+      audio.addEventListener("timeupdate", handleTimeUpdate);
+      audio.addEventListener("ended", handleEnded);
+      audio.addEventListener("error", handleError);
+      audio.addEventListener("canplay", handleCanPlay);
 
-      (audio as HTMLAudioElement & { _cleanupListeners?: () => void })._cleanupListeners = () => {
-        audio.removeEventListener('play', handlePlay);
-        audio.removeEventListener('pause', handlePause);
-        audio.removeEventListener('timeupdate', handleTimeUpdate);
-        audio.removeEventListener('ended', handleEnded);
-        audio.removeEventListener('error', handleError);
-        audio.removeEventListener('canplay', handleCanPlay);
+      (
+        audio as HTMLAudioElement & { _cleanupListeners?: () => void }
+      )._cleanupListeners = () => {
+        audio.removeEventListener("play", handlePlay);
+        audio.removeEventListener("pause", handlePause);
+        audio.removeEventListener("timeupdate", handleTimeUpdate);
+        audio.removeEventListener("ended", handleEnded);
+        audio.removeEventListener("error", handleError);
+        audio.removeEventListener("canplay", handleCanPlay);
       };
 
       audioRef.current = audio;
@@ -364,7 +373,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   // Pre-initialize direct HTMLAudioElement or YouTube IFrame Player on mount
   // so user-gesture handlers can invoke playback synchronously without async delay.
   useEffect(() => {
-    if (typeof window === 'undefined' || !currentTrack) {
+    if (typeof window === "undefined" || !currentTrack) {
       return undefined;
     }
 
@@ -380,7 +389,11 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       return undefined;
     }
 
-    if (!currentTrack.youtubeVideoId || ytPlayerRef.current || !ytContainerRef.current) {
+    if (
+      !currentTrack.youtubeVideoId ||
+      ytPlayerRef.current ||
+      !ytContainerRef.current
+    ) {
       return undefined;
     }
 
@@ -390,14 +403,19 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
 
     void loadYouTubeIframeApi()
       .then(() => {
-        if (cancelled || !window.YT?.Player || !ytContainerRef.current || ytPlayerRef.current) {
+        if (
+          cancelled ||
+          !window.YT?.Player ||
+          !ytContainerRef.current ||
+          ytPlayerRef.current
+        ) {
           return;
         }
         ytPlayerRef.current = new window.YT.Player(ytContainerRef.current, {
           height: 1,
           width: 1,
           videoId,
-  playerVars: {
+          playerVars: {
             autoplay: 0,
             controls: 0,
             disablekb: 1,
@@ -411,7 +429,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           },
           events: {
             onReady: (e) => {
-              console.info('[AudioDebug] YouTube player ready', {
+              console.info("[AudioDebug] YouTube player ready", {
                 origin: window.location.origin,
                 pendingPlay: pendingYTPlayRef.current,
               });
@@ -419,7 +437,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
               setIsPlayerReady(true);
               const iframe = e.target.getIframe?.();
               if (iframe) {
-                iframe.setAttribute('allow', 'autoplay; encrypted-media');
+                iframe.setAttribute("allow", "autoplay; encrypted-media");
               }
               e.target.setVolume(Math.round(volumeRef.current * 100));
               if (isMutedRef.current) {
@@ -427,25 +445,31 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
               } else {
                 e.target.unMute();
               }
-              if (pendingYTPlayRef.current && !videoActiveRef.current && !manuallyPausedRef.current) {
+              if (
+                pendingYTPlayRef.current &&
+                !videoActiveRef.current &&
+                !manuallyPausedRef.current
+              ) {
                 pendingYTPlayRef.current = false;
                 if (!hasStartedFromOffsetRef.current) {
                   hasStartedFromOffsetRef.current = true;
                   e.target.seekTo(startAt, true);
                 }
-                console.info('[AudioDebug] Autoplay attempted (onReady pending)');
+                console.info(
+                  "[AudioDebug] Autoplay attempted (onReady pending)",
+                );
                 e.target.playVideo();
               }
             },
             onStateChange: (e) => {
               const state = e.data;
-              console.info('[AudioDebug] YouTube onStateChange', { state });
+              console.info("[AudioDebug] YouTube onStateChange", { state });
               if (state === 1) {
                 isAttemptingPlayRef.current = false;
                 wasPlayingBeforeVideoRef.current = false;
                 setIsPlaying(true);
               } else if (state === 2) {
-                console.info('[AudioDebug] YouTube paused (state=2)', {
+                console.info("[AudioDebug] YouTube paused (state=2)", {
                   videoActive: videoActiveRef.current,
                   intendedToPlay: intendedToPlayRef.current,
                   manuallyPaused: manuallyPausedRef.current,
@@ -462,27 +486,27 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
               }
             },
             onAutoplayBlocked: (e) => {
-              console.warn('[AudioDebug] YouTube onAutoplayBlocked', e);
+              console.warn("[AudioDebug] YouTube onAutoplayBlocked", e);
               isAttemptingPlayRef.current = false;
               pendingYTPlayRef.current = false;
               setIsPlaying(false);
             },
             onError: (e?: unknown) => {
-              console.error('[AudioDebug] YouTube onError', e);
+              console.error("[AudioDebug] YouTube onError", e);
               isAttemptingPlayRef.current = false;
               setIsPlaying(false);
               setHasError(true);
             },
           },
         });
-        const createdIframe = ytContainerRef.current?.querySelector('iframe');
+        const createdIframe = ytContainerRef.current?.querySelector("iframe");
         if (createdIframe) {
-          createdIframe.setAttribute('allow', 'autoplay; encrypted-media');
+          createdIframe.setAttribute("allow", "autoplay; encrypted-media");
         }
-        console.info('[AudioDebug] YouTube player initialized', {
+        console.info("[AudioDebug] YouTube player initialized", {
           videoId,
           origin: window.location.origin,
-          hasIframeAllow: Boolean(createdIframe?.getAttribute('allow')),
+          hasIframeAllow: Boolean(createdIframe?.getAttribute("allow")),
         });
       })
       .catch(() => {
@@ -510,12 +534,11 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     return () => {
       clearFadeTimer();
       const audio = audioRef.current as
-        | (HTMLAudioElement & { _cleanupListeners?: () => void })
-        | null;
+        (HTMLAudioElement & { _cleanupListeners?: () => void }) | null;
       if (audio) {
         audio.pause();
         audio._cleanupListeners?.();
-        audio.src = '';
+        audio.src = "";
         audioRef.current = null;
       }
       if (ytPlayerRef.current) {
@@ -530,7 +553,12 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const startPlaybackSync = useCallback(
     async (fromOffsetIfFresh: boolean) => {
       const track = currentTrackRef.current;
-      if (!track || hasError || videoActiveRef.current || isAttemptingPlayRef.current) {
+      if (
+        !track ||
+        hasError ||
+        videoActiveRef.current ||
+        isAttemptingPlayRef.current
+      ) {
         return;
       }
       clearFadeTimer();
@@ -561,7 +589,9 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           if (audio.readyState >= 1) {
             seekToStart();
           } else {
-            audio.addEventListener('loadedmetadata', seekToStart, { once: true });
+            audio.addEventListener("loadedmetadata", seekToStart, {
+              once: true,
+            });
           }
         }
 
@@ -597,34 +627,36 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
           player.unMute();
         }
         player.setVolume(Math.round(volumeRef.current * 100));
-        console.info('[AudioDebug] Autoplay/play attempted (YouTube playVideo)');
+        console.info(
+          "[AudioDebug] Autoplay/play attempted (YouTube playVideo)",
+        );
         player.playVideo();
         isAttemptingPlayRef.current = false;
       }
     },
-    [clearFadeTimer, getOrCreateAudio, hasError]
+    [clearFadeTimer, getOrCreateAudio, hasError],
   );
 
   const attachGestureListeners = useCallback(() => {
-    if (typeof window === 'undefined' || activationCleanupRef.current) {
+    if (typeof window === "undefined" || activationCleanupRef.current) {
       return;
     }
 
     const events: Array<keyof WindowEventMap> = [
-      'click',
-      'touchend',
-      'pointerup',
-      'keydown',
-      'scroll',
-      'mousemove',
-      'wheel',
+      "click",
+      "touchend",
+      "pointerup",
+      "keydown",
+      "scroll",
+      "mousemove",
+      "wheel",
     ];
 
     let loggedFirstGesture = false;
     const handleGesture = (event: Event) => {
       if (!loggedFirstGesture) {
         loggedFirstGesture = true;
-        console.info('[AudioDebug] User interaction trigger', {
+        console.info("[AudioDebug] User interaction trigger", {
           type: event.type,
           ytReady: ytReadyRef.current,
           isPlaying: isPlayingRef.current,
@@ -645,20 +677,27 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
 
     const cleanup = () => {
       events.forEach((evt) =>
-        window.removeEventListener(evt, handleGesture, { capture: true })
+        window.removeEventListener(evt, handleGesture, { capture: true }),
       );
     };
 
     activationCleanupRef.current = cleanup;
     events.forEach((evt) =>
-      window.addEventListener(evt, handleGesture, { capture: true, passive: true })
+      window.addEventListener(evt, handleGesture, {
+        capture: true,
+        passive: true,
+      }),
     );
   }, [isPlayerActuallyPlaying, startPlaybackSync]);
 
   const startCelebrationMusic = useCallback(async () => {
     setHasUserInteracted(true);
     intendedToPlayRef.current = true;
-    if (isPlayerActuallyPlaying() || manuallyPausedRef.current || videoActiveRef.current) {
+    if (
+      isPlayerActuallyPlaying() ||
+      manuallyPausedRef.current ||
+      videoActiveRef.current
+    ) {
       return;
     }
     await startPlaybackSync(!hasStartedFromOffsetRef.current);
@@ -668,7 +707,10 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     pendingYTPlayRef.current = false;
     isAttemptingPlayRef.current = false;
 
-    if (!currentTrackRef.current?.src && currentTrackRef.current?.youtubeVideoId) {
+    if (
+      !currentTrackRef.current?.src &&
+      currentTrackRef.current?.youtubeVideoId
+    ) {
       if (ytPlayerRef.current && ytReadyRef.current) {
         fadeYTVolume(0, () => {
           ytPlayerRef.current?.pauseVideo();
@@ -693,7 +735,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   }, [fadeHtmlAudio, fadeYTVolume]);
 
   const pauseForVideo = useCallback(() => {
-    console.info('[AudioDebug] pauseForVideo called', {
+    console.info("[AudioDebug] pauseForVideo called", {
       actuallyPlaying: isPlayerActuallyPlaying(),
       intendedToPlay: intendedToPlayRef.current,
       manuallyPaused: manuallyPausedRef.current,
@@ -718,7 +760,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     const shouldResume =
       (wasPlayingBeforeVideoRef.current || intendedToPlayRef.current) &&
       !manuallyPausedRef.current;
-    console.info('[AudioDebug] resumeAfterVideo called', {
+    console.info("[AudioDebug] resumeAfterVideo called", {
       videoActive: videoActiveRef.current,
       wasPlayingBeforeVideo: wasPlayingBeforeVideoRef.current,
       intendedToPlay: intendedToPlayRef.current,
@@ -748,7 +790,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       return;
     }
     const actuallyPlaying = isPlayerActuallyPlaying();
-    console.info('[AudioDebug] verifyPlaybackAfterTransition', {
+    console.info("[AudioDebug] verifyPlaybackAfterTransition", {
       actuallyPlaying,
       wasPlayingBeforeVideo: wasPlayingBeforeVideoRef.current,
       intendedToPlay: intendedToPlayRef.current,
@@ -760,7 +802,12 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     } else {
       wasPlayingBeforeVideoRef.current = false;
     }
-  }, [attachGestureListeners, clearFadeTimer, isPlayerActuallyPlaying, startPlaybackSync]);
+  }, [
+    attachGestureListeners,
+    clearFadeTimer,
+    isPlayerActuallyPlaying,
+    startPlaybackSync,
+  ]);
 
   const togglePlay = useCallback(async () => {
     setHasUserInteracted(true);
@@ -798,7 +845,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   // Attempt autoplay on initial page load, then fall back to earliest valid user gesture
   // and remove listeners ONLY after playback is actually confirmed.
   useEffect(() => {
-    if (typeof window === 'undefined' || !currentTrack) {
+    if (typeof window === "undefined" || !currentTrack) {
       return undefined;
     }
 
@@ -835,7 +882,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     hasStartedFromOffsetRef.current = false;
     if (audioRef.current) {
       audioRef.current.pause();
-      audioRef.current.src = track.src ? resolveTrackUrl(track.src) : '';
+      audioRef.current.src = track.src ? resolveTrackUrl(track.src) : "";
     }
     if (ytPlayerRef.current && ytReadyRef.current) {
       ytPlayerRef.current.pauseVideo();
@@ -843,7 +890,9 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     setIsPlaying(false);
   }, []);
 
-  const isAvailable = Boolean((currentTrack?.src || currentTrack?.youtubeVideoId) && !hasError);
+  const isAvailable = Boolean(
+    (currentTrack?.src || currentTrack?.youtubeVideoId) && !hasError,
+  );
 
   const value = useMemo<AudioContextValue>(
     () => ({
@@ -881,7 +930,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       setMuted,
       setVolume,
       selectTrack,
-    ]
+    ],
   );
 
   return (
@@ -891,14 +940,14 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       <div
         aria-hidden="true"
         style={{
-          position: 'fixed',
+          position: "fixed",
           bottom: 0,
           right: 0,
           width: 1,
           height: 1,
           opacity: 0,
-          pointerEvents: 'none',
-          overflow: 'hidden',
+          pointerEvents: "none",
+          overflow: "hidden",
         }}
       >
         <div ref={ytContainerRef} />
@@ -910,7 +959,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
 export function useAudio(): AudioContextValue {
   const context = useContext(AudioContext);
   if (!context) {
-    throw new Error('useAudio must be used within an AudioProvider');
+    throw new Error("useAudio must be used within an AudioProvider");
   }
   return context;
 }

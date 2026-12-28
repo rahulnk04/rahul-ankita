@@ -43,13 +43,18 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
   onReplayOpening,
 }) => {
   const { scrollToTarget } = useScrollController();
-  const [activeSection, setActiveSection] = useState<string>(`#${SECTION_IDS.couple}`);
+  const [activeSection, setActiveSection] = useState<string>(
+    `#${SECTION_IDS.couple}`,
+  );
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.style.setProperty("--page-background", "#141D17");
     return () => {
-      document.documentElement.style.setProperty("--page-background", "#F8F5EF");
+      document.documentElement.style.setProperty(
+        "--page-background",
+        "#F8F5EF",
+      );
     };
   }, []);
 
@@ -64,11 +69,31 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
   };
 
   const mobileTabs = [
-    { label: "Couple", path: `#${SECTION_IDS.couple}`, icon: <Heart size={20} /> },
-    { label: "Story", path: `#${SECTION_IDS.ourStory}`, icon: <CalendarHeart size={20} /> },
-    { label: "Venues", path: `#${SECTION_IDS.venues}`, icon: <MapPin size={20} /> },
-    { label: "Families", path: `#${SECTION_IDS.families}`, icon: <Users size={20} /> },
-    { label: "Gallery", path: `#${SECTION_IDS.gallery}`, icon: <ImageIcon size={20} /> },
+    {
+      label: "Couple",
+      path: `#${SECTION_IDS.couple}`,
+      icon: <Heart size={20} />,
+    },
+    {
+      label: "Story",
+      path: `#${SECTION_IDS.ourStory}`,
+      icon: <CalendarHeart size={20} />,
+    },
+    {
+      label: "Venues",
+      path: `#${SECTION_IDS.venues}`,
+      icon: <MapPin size={20} />,
+    },
+    {
+      label: "Families",
+      path: `#${SECTION_IDS.families}`,
+      icon: <Users size={20} />,
+    },
+    {
+      label: "Gallery",
+      path: `#${SECTION_IDS.gallery}`,
+      icon: <ImageIcon size={20} />,
+    },
   ];
 
   return (
@@ -193,8 +218,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({
           overflow: "visible",
           justifyContent: "space-between",
           alignItems: "center",
-          transition:
-            "background-color 260ms ease, border-color 260ms ease",
+          transition: "background-color 260ms ease, border-color 260ms ease",
         }}
       >
         {mobileTabs.slice(0, 3).map((tab) => {

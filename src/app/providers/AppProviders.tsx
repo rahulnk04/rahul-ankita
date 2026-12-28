@@ -1,8 +1,8 @@
-import React from 'react';
-import { CssBaseline, ThemeProvider } from '@mui/material';
-import { MotionProvider } from '../../experience/animation/MotionProvider';
-import { AudioProvider } from '../../experience/audio/AudioProvider';
-import weddingTheme from '../../theme';
+import React from "react";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import { MotionProvider } from "../../experience/animation/MotionProvider";
+import { AudioProvider } from "../../experience/audio/AudioProvider";
+import weddingTheme from "../../theme";
 
 export interface AppProvidersProps {
   children: React.ReactNode;

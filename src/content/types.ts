@@ -1,6 +1,6 @@
-export type FamilySide = 'groom' | 'bride';
+export type FamilySide = "groom" | "bride";
 
-export type EventStatus = 'completed' | 'upcoming';
+export type EventStatus = "completed" | "upcoming";
 
 export interface Coordinates {
   lat: number;
@@ -27,7 +27,7 @@ export interface Venue {
 export interface WeddingEvent {
   id: string;
   title: string;
-  side: FamilySide | 'shared';
+  side: FamilySide | "shared";
   dateISO: string;
   displayDate: string;
   displayTime: string;
@@ -59,7 +59,7 @@ export interface FamilyMember {
   id: string;
   name: string;
   relationship: string;
-  status?: 'late' | 'living';
+  status?: "late" | "living";
   photoUrl?: string;
 }
 
@@ -104,12 +104,12 @@ export interface InvitationJourney {
   hostLine: string;
   featuredEventId: string;
   sharedEventIds: string[];
-  accentTone: 'ivory-gold' | 'champagne-gold';
+  accentTone: "ivory-gold" | "champagne-gold";
 }
 
 export interface GalleryItem {
   id: string;
-  category: 'pre-wedding' | 'engagement' | 'family';
+  category: "pre-wedding" | "engagement" | "family";
   title: string;
   thumbnailUrl?: string;
   fullUrl?: string;
@@ -119,7 +119,7 @@ export interface GalleryItem {
 
 export interface FilmItem {
   id: string;
-  category: 'film' | 'reel' | 'highlight';
+  category: "film" | "reel" | "highlight";
   title: string;
   posterUrl?: string;
   videoUrl?: string;
@@ -140,8 +140,8 @@ export interface AudioTrack {
 
 export interface SocialMediaItem {
   id: string;
-  platform: 'instagram';
-  kind: 'reel' | 'post' | 'carousel';
+  platform: "instagram";
+  kind: "reel" | "post" | "carousel";
   url: string;
   title: string;
   featuredInOpening?: boolean;
@@ -151,5 +151,5 @@ export interface SocialMediaItem {
 export interface NavigationItem {
   label: string;
   path: string;
-  group: 'primary' | 'invitation' | 'family' | 'utility';
+  group: "primary" | "invitation" | "family" | "utility";
 }

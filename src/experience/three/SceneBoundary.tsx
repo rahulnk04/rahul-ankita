@@ -1,6 +1,6 @@
-import React, { Component, Suspense } from 'react';
-import { useDeviceCapabilities } from '../../hooks/useDeviceCapabilities';
-import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import React, { Component, Suspense } from "react";
+import { useDeviceCapabilities } from "../../hooks/useDeviceCapabilities";
+import { useReducedMotionPreference } from "../../hooks/useReducedMotionPreference";
 
 interface ErrorBoundaryState {
   hasError: boolean;

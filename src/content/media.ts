@@ -82,13 +82,19 @@ export const SOCIAL_MEDIA_ITEMS: SocialMediaItem[] = [
 ];
 
 export const HERO_MEDIA = {
-  backdropUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-odisha-hero.webp",
-  portraitUrl: "/images/rahul-ranjan-nayak-ankita-behera-forest-walk-portrait.webp",
-  closingBackdropUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
-  celebrationsBackdropUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
-  storyPrimaryUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-pre-wedding-story.webp",
+  backdropUrl:
+    "/images/couple/rahul-ranjan-nayak-ankita-behera-odisha-hero.webp",
+  portraitUrl:
+    "/images/rahul-ranjan-nayak-ankita-behera-forest-walk-portrait.webp",
+  closingBackdropUrl:
+    "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
+  celebrationsBackdropUrl:
+    "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
+  storyPrimaryUrl:
+    "/images/couple/rahul-ranjan-nayak-ankita-behera-pre-wedding-story.webp",
   storySecondaryUrl: "/images/couple/rahul-ankita-two-hearts-editorial.webp",
-  familiesAccentUrl: "/images/couple/rahul-ankita-family-love-jajpur-portrait.webp",
+  familiesAccentUrl:
+    "/images/couple/rahul-ankita-family-love-jajpur-portrait.webp",
 } as const;
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -96,16 +102,21 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "pre-wedding-1",
     category: "pre-wedding",
     title: "Sunlit Forest Path",
-    thumbnailUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
-    fullUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
-    alt: formatCoupleImageAlt("Rahul and Ankita holding hands on a sunlit forest path"),
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul and Ankita holding hands on a sunlit forest path",
+    ),
     isPending: false,
   },
   {
     id: "pre-wedding-2",
     category: "pre-wedding",
     title: "By the Waterfall",
-    thumbnailUrl: "/images/couple/rahul-ankita-engagement-milestone-portrait.webp",
+    thumbnailUrl:
+      "/images/couple/rahul-ankita-engagement-milestone-portrait.webp",
     fullUrl: "/images/couple/rahul-ankita-engagement-milestone-portrait.webp",
     alt: formatCoupleImageAlt("Rahul and Ankita together beside a waterfall"),
     isPending: false,
@@ -114,17 +125,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "pre-wedding-3",
     category: "pre-wedding",
     title: "Paper Planes & Promises",
-    thumbnailUrl: "/images/couple/ankita-pooja-rahul-lucky-haldi-celebration.webp",
+    thumbnailUrl:
+      "/images/couple/ankita-pooja-rahul-lucky-haldi-celebration.webp",
     fullUrl: "/images/couple/ankita-pooja-rahul-lucky-haldi-celebration.webp",
-    alt: formatCoupleImageAlt("Rahul and Ankita with paper airplanes on a tree-lined road"),
+    alt: formatCoupleImageAlt(
+      "Rahul and Ankita with paper airplanes on a tree-lined road",
+    ),
     isPending: false,
   },
   {
     id: "pre-wedding-4",
     category: "pre-wedding",
     title: "Magical Souls",
-    thumbnailUrl: "/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp",
-    fullUrl: "/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp",
+    thumbnailUrl:
+      "/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp",
+    fullUrl:
+      "/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp",
     alt: formatCoupleImageAlt("Rahul and Ankita waterfall editorial spread"),
     isPending: false,
   },
@@ -134,15 +150,19 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Timeless Moments",
     thumbnailUrl: "/images/couple/rahul-ankita-odisha-waterfall-romance.webp",
     fullUrl: "/images/couple/rahul-ankita-odisha-waterfall-romance.webp",
-    alt: formatCoupleImageAlt("Rahul and Ankita monochrome and color waterfall diptych"),
+    alt: formatCoupleImageAlt(
+      "Rahul and Ankita monochrome and color waterfall diptych",
+    ),
     isPending: false,
   },
   {
     id: "pre-wedding-6",
     category: "pre-wedding",
     title: "Always Choose You",
-    thumbnailUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
-    fullUrl: "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp",
     alt: formatCoupleImageAlt("Rahul and Ankita looking toward the waterfall"),
     isPending: false,
   },

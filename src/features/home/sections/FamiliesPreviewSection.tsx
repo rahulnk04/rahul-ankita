@@ -1,22 +1,16 @@
-import React from 'react';
-import {
-  Box,
-  Container,
-  Grid,
-  Stack,
-  Typography,
-} from '@mui/material';
+import React from "react";
+import { Box, Container, Grid, Stack, Typography } from "@mui/material";
 import {
   BRIDE_FAMILY,
   GROOM_FAMILY,
   SECTION_IDS,
   type FamilyDirectory,
   type FamilyMember,
-} from '../../../content';
-import { BotanicalDivider } from '../components/BotanicalDivider';
-import { EditorialReveal } from '../components/EditorialReveal';
-import { FamilyMemberCard } from '../components/FamilyMemberCard';
-import { SectionBackdrop } from '../components/SectionBackdrop';
+} from "../../../content";
+import { BotanicalDivider } from "../components/BotanicalDivider";
+import { EditorialReveal } from "../components/EditorialReveal";
+import { FamilyMemberCard } from "../components/FamilyMemberCard";
+import { SectionBackdrop } from "../components/SectionBackdrop";
 
 interface MemberGroupProps {
   title: string;
@@ -27,7 +21,7 @@ interface MemberGroupProps {
     relationship: string;
     photoUrl?: string;
     notes?: string;
-    status?: 'late' | 'living';
+    status?: "late" | "living";
   }>;
   prominent?: boolean;
   compact?: boolean;
@@ -47,40 +41,52 @@ const MemberPortraitGroup: React.FC<MemberGroupProps> = ({
   if (members.length === 0) return null;
 
   return (
-    <Stack spacing={3} sx={{ alignItems: 'center' }}>
+    <Stack spacing={3} sx={{ alignItems: "center" }}>
       <Stack
         spacing={0.5}
-        sx={{ textAlign: 'center', alignItems: 'center', textShadow: '0 2px 10px rgba(0, 0, 0, 0.55)' }}
+        sx={{
+          textAlign: "center",
+          alignItems: "center",
+          textShadow: "0 2px 10px rgba(0, 0, 0, 0.55)",
+        }}
       >
         <Typography
           variant="overline"
           sx={{
-            color: '#F5E3BC',
-            letterSpacing: '0.2em',
+            color: "#F5E3BC",
+            letterSpacing: "0.2em",
             fontWeight: 700,
           }}
         >
           {title}
         </Typography>
         {subtitle ? (
-          <Typography variant="body2" sx={{ maxWidth: 480, color: 'rgba(255, 248, 237, 0.88)' }}>
+          <Typography
+            variant="body2"
+            sx={{ maxWidth: 480, color: "rgba(255, 248, 237, 0.88)" }}
+          >
             {subtitle}
           </Typography>
         ) : null}
       </Stack>
 
-      <Box sx={{ width: '100%', maxWidth: maxWidth ?? '100%' }}>
+      <Box sx={{ width: "100%", maxWidth: maxWidth ?? "100%" }}>
         <Grid
           container
-          spacing={compact ? { xs: 2, sm: 2.25, md: 2.5 } : { xs: 2.5, sm: 3, md: 3.5 }}
-          sx={{ justifyContent: 'center' }}
+          spacing={
+            compact ? { xs: 2, sm: 2.25, md: 2.5 } : { xs: 2.5, sm: 3, md: 3.5 }
+          }
+          sx={{ justifyContent: "center" }}
         >
           {members.map((member, index) => (
             <Grid
               key={member.id}
               size={{ xs: columns.xs, sm: columns.sm, md: columns.md }}
             >
-              <EditorialReveal delay={Math.min(index * 0.04, 0.24)} yOffset={16}>
+              <EditorialReveal
+                delay={Math.min(index * 0.04, 0.24)}
+                yOffset={16}
+              >
                 <FamilyMemberCard
                   name={member.name}
                   relationship={member.relationship}
@@ -106,7 +112,7 @@ interface FamilySideBlockProps {
   locationLabel: string;
   backdropUrl: string;
   backdropPosition?: string | { xs?: string; sm?: string; md?: string };
-  dividerTone: 'gold' | 'sage';
+  dividerTone: "gold" | "sage";
 }
 
 const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
@@ -115,23 +121,23 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
   heading,
   locationLabel,
   backdropUrl,
-  backdropPosition = '50% 35%',
+  backdropPosition = "50% 35%",
   dividerTone,
 }) => {
-  const topElderIds = new Set(['gf-uncle', 'gf-aunt']);
+  const topElderIds = new Set(["gf-uncle", "gf-aunt"]);
   const parentsAndElders = directory.coreFamily.filter(
     (m) =>
-      m.relationship === 'Father' ||
-      m.relationship === 'Mother' ||
-      (directory.side === 'groom' && topElderIds.has(m.id))
+      m.relationship === "Father" ||
+      m.relationship === "Mother" ||
+      (directory.side === "groom" && topElderIds.has(m.id)),
   );
   const siblings = directory.coreFamily.filter(
-    (m) => m.relationship === 'Brother' || m.relationship === 'Sister'
+    (m) => m.relationship === "Brother" || m.relationship === "Sister",
   );
   const coreUnclesAunts = directory.coreFamily.filter(
     (m) =>
-      (m.relationship === 'Uncle' || m.relationship === 'Aunt') &&
-      !(directory.side === 'groom' && topElderIds.has(m.id))
+      (m.relationship === "Uncle" || m.relationship === "Aunt") &&
+      !(directory.side === "groom" && topElderIds.has(m.id)),
   );
 
   const unclesAndAunts: FamilyMember[] = [
@@ -152,12 +158,12 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
       component="section"
       aria-label={heading}
       sx={{
-        position: 'relative',
-        overflow: 'hidden',
+        position: "relative",
+        overflow: "hidden",
         py: { xs: 8, md: 12 },
-        bgcolor: '#141D17',
-        borderBottom: '1px solid',
-        borderColor: 'divider',
+        bgcolor: "#141D17",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
       <SectionBackdrop
@@ -167,24 +173,28 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
         darkScrim
         repeat
       />
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         <EditorialReveal>
           <Stack
             spacing={1}
             sx={{
-              alignItems: 'center',
-              textAlign: 'center',
+              alignItems: "center",
+              textAlign: "center",
               mb: { xs: 5, md: 7 },
-              textShadow: '0 2px 14px rgba(0, 0, 0, 0.55)',
+              textShadow: "0 2px 14px rgba(0, 0, 0, 0.55)",
             }}
           >
             <Typography
               variant="overline"
-              sx={{ color: '#F5E3BC', letterSpacing: '0.22em', fontWeight: 700 }}
+              sx={{
+                color: "#F5E3BC",
+                letterSpacing: "0.22em",
+                fontWeight: 700,
+              }}
             >
               {eyebrow} · {locationLabel}
             </Typography>
-            <Typography variant="h2" component="h2" sx={{ color: '#FFFDF9' }}>
+            <Typography variant="h2" component="h2" sx={{ color: "#FFFDF9" }}>
               {heading}
             </Typography>
             <BotanicalDivider tone={dividerTone} />
@@ -194,7 +204,9 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
         <Stack spacing={{ xs: 6, md: 8 }}>
           {/* 1. Parents (plus Biraja Prasad & Sulagna on Groom's side) */}
           <MemberPortraitGroup
-            title={directory.side === 'groom' ? 'Parents, Uncle & Aunt' : 'Parents'}
+            title={
+              directory.side === "groom" ? "Parents, Uncle & Aunt" : "Parents"
+            }
             members={parentsAndElders}
             prominent
             columns={
@@ -246,20 +258,22 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
               directory.directCousinsWithSpouses.length > 0 ? (
                 <MemberPortraitGroup
                   title="Cousins & Spouses"
-                  members={directory.directCousinsWithSpouses.flatMap((pair) => [
-                    {
-                      id: `${pair.id}-cousin`,
-                      name: pair.cousin,
-                      relationship: 'Cousin',
-                      photoUrl: pair.photoUrl,
-                    },
-                    {
-                      id: `${pair.id}-spouse`,
-                      name: pair.spouse,
-                      relationship: `Spouse of ${pair.cousin}`,
-                      photoUrl: pair.spousePhotoUrl,
-                    },
-                  ])}
+                  members={directory.directCousinsWithSpouses.flatMap(
+                    (pair) => [
+                      {
+                        id: `${pair.id}-cousin`,
+                        name: pair.cousin,
+                        relationship: "Cousin",
+                        photoUrl: pair.photoUrl,
+                      },
+                      {
+                        id: `${pair.id}-spouse`,
+                        name: pair.spouse,
+                        relationship: `Spouse of ${pair.cousin}`,
+                        photoUrl: pair.spousePhotoUrl,
+                      },
+                    ],
+                  )}
                   compact
                   columns={{ xs: 6, sm: 3, md: 2 }}
                 />
@@ -271,7 +285,7 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
                   members={directory.otherCousins.map((name, idx) => ({
                     id: `${directory.side}-cousin-${idx}`,
                     name,
-                    relationship: 'Cousin',
+                    relationship: "Cousin",
                   }))}
                   compact
                   columns={{ xs: 6, sm: 3, md: 2 }}
@@ -295,7 +309,7 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
                   members={directory.otherExtendedFamily.map((name, idx) => ({
                     id: `${directory.side}-extended-${idx}`,
                     name,
-                    relationship: 'Extended Family',
+                    relationship: "Extended Family",
                   }))}
                   compact
                   columns={{ xs: 6, sm: 3, md: 2 }}
@@ -315,13 +329,13 @@ export const FamiliesPreviewSection: React.FC = () => {
       id={SECTION_IDS.families}
       aria-label="Families Album"
       sx={{
-        position: 'relative',
-        overflow: 'hidden',
-        bgcolor: '#141D17',
-        scrollMarginTop: { xs: '64px', md: '72px' },
+        position: "relative",
+        overflow: "hidden",
+        bgcolor: "#141D17",
+        scrollMarginTop: { xs: "64px", md: "72px" },
       }}
     >
-      <Box sx={{ position: 'relative', zIndex: 1 }}>
+      <Box sx={{ position: "relative", zIndex: 1 }}>
         {/* 1. Rahul's Family — Groom's Side */}
         <FamilySideBlock
           directory={GROOM_FAMILY}
@@ -329,7 +343,7 @@ export const FamiliesPreviewSection: React.FC = () => {
           heading="Rahul's Family"
           locationLabel="Bhubaneswar, Odisha"
           backdropUrl="/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp"
-          backdropPosition={{ xs: '50% 50%', md: '50% 45%' }}
+          backdropPosition={{ xs: "50% 50%", md: "50% 45%" }}
           dividerTone="gold"
         />
 
@@ -340,7 +354,7 @@ export const FamiliesPreviewSection: React.FC = () => {
           heading="Ankita's Family"
           locationLabel="Jajpur, Odisha"
           backdropUrl="/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp"
-          backdropPosition={{ xs: '50% 50%', md: '50% 45%' }}
+          backdropPosition={{ xs: "50% 50%", md: "50% 45%" }}
           dividerTone="gold"
         />
       </Box>

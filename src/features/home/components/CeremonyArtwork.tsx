@@ -1,6 +1,6 @@
-import React from 'react';
-import { Box } from '@mui/material';
-import { formatCoupleImageAlt, resolveAssetUrl } from '../../../content';
+import React from "react";
+import { Box } from "@mui/material";
+import { formatCoupleImageAlt, resolveAssetUrl } from "../../../content";
 
 export interface CeremonyArtworkProps {
   eventId: string;
@@ -8,20 +8,20 @@ export interface CeremonyArtworkProps {
 }
 
 const EVENT_ARTWORK_MAP: Record<string, { src: string; alt: string }> = {
-  'groom-haldi-mehendi': {
-    src: '/images/events/groom-haldi.webp',
+  "groom-haldi-mehendi": {
+    src: "/images/events/groom-haldi.webp",
     alt: "Rahul (Lucky) Haldi and Mehendi Ceremony",
   },
-  'bride-haldi-mehendi': {
-    src: '/images/events/bride-haldi-mehendi.webp',
+  "bride-haldi-mehendi": {
+    src: "/images/events/bride-haldi-mehendi.webp",
     alt: "Ankita (Pooja) Haldi and Mehendi Ceremony",
   },
   wedding: {
-    src: '/images/events/wedding-ceremony.webp',
+    src: "/images/events/wedding-ceremony.webp",
     alt: "Wedding Ceremony of Ankita and Rahul",
   },
   reception: {
-    src: '/images/events/reception.webp',
+    src: "/images/events/reception.webp",
     alt: "Wedding Reception of Ankita and Rahul",
   },
 };
@@ -43,15 +43,15 @@ export const CeremonyArtwork: React.FC<CeremonyArtworkProps> = ({
     <Box
       sx={{
         p: 1,
-        bgcolor: 'background.default',
-        border: '1px solid',
-        borderColor: 'divider',
-        boxShadow: '0 18px 44px rgba(41, 37, 31, 0.1)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        maxWidth: { xs: '100%', md: 440 },
-        mx: 'auto',
+        bgcolor: "background.default",
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: "0 18px 44px rgba(41, 37, 31, 0.1)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        maxWidth: { xs: "100%", md: 440 },
+        mx: "auto",
       }}
     >
       <Box
@@ -59,12 +59,14 @@ export const CeremonyArtwork: React.FC<CeremonyArtworkProps> = ({
         loading="lazy"
         decoding="async"
         src={resolveAssetUrl(artwork.src)}
-        alt={formatCoupleImageAlt(subtitle ? `${artwork.alt} — ${subtitle}` : artwork.alt)}
+        alt={formatCoupleImageAlt(
+          subtitle ? `${artwork.alt} — ${subtitle}` : artwork.alt,
+        )}
         sx={{
-          width: '100%',
-          height: 'auto',
-          objectFit: 'contain',
-          display: 'block',
+          width: "100%",
+          height: "auto",
+          objectFit: "contain",
+          display: "block",
         }}
       />
     </Box>

@@ -1,6 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, IconButton, Slider, Stack, Tooltip, Typography } from '@mui/material';
-import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Box,
+  IconButton,
+  Slider,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import {
+  Maximize,
+  Minimize,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 
 export interface LuxuryVideoPlayerProps {
   src: string;
@@ -8,17 +22,20 @@ export interface LuxuryVideoPlayerProps {
 }
 
 function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
-  return `${mins}:${String(secs).padStart(2, '0')}`;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
 /**
  * Custom wedding-themed video player with gold medallion play overlay,
  * frosted dark-emerald control bar, seek slider, mute toggle, and fullscreen.
  */
-export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poster }) => {
+export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
+  src,
+  poster,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -31,8 +48,8 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
     const onFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
-    document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
   const togglePlay = () => {
@@ -54,7 +71,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
 
   const handleSeek = (_: Event, value: number | number[]) => {
     const vid = videoRef.current;
-    if (!vid || typeof value !== 'number') return;
+    if (!vid || typeof value !== "number") return;
     vid.currentTime = value;
     setCurrentTime(value);
   };
@@ -66,8 +83,14 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
       void document.exitFullscreen();
     } else if (el && el.requestFullscreen) {
       void el.requestFullscreen();
-    } else if (vid && (vid as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen) {
-      (vid as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen?.();
+    } else if (
+      vid &&
+      (vid as HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+        .webkitEnterFullscreen
+    ) {
+      (
+        vid as HTMLVideoElement & { webkitEnterFullscreen?: () => void }
+      ).webkitEnterFullscreen?.();
     }
   };
 
@@ -75,25 +98,25 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
     <Box
       ref={containerRef}
       sx={{
-        position: 'relative',
-        width: '100%',
+        position: "relative",
+        width: "100%",
         maxWidth: { xs: 340, sm: 380 },
         p: 1,
-        borderRadius: '16px',
-        background: 'linear-gradient(180deg, #FFFDF9 0%, #F3EBD9 100%)',
-        border: '1px solid rgba(170, 122, 50, 0.55)',
+        borderRadius: "16px",
+        background: "linear-gradient(180deg, #FFFDF9 0%, #F3EBD9 100%)",
+        border: "1px solid rgba(170, 122, 50, 0.55)",
         boxShadow:
-          '0 20px 48px rgba(41, 37, 31, 0.16), inset 0 0 0 4px rgba(255, 253, 249, 0.7), inset 0 0 0 5px rgba(170, 122, 50, 0.25)',
+          "0 20px 48px rgba(41, 37, 31, 0.16), inset 0 0 0 4px rgba(255, 253, 249, 0.7), inset 0 0 0 5px rgba(170, 122, 50, 0.25)",
       }}
     >
       <Box
         sx={{
-          position: 'relative',
-          borderRadius: '11px',
-          overflow: 'hidden',
-          bgcolor: '#162019',
-          border: '1px solid rgba(170, 122, 50, 0.4)',
-          cursor: 'pointer',
+          position: "relative",
+          borderRadius: "11px",
+          overflow: "hidden",
+          bgcolor: "#162019",
+          border: "1px solid rgba(170, 122, 50, 0.4)",
+          cursor: "pointer",
         }}
         onClick={togglePlay}
       >
@@ -114,11 +137,11 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
             setDuration(e.currentTarget.duration || 0)
           }
           sx={{
-            width: '100%',
-            height: 'auto',
-            display: 'block',
-            objectFit: 'cover',
-            bgcolor: '#162019',
+            width: "100%",
+            height: "auto",
+            display: "block",
+            objectFit: "cover",
+            bgcolor: "#162019",
           }}
         />
 
@@ -126,33 +149,33 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
         {!isPlaying ? (
           <Box
             sx={{
-              position: 'absolute',
+              position: "absolute",
               inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
               gap: 1.25,
               background:
-                'radial-gradient(circle at 50% 50%, rgba(20, 29, 23, 0.25) 0%, rgba(20, 29, 23, 0.58) 100%)',
-              transition: 'opacity 250ms ease',
+                "radial-gradient(circle at 50% 50%, rgba(20, 29, 23, 0.25) 0%, rgba(20, 29, 23, 0.58) 100%)",
+              transition: "opacity 250ms ease",
             }}
           >
             <Box
               sx={{
                 width: 72,
                 height: 72,
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                bgcolor: 'rgba(248, 245, 239, 0.92)',
-                color: '#8E6222',
-                border: '2px solid #AA7A32',
+                borderRadius: "50%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                bgcolor: "rgba(248, 245, 239, 0.92)",
+                color: "#8E6222",
+                border: "2px solid #AA7A32",
                 boxShadow:
-                  '0 0 0 6px rgba(232, 217, 188, 0.35), 0 12px 30px rgba(0, 0, 0, 0.35)',
-                transition: 'transform 220ms ease',
-                '&:hover': { transform: 'scale(1.06)' },
+                  "0 0 0 6px rgba(232, 217, 188, 0.35), 0 12px 30px rgba(0, 0, 0, 0.35)",
+                transition: "transform 220ms ease",
+                "&:hover": { transform: "scale(1.06)" },
               }}
             >
               <Play size={28} fill="#8E6222" style={{ marginLeft: 3 }} />
@@ -160,11 +183,11 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
             <Typography
               sx={{
                 fontFamily: '"Cormorant Garamond", Georgia, serif',
-                fontStyle: 'italic',
-                fontSize: '1.05rem',
-                color: '#FFF8ED',
-                letterSpacing: '0.04em',
-                textShadow: '0 2px 10px rgba(0, 0, 0, 0.65)',
+                fontStyle: "italic",
+                fontSize: "1.05rem",
+                color: "#FFF8ED",
+                letterSpacing: "0.04em",
+                textShadow: "0 2px 10px rgba(0, 0, 0, 0.65)",
               }}
             >
               Tap to play invitation film
@@ -176,50 +199,56 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
         <Box
           onClick={(e) => e.stopPropagation()}
           sx={{
-            position: 'absolute',
+            position: "absolute",
             left: 8,
             right: 8,
             bottom: 8,
-            boxSizing: 'border-box',
+            boxSizing: "border-box",
             px: 0.9,
             py: 0.65,
-            borderRadius: '999px',
+            borderRadius: "999px",
             background:
-              'linear-gradient(135deg, rgba(24, 33, 27, 0.92) 0%, rgba(16, 22, 18, 0.95) 100%)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            border: '1px solid rgba(210, 166, 90, 0.55)',
+              "linear-gradient(135deg, rgba(24, 33, 27, 0.92) 0%, rgba(16, 22, 18, 0.95) 100%)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            border: "1px solid rgba(210, 166, 90, 0.55)",
             boxShadow:
-              '0 8px 24px rgba(10, 14, 11, 0.5), inset 0 1px 0 rgba(255, 248, 232, 0.14)',
-            display: 'flex',
-            alignItems: 'center',
+              "0 8px 24px rgba(10, 14, 11, 0.5), inset 0 1px 0 rgba(255, 248, 232, 0.14)",
+            display: "flex",
+            alignItems: "center",
             gap: 0.75,
-            overflow: 'hidden',
+            overflow: "hidden",
           }}
         >
-          <Tooltip title={isPlaying ? 'Pause' : 'Play'} arrow>
+          <Tooltip title={isPlaying ? "Pause" : "Play"} arrow>
             <IconButton
               size="small"
-              aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              aria-label={isPlaying ? "Pause video" : "Play video"}
               onClick={togglePlay}
               sx={{
                 width: 30,
                 height: 30,
                 flexShrink: 0,
-                background: 'linear-gradient(135deg, #F5E3BC 0%, #D2A65A 100%)',
-                color: '#162019',
-                boxShadow: '0 2px 8px rgba(210, 166, 90, 0.4)',
-                transition: 'transform 160ms ease, filter 160ms ease',
-                '&:hover': {
-                  background: 'linear-gradient(135deg, #FFF0CE 0%, #DEB368 100%)',
-                  transform: 'scale(1.06)',
+                background: "linear-gradient(135deg, #F5E3BC 0%, #D2A65A 100%)",
+                color: "#162019",
+                boxShadow: "0 2px 8px rgba(210, 166, 90, 0.4)",
+                transition: "transform 160ms ease, filter 160ms ease",
+                "&:hover": {
+                  background:
+                    "linear-gradient(135deg, #FFF0CE 0%, #DEB368 100%)",
+                  transform: "scale(1.06)",
                 },
               }}
             >
               {isPlaying ? (
                 <Pause size={14} strokeWidth={2.5} />
               ) : (
-                <Play size={14} fill="#162019" strokeWidth={2.2} style={{ marginLeft: 1.5 }} />
+                <Play
+                  size={14}
+                  fill="#162019"
+                  strokeWidth={2.2}
+                  style={{ marginLeft: 1.5 }}
+                />
               )}
             </IconButton>
           </Tooltip>
@@ -227,13 +256,13 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
           <Typography
             variant="caption"
             sx={{
-              color: '#F5E3BC',
-              fontSize: '0.68rem',
+              color: "#F5E3BC",
+              fontSize: "0.68rem",
               fontWeight: 600,
-              fontVariantNumeric: 'tabular-nums',
+              fontVariantNumeric: "tabular-nums",
               minWidth: 28,
               flexShrink: 0,
-              letterSpacing: '0.02em',
+              letterSpacing: "0.02em",
             }}
           >
             {formatTime(currentTime)}
@@ -247,28 +276,28 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
             value={Math.min(currentTime, duration || 100)}
             onChange={handleSeek}
             sx={{
-              flex: '1 1 0%',
+              flex: "1 1 0%",
               minWidth: 0,
-              width: 'auto',
-              color: '#D2A65A',
+              width: "auto",
+              color: "#D2A65A",
               height: 4,
               py: 1,
-              '& .MuiSlider-track': {
-                border: 'none',
-                background: 'linear-gradient(90deg, #AA7A32 0%, #F5E3BC 100%)',
+              "& .MuiSlider-track": {
+                border: "none",
+                background: "linear-gradient(90deg, #AA7A32 0%, #F5E3BC 100%)",
               },
-              '& .MuiSlider-thumb': {
+              "& .MuiSlider-thumb": {
                 width: 12,
                 height: 12,
-                bgcolor: '#FFF8ED',
-                border: '2px solid #AA7A32',
-                boxShadow: '0 0 0 3px rgba(210, 166, 90, 0.25)',
-                '&:hover, &.Mui-focusVisible': {
-                  boxShadow: '0 0 0 5px rgba(210, 166, 90, 0.38)',
+                bgcolor: "#FFF8ED",
+                border: "2px solid #AA7A32",
+                boxShadow: "0 0 0 3px rgba(210, 166, 90, 0.25)",
+                "&:hover, &.Mui-focusVisible": {
+                  boxShadow: "0 0 0 5px rgba(210, 166, 90, 0.38)",
                 },
               },
-              '& .MuiSlider-rail': {
-                bgcolor: 'rgba(245, 227, 188, 0.22)',
+              "& .MuiSlider-rail": {
+                bgcolor: "rgba(245, 227, 188, 0.22)",
                 opacity: 1,
               },
             }}
@@ -277,35 +306,40 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
           <Typography
             variant="caption"
             sx={{
-              color: 'rgba(245, 227, 188, 0.78)',
-              fontSize: '0.68rem',
+              color: "rgba(245, 227, 188, 0.78)",
+              fontSize: "0.68rem",
               fontWeight: 500,
-              fontVariantNumeric: 'tabular-nums',
+              fontVariantNumeric: "tabular-nums",
               minWidth: 28,
-              textAlign: 'right',
+              textAlign: "right",
               flexShrink: 0,
-              letterSpacing: '0.02em',
+              letterSpacing: "0.02em",
             }}
           >
             {formatTime(duration)}
           </Typography>
 
-          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', flexShrink: 0 }}>
-            <Tooltip title={isMuted ? 'Unmute' : 'Mute'} arrow>
+          <Stack
+            direction="row"
+            spacing={0.5}
+            sx={{ alignItems: "center", flexShrink: 0 }}
+          >
+            <Tooltip title={isMuted ? "Unmute" : "Mute"} arrow>
               <IconButton
                 size="small"
-                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                aria-label={isMuted ? "Unmute video" : "Mute video"}
                 onClick={toggleMute}
                 sx={{
                   width: 28,
                   height: 28,
-                  bgcolor: 'rgba(245, 227, 188, 0.1)',
-                  border: '1px solid rgba(210, 166, 90, 0.38)',
-                  color: '#F5E3BC',
-                  transition: 'background-color 160ms ease, border-color 160ms ease',
-                  '&:hover': {
-                    bgcolor: 'rgba(210, 166, 90, 0.24)',
-                    borderColor: 'rgba(245, 227, 188, 0.65)',
+                  bgcolor: "rgba(245, 227, 188, 0.1)",
+                  border: "1px solid rgba(210, 166, 90, 0.38)",
+                  color: "#F5E3BC",
+                  transition:
+                    "background-color 160ms ease, border-color 160ms ease",
+                  "&:hover": {
+                    bgcolor: "rgba(210, 166, 90, 0.24)",
+                    borderColor: "rgba(245, 227, 188, 0.65)",
                   },
                 }}
               >
@@ -316,21 +350,27 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({ src, poste
                 )}
               </IconButton>
             </Tooltip>
-            <Tooltip title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} arrow>
+            <Tooltip
+              title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              arrow
+            >
               <IconButton
                 size="small"
-                aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen video'}
+                aria-label={
+                  isFullscreen ? "Exit fullscreen" : "Fullscreen video"
+                }
                 onClick={handleFullscreen}
                 sx={{
                   width: 28,
                   height: 28,
-                  bgcolor: 'rgba(245, 227, 188, 0.1)',
-                  border: '1px solid rgba(210, 166, 90, 0.38)',
-                  color: '#F5E3BC',
-                  transition: 'background-color 160ms ease, border-color 160ms ease',
-                  '&:hover': {
-                    bgcolor: 'rgba(210, 166, 90, 0.24)',
-                    borderColor: 'rgba(245, 227, 188, 0.65)',
+                  bgcolor: "rgba(245, 227, 188, 0.1)",
+                  border: "1px solid rgba(210, 166, 90, 0.38)",
+                  color: "#F5E3BC",
+                  transition:
+                    "background-color 160ms ease, border-color 160ms ease",
+                  "&:hover": {
+                    bgcolor: "rgba(210, 166, 90, 0.24)",
+                    borderColor: "rgba(245, 227, 188, 0.65)",
                   },
                 }}
               >
