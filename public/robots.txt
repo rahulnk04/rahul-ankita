@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rahul-ankita-ten.vercel.app/sitemap.xml
+Sitemap: https://rahul-ankita.jivico.in/sitemap.xml

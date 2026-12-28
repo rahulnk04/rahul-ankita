@@ -90,6 +90,8 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
             {showPhoto ? (
               <Box
                 component="img"
+                width={300}
+                height={360}
                 loading="lazy"
                 decoding="async"
                 src={resolveAssetUrl(photoUrl ?? "")}

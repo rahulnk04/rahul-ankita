@@ -2,10 +2,11 @@ import React, { useEffect } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { ArrowLeft } from "lucide-react";
 import { Link as RouterLink } from "react-router-dom";
-import { ROUTES, WEDDING_META, resolveAssetUrl } from "../content";
+import { ROUTES, ROUTE_SEO, WEDDING_META, resolveAssetUrl } from "../content";
 import { QuickLinksFab } from "../features/home/components/QuickLinksFab";
 import { MusicControl } from "../features/music/MusicControl";
 import { SideInvitationPage } from "../features/invitation/SideInvitationPage";
+import { useRouteSeo } from "../hooks/useRouteSeo";
 
 export const GroomInvitePage: React.FC = () => (
   <SideInvitationPage side="groom" />
@@ -155,44 +156,57 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
   );
 };
 
-export const InviteSelectorPage: React.FC = () => (
-  <InvitationShell
-    eyebrow={`${WEDDING_META.coupleDisplayName} · ${WEDDING_META.weddingDateDisplay}`}
-    title="Choose Your Invitation"
-    subtitle="Select either the Groom's side or Bride's side wedding invitation."
-    actions={
-      <Stack
-        direction={{ xs: "column", sm: "row" }}
-        spacing={2}
-        sx={{ pt: 1, width: { xs: "100%", sm: "auto" } }}
-      >
-        <Button
-          component={RouterLink}
-          to={ROUTES.inviteGroom}
-          variant="contained"
-          color="primary"
-          sx={{ width: { xs: "100%", sm: "auto" } }}
+export const InviteSelectorPage: React.FC = () => {
+  useRouteSeo(ROUTE_SEO.invite);
+  return (
+    <InvitationShell
+      eyebrow={`${WEDDING_META.coupleDisplayName} · ${WEDDING_META.weddingDateDisplay}`}
+      title="Choose Your Invitation"
+      subtitle="Select either the Groom's side or Bride's side wedding invitation."
+      actions={
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={2}
+          sx={{ pt: 1, width: { xs: "100%", sm: "auto" } }}
         >
-          Groom&apos;s Invitation
-        </Button>
-        <Button
-          component={RouterLink}
-          to={ROUTES.inviteBride}
-          variant="outlined"
-          color="primary"
-          sx={{ width: { xs: "100%", sm: "auto" } }}
-        >
-          Bride&apos;s Invitation
-        </Button>
-      </Stack>
-    }
-  />
-);
+          <Button
+            component={RouterLink}
+            to={ROUTES.inviteGroom}
+            variant="contained"
+            color="primary"
+            sx={{ width: { xs: "100%", sm: "auto" } }}
+          >
+            Groom&apos;s Invitation
+          </Button>
+          <Button
+            component={RouterLink}
+            to={ROUTES.inviteBride}
+            variant="outlined"
+            color="primary"
+            sx={{ width: { xs: "100%", sm: "auto" } }}
+          >
+            Bride&apos;s Invitation
+          </Button>
+        </Stack>
+      }
+    />
+  );
+};
 
-export const NotFoundPage: React.FC = () => (
-  <InvitationShell
-    eyebrow={WEDDING_META.coupleDisplayName}
-    title="Page Not Found"
-    subtitle="The requested page could not be found."
-  />
-);
+export const NotFoundPage: React.FC = () => {
+  useRouteSeo(
+    {
+      ...ROUTE_SEO.home,
+      title: "Page Not Found | Rahul & Ankita Wedding",
+      description: "The requested wedding page could not be found.",
+    },
+    "noindex, nofollow",
+  );
+  return (
+    <InvitationShell
+      eyebrow={WEDDING_META.coupleDisplayName}
+      title="Page Not Found"
+      subtitle="The requested page could not be found."
+    />
+  );
+};

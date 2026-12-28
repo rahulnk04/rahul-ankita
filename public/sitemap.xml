@@ -5,7 +5,7 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
 >
   <url>
-    <loc>https://rahul-ankita-ten.vercel.app/</loc>
+    <loc>https://rahul-ankita.jivico.in/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,6 +14,7 @@
       <video:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Wedding Save the Date Film</video:title>
       <video:description>Official wedding save-the-date film celebrating Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) on 29 January 2027 in Odisha, India.</video:description>
       <video:content_loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/AQP0Gcl3hF0ZQEBwec_MWv5PN5LCi7tsRJ52_DgGz9i4EIzpKAw58q56jRYHMcbUfR83UBOuZNzDiaH_RN7efhS07PFAaQ4Ryl_sjUA.mp4</video:content_loc>
+      <video:duration>29</video:duration>
       <video:publication_date>2026-12-20T00:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -26,38 +27,202 @@
       <image:title>Rahul Ranjan Nayak and Ankita Behera Invitation Portrait</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ankita-invitation-envelope-card.webp</image:loc>
+      <image:title>Rahul and Ankita Invitation Envelope Card</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-ankita-behera-odisha-hero.webp</image:loc>
+      <image:title>Rahul Ranjan Nayak and Ankita Behera Hero Portrait</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp</image:loc>
-      <image:title>Rahul Ranjan Nayak (Lucky) — Senior Lead Consultant TCS Optum UHG</image:title>
+      <image:title>Rahul Ranjan Nayak (Lucky) — Groom Portrait</image:title>
     </image:image>
     <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp</image:loc>
-      <image:title>Ankita Behera (Pooja) — Teacher at Greenland Public School</image:title>
+      <image:title>Ankita Behera (Pooja) — Bride Portrait</image:title>
     </image:image>
     <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ankita-always-choose-you-waterfall.webp</image:loc>
-      <image:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Always Choose You Waterfall Story</image:title>
+      <image:title>Rahul Ranjan Nayak and Ankita Behera — Always Choose You Waterfall</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ankita-engagement-milestone-portrait.webp</image:loc>
+      <image:title>Rahul and Ankita Engagement Milestone Portrait</image:title>
     </image:image>
     <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-ankita-behera-wedding-reception.webp</image:loc>
-      <image:title>Rahul Ranjan Nayak and Ankita Behera — Forest Portrait</image:title>
+      <image:title>Rahul Ranjan Nayak and Ankita Behera — Sunlit Forest Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-ankita-behera-celebrations.webp</image:loc>
+      <image:title>Rahul and Ankita Wedding Celebrations</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ankita-two-hearts-editorial.webp</image:loc>
+      <image:title>Rahul and Ankita Two Hearts Editorial</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-pooja-rahul-lucky-haldi-celebration.webp</image:loc>
+      <image:title>Rahul and Ankita Paper Planes &amp; Promises</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-lucky-ankita-pooja-bhubaneswar-celebration.webp</image:loc>
+      <image:title>Rahul and Ankita Magical Souls Editorial</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ankita-odisha-waterfall-romance.webp</image:loc>
+      <image:title>Rahul and Ankita Waterfall Romance</image:title>
     </image:image>
     <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-lucky-ankita-behera-pooja-engagement.webp</image:loc>
-      <image:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Engagement Portrait</image:title>
+      <image:title>Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — Engagement</image:title>
     </image:image>
     <image:image>
       <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-forest-walk-portrait.webp</image:loc>
       <image:title>Rahul Ranjan Nayak and Ankita Behera — Forest Walk Portrait</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/events/groom-haldi.webp</image:loc>
+      <image:title>Groom Haldi and Mehendi Ceremony</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/events/bride-haldi-mehendi.webp</image:loc>
+      <image:title>Bride Haldi and Mehendi Ceremony</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/events/wedding-ceremony.webp</image:loc>
+      <image:title>Rahul and Ankita Wedding Ceremony</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/events/reception.webp</image:loc>
+      <image:title>Rahul and Ankita Wedding Reception</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/father-rabi-narayan.webp</image:loc>
+      <image:title>Sri Rabi Narayan Nayak — Father of the Groom</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/mother-rashmi-rekha.webp</image:loc>
+      <image:title>Srimati Rashmi Rekha Nayak — Mother of the Groom</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/uncle-biraja-prasad.webp</image:loc>
+      <image:title>Biraja Prasad Nath — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/aunt-sulagna.webp</image:loc>
+      <image:title>Sulagna Dash — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/brother-rohan.webp</image:loc>
+      <image:title>Rohan Ranjan Nayak — Brother of the Groom</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/brother-rohit.webp</image:loc>
+      <image:title>Rohit Nath — Brother of the Groom</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/cousin-manoj.webp</image:loc>
+      <image:title>Manoj — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/cousin-manas.webp</image:loc>
+      <image:title>Manas — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/cousin-monoroma.webp</image:loc>
+      <image:title>Monorama — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/cousin-biswaranjan.webp</image:loc>
+      <image:title>Biswa — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/cousin-dharmaranjan.webp</image:loc>
+      <image:title>Dharma — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/spouse-anisha.webp</image:loc>
+      <image:title>Anisha — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/spouse-chitta-ranjan.webp</image:loc>
+      <image:title>Chitta Ranjan — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/spouse-mama.webp</image:loc>
+      <image:title>Mama — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/spouse-sabita.webp</image:loc>
+      <image:title>Sabita — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/spouse-sasmita.webp</image:loc>
+      <image:title>Sasmita — Groom Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/pet-jackleen.webp</image:loc>
+      <image:title>Jackleen — Groom Paw Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/pet-cuty.webp</image:loc>
+      <image:title>Cuty — Groom Paw Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/pet-beauty.webp</image:loc>
+      <image:title>Beauty — Groom Paw Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/groom/pet-sweety.webp</image:loc>
+      <image:title>Sweety — Groom Paw Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/father-gautham.webp</image:loc>
+      <image:title>Sri Gautam Behera — Father of the Bride</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/mother-anupama.webp</image:loc>
+      <image:title>Srimati Anupama Behera — Mother of the Bride</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/brother-ankit.webp</image:loc>
+      <image:title>Ankit Behera — Brother of the Bride</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/grandparent-parbati.webp</image:loc>
+      <image:title>Parbati Behera — Grandmother of the Bride</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/uncle-amar-kumar.webp</image:loc>
+      <image:title>Amar Kumar Behera — Bride Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/uncle-biswanath.webp</image:loc>
+      <image:title>Biswanath Behera — Bride Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/uncle-susant-kumar.webp</image:loc>
+      <image:title>Susant Kumar Behera — Bride Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/aunt-shika.webp</image:loc>
+      <image:title>Shika — Bride Family</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/families/bride/aunt-sorojini.webp</image:loc>
+      <image:title>Sorojini — Bride Family</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://rahul-ankita-ten.vercel.app/invite</loc>
+    <loc>https://rahul-ankita.jivico.in/invite</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rahul-ankita-ten.vercel.app/invite/groom</loc>
+    <loc>https://rahul-ankita.jivico.in/invite/groom</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -66,13 +231,13 @@
       <video:title>Rahul Ranjan Nayak (Lucky) &amp; Ankita Behera (Pooja) — Groom Side Wedding Invitation Video</video:title>
       <video:description>Official Groom Side Wedding Invitation Video of Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — 29 January 2027 in Odisha, India.</video:description>
       <video:content_loc>https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4</video:content_loc>
-      <video:duration>85</video:duration>
+      <video:duration>86</video:duration>
       <video:publication_date>2026-12-28T00:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
   <url>
-    <loc>https://rahul-ankita-ten.vercel.app/invite/bride</loc>
+    <loc>https://rahul-ankita.jivico.in/invite/bride</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

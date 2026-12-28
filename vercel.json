@@ -1,9 +1,19 @@
 {
   "installCommand": "npm install --legacy-peer-deps",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/couple", "destination": "/#couple", "permanent": true },
+    { "source": "/our-story", "destination": "/#our-story", "permanent": true },
+    { "source": "/families", "destination": "/#families", "permanent": true },
+    { "source": "/family/groom", "destination": "/#families", "permanent": true },
+    { "source": "/family/bride", "destination": "/#families", "permanent": true },
+    { "source": "/events", "destination": "/#our-story", "permanent": true },
+    { "source": "/venues", "destination": "/#venues", "permanent": true },
+    { "source": "/gallery", "destination": "/#gallery", "permanent": true },
+    { "source": "/films", "destination": "/#gallery", "permanent": true },
+    { "source": "/rsvp", "destination": "/#invitation", "permanent": true },
+    { "source": "/faq", "destination": "/#our-story", "permanent": true },
+    { "source": "/thank-you", "destination": "/#invitation", "permanent": true }
   ]
 }

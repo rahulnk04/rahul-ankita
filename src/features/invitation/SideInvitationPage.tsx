@@ -35,6 +35,8 @@ import { QRCodeSVG } from "qrcode.react";
 import { Link as RouterLink } from "react-router-dom";
 import {
   ROUTES,
+  ROUTE_SEO,
+  SITE_ORIGIN,
   VENUES,
   WEDDING_META,
   formatCoupleImageAlt,
@@ -42,6 +44,7 @@ import {
   type FamilySide,
 } from "../../content";
 import { useCountdown } from "../../hooks/useCountdown";
+import { useRouteSeo } from "../../hooks/useRouteSeo";
 import { BotanicalDivider } from "../home/components/BotanicalDivider";
 import { QuickLinksFab } from "../home/components/QuickLinksFab";
 import { MusicControl } from "../music/MusicControl";
@@ -438,18 +441,17 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   const countdown = useCountdown(WEDDING_META.weddingDateISO);
   const config = SIDE_INVITE_CONFIG[side];
 
+  useRouteSeo(side === "groom" ? ROUTE_SEO.inviteGroom : ROUTE_SEO.inviteBride);
+
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = config.pageTitle;
     document.documentElement.style.setProperty("--page-background", "#141D17");
     return () => {
-      document.title = previousTitle;
       document.documentElement.style.setProperty(
         "--page-background",
         "#F8F5EF",
       );
     };
-  }, [config.pageTitle]);
+  }, []);
 
   const resolvedVideoUrl = config.videoPath
     ? resolveAssetUrl(config.videoPath)
@@ -470,7 +472,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     }
 
     const posterUrl = resolveAssetUrl(config.portraitUrl);
-    const pageUrl = `https://rahul-ankita-ten.vercel.app${config.route}`;
+    const pageUrl = `${SITE_ORIGIN}${config.route}`;
 
     scriptEl.textContent = JSON.stringify({
       "@context": "https://schema.org",
@@ -483,7 +485,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
         "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-wedding-og-preview.jpg",
       ],
       uploadDate: "2026-12-28T00:00:00+05:30",
-      duration: "PT1M25S",
+      duration: "PT1M26S",
       contentUrl: resolvedVideoUrl,
       embedUrl: pageUrl,
     });
@@ -520,12 +522,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     config.route,
   ]);
 
-  const publicSiteUrl = "https://rahul-ankita-ten.vercel.app/";
+  const publicSiteUrl = `${SITE_ORIGIN}/`;
 
   const websiteUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}${config.route}`
-      : `https://rahul-ankita-ten.vercel.app${config.route}`;
+      : `${SITE_ORIGIN}${config.route}`;
 
   const shareFullText = `${config.whatsappIntro}\n\nView Invitation: ${websiteUrl}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareFullText)}`;
