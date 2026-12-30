@@ -2643,7 +2643,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               to: ROUTES.home,
             },
             {
-              label: side === "groom" ? "Bride" : "Groom",
+              label: side === "groom" ? "Groom" : "Bride",
               icon: <Crown size={18} />,
               component: RouterLink as React.ElementType,
               to: side === "groom" ? ROUTES.inviteBride : ROUTES.inviteGroom,

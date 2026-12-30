@@ -314,15 +314,6 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
     );
   };
 
-  const handleShareWhatsAppText = () => {
-    if (!locationShareText) return;
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(locationShareText)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-  };
-
   return (
     <Dialog
       open={open}
@@ -491,39 +482,9 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
                       borderRadius: "10px",
                       border: "1px solid rgba(170, 122, 50, 0.3)",
                       display: "block",
-                      mb: 1.5,
                     }}
                   />
                 ) : null}
-
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    startIcon={<Download size={15} />}
-                    onClick={handleDownloadImage}
-                    disabled={!previewDataUrl}
-                    sx={{ flex: 1, borderRadius: "999px" }}
-                  >
-                    Download Image
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    disabled={!previewDataUrl || isSharing}
-                    startIcon={
-                      isSharing ? (
-                        <CircularProgress size={14} color="inherit" />
-                      ) : (
-                        <Share2 size={15} />
-                      )
-                    }
-                    onClick={() => void handleShareImageAndText()}
-                    sx={{ flex: 1, borderRadius: "999px" }}
-                  >
-                    {isSharing ? "Preparing..." : "Share Image & Links"}
-                  </Button>
-                </Stack>
               </Box>
 
               {/* 3. Text Details + Google Maps Links */}
@@ -553,7 +514,6 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
                   sx={{
                     m: 0,
                     p: 1.5,
-                    mb: 1.5,
                     borderRadius: "8px",
                     bgcolor: "#F7EFE2",
                     border: "1px solid rgba(170, 122, 50, 0.25)",
@@ -569,30 +529,47 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
                 >
                   {locationShareText}
                 </Box>
-
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    startIcon={
-                      copiedText ? <Check size={15} /> : <Copy size={15} />
-                    }
-                    onClick={() => void handleCopyText()}
-                    sx={{ flex: 1, borderRadius: "999px" }}
-                  >
-                    {copiedText ? "Copied Text" : "Copy Details & Links"}
-                  </Button>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    startIcon={<Share2 size={15} />}
-                    onClick={handleShareWhatsAppText}
-                    sx={{ flex: 1, borderRadius: "999px" }}
-                  >
-                    Share on WhatsApp
-                  </Button>
-                </Stack>
               </Box>
+
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+                <Button
+                  variant="contained"
+                  size="small"
+                  startIcon={<Download size={15} />}
+                  onClick={handleDownloadImage}
+                  disabled={!previewDataUrl}
+                  sx={{ flex: 1, borderRadius: "999px" }}
+                >
+                  Download
+                </Button>
+                <Button
+                  variant="contained"
+                  size="small"
+                  disabled={!previewDataUrl || isSharing}
+                  startIcon={
+                    isSharing ? (
+                      <CircularProgress size={14} color="inherit" />
+                    ) : (
+                      <Share2 size={15} />
+                    )
+                  }
+                  onClick={() => void handleShareImageAndText()}
+                  sx={{ flex: 1, borderRadius: "999px" }}
+                >
+                  {isSharing ? "Sharing..." : "Share"}
+                </Button>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  startIcon={
+                    copiedText ? <Check size={15} /> : <Copy size={15} />
+                  }
+                  onClick={() => void handleCopyText()}
+                  sx={{ flex: 1, borderRadius: "999px" }}
+                >
+                  {copiedText ? "Copied" : "Copy"}
+                </Button>
+              </Stack>
             </>
           )}
         </Stack>
