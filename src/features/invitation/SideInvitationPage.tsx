@@ -765,7 +765,10 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   const shareVenueOptions: ShareVenueOption[] = [
     {
       id: "haldi",
-      title: side === "bride" ? "Bride's Haldi & Mehendi" : "Groom's Haldi & Mehendi",
+      title:
+        side === "bride"
+          ? "Bride's Haldi & Mehendi"
+          : "Groom's Haldi & Mehendi",
       dateTime: "Thursday • 28 January 2027 • 10:00 AM – 10:00 PM",
       venueName: config.haldi.venueName,
       address: config.haldi.venueAddress,
@@ -961,9 +964,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                   bgcolor: side === "groom" ? "#E8D9BC" : "transparent",
                   "&:hover": {
                     bgcolor:
-                      side === "groom"
-                        ? "#F5E3BC"
-                        : "rgba(255, 248, 237, 0.1)",
+                      side === "groom" ? "#F5E3BC" : "rgba(255, 248, 237, 0.1)",
                   },
                 }}
               >
@@ -985,9 +986,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                   bgcolor: side === "bride" ? "#E8D9BC" : "transparent",
                   "&:hover": {
                     bgcolor:
-                      side === "bride"
-                        ? "#F5E3BC"
-                        : "rgba(255, 248, 237, 0.1)",
+                      side === "bride" ? "#F5E3BC" : "rgba(255, 248, 237, 0.1)",
                   },
                 }}
               >

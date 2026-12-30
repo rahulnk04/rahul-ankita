@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Button,
@@ -112,7 +112,6 @@ function buildSideSenders(family: FamilyDirectory): SenderOption[] {
   family.otherCousins?.forEach((name, idx) =>
     pushMember(`${side}-cousin-${idx}`, name, "Cousin"),
   );
-
   return list;
 }
 
@@ -150,7 +149,7 @@ export const ShareWebsiteDialog: React.FC<ShareWebsiteDialogProps> = ({
   );
   const [copied, setCopied] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (open) {
       const targetSide = lockedSide ?? defaultSide;
       setSide(targetSide);
@@ -184,6 +183,7 @@ ${activeSender.openingLine}
 
 • Wedding: Friday, 29 Jan 2027 (7:00 PM onwards) — Prakash Mandap & Conference Hall, Jajpur
   Location: ${weddingMapUrl}
+  
 • Reception: Sunday, 31 Jan 2027 (7:00 PM onwards) — Sindoor Convention & Residency, Bhubaneswar
   Location: ${receptionMapUrl}
 

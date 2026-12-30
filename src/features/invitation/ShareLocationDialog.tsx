@@ -211,7 +211,14 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
         const qrBoxSize = 186;
         const qrX = cardX + cardW - qrBoxSize - 28;
         const qrY = cardY + 22;
-        drawRoundedRect(ctx, qrX - 6, qrY - 6, qrBoxSize + 12, qrBoxSize + 12, 10);
+        drawRoundedRect(
+          ctx,
+          qrX - 6,
+          qrY - 6,
+          qrBoxSize + 12,
+          qrBoxSize + 12,
+          10,
+        );
         ctx.fillStyle = "#FFFFFF";
         ctx.fill();
         ctx.strokeStyle = "#EAD8B9";
@@ -359,7 +366,9 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
 
       <DialogContent sx={{ pt: 2 }}>
         {/* Offscreen QR canvases for crisp composite image generation */}
-        <Box sx={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
+        <Box
+          sx={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
+        >
           {venues.map((v) => (
             <QRCodeCanvas
               key={v.id}
