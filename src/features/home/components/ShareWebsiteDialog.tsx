@@ -95,9 +95,7 @@ function buildSideSenders(family: FamilyDirectory): SenderOption[] {
     });
   };
 
-  family.coreFamily.forEach((m) =>
-    pushMember(m.id, m.name, m.relationship),
-  );
+  family.coreFamily.forEach((m) => pushMember(m.id, m.name, m.relationship));
   family.grandparents
     .filter((m) => m.status !== "late")
     .forEach((m) => pushMember(m.id, m.name, m.relationship));
@@ -287,7 +285,7 @@ ${activeSender.signature}`;
         <Stack spacing={2.25} sx={{ mt: 1 }}>
           <TextField
             label="Guest Name (optional)"
-            placeholder="e.g. Srikanth"
+            placeholder="e.g. John"
             value={guestName}
             onChange={(e) => setGuestName(e.target.value)}
             size="small"
