@@ -43,7 +43,7 @@ import {
   resolveAssetUrl,
   type FamilySide,
 } from "../../content";
-import { resolvePdfUrl, resolveVideoUrl } from "../../content/media";
+import { resolvePdfUrl } from "../../content/media";
 import { useCountdown } from "../../hooks/useCountdown";
 import { useRouteSeo } from "../../hooks/useRouteSeo";
 import { BotanicalDivider } from "../home/components/BotanicalDivider";
