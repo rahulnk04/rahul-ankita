@@ -43,13 +43,17 @@ import {
   resolveAssetUrl,
   type FamilySide,
 } from "../../content";
-import { resolvePdfUrl } from "../../content/media";
+import { resolvePdfUrl, resolveVideoUrl } from "../../content/media";
 import { useCountdown } from "../../hooks/useCountdown";
 import { useRouteSeo } from "../../hooks/useRouteSeo";
 import { BotanicalDivider } from "../home/components/BotanicalDivider";
 import { QuickLinksFab } from "../home/components/QuickLinksFab";
 import { MusicControl } from "../music/MusicControl";
 import { LuxuryVideoPlayer } from "./LuxuryVideoPlayer";
+import {
+  ShareLocationDialog,
+  type ShareVenueOption,
+} from "./ShareLocationDialog";
 
 const LeafPair: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
   <Box
@@ -335,6 +339,20 @@ function buildGoogleCalendarUrl(params: {
   return `https://calendar.google.com/calendar/render?${query.toString()}`;
 }
 
+function resolveVenueMapsUrl(
+  venue?: {
+    googleMapsUrl?: string;
+    coordinates?: { lat: number; lng: number };
+  },
+  fallbackUrl = "",
+): string {
+  if (venue?.googleMapsUrl) return venue.googleMapsUrl;
+  if (venue?.coordinates) {
+    return `https://www.google.com/maps?q=${venue.coordinates.lat},${venue.coordinates.lng}`;
+  }
+  return fallbackUrl;
+}
+
 interface SideInviteConfig {
   pageTitle: string;
   route: string;
@@ -396,7 +414,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
       venueName: "Parbati Palace",
       venueAddress: "Plot No. 606, Bomikhal, Bhubaneswar, Odisha – 751010",
       attire: "Attire: Festive Yellow & Marigold",
-      mapsUrl: VENUES["groom-haldi-venue"].googleMapsUrl ?? "",
+      mapsUrl: resolveVenueMapsUrl(VENUES["groom-haldi-venue"]),
       calendarTitle: "Rahul & Ankita — Groom's Haldi & Mehendi",
       calendarDetails:
         "Turmeric blessings, folk music, and family celebrations.",
@@ -433,7 +451,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
       venueName: "Binjharpur, Mohanty Sahi",
       venueAddress: "Near Binjharpur Police Station, Jajpur, Odisha – 755004",
       attire: "Attire: Henna Green & Festive Pastels",
-      mapsUrl: VENUES["bride-haldi-venue"].googleMapsUrl ?? "",
+      mapsUrl: resolveVenueMapsUrl(VENUES["bride-haldi-venue"]),
       calendarTitle: "Rahul & Ankita — Bride's Haldi & Mehendi",
       calendarDetails:
         "Henna, folk songs, and traditional blessings at Binjharpur.",
@@ -445,8 +463,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   side,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [locationDialogOpen, setLocationDialogOpen] = useState(false);
   const [pdfBusyAction, setPdfBusyAction] = useState<
-    "download" | "share" | null
+    "download" | "whatsapp" | "instagram" | "facebook" | "sms" | null
   >(null);
   const [videoBusyAction, setVideoBusyAction] = useState<string | null>(null);
   const cachedPdfFileRef = useRef<File | null>(null);
@@ -467,7 +486,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   }, []);
 
   const resolvedVideoUrl = config.videoPath
-    ? resolveAssetUrl(config.videoPath)
+    ? resolveVideoUrl(config.videoPath)
     : "";
 
   useEffect(() => {
@@ -597,7 +616,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     }
   };
 
-  const videoUrl = config.videoPath ? resolveAssetUrl(config.videoPath) : null;
+  const videoUrl = config.videoPath ? resolveVideoUrl(config.videoPath) : null;
   const videoShareText = `${config.whatsappIntro}\n\nWatch & Play Wedding Video Invite: ${videoUrl ?? websiteUrl}\nInvitation Page: ${websiteUrl}`;
 
   const getPlayableVideoFile = async (): Promise<File | null> => {
@@ -697,7 +716,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
       typeof navigator !== "undefined" &&
       typeof navigator.share === "function"
     ) {
-      setPdfBusyAction("share");
+      setPdfBusyAction(channel);
       try {
         const file = await getShareablePdfFile();
         if (
@@ -738,6 +757,34 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     }
   };
 
+  const shareVenueOptions: ShareVenueOption[] = [
+    {
+      id: "haldi",
+      title: side === "bride" ? "Bride's Haldi & Mehendi" : "Groom's Haldi & Mehendi",
+      dateTime: "Thursday • 28 January 2027 • 10:00 AM – 10:00 PM",
+      venueName: config.haldi.venueName,
+      address: config.haldi.venueAddress,
+      mapsUrl: config.haldi.mapsUrl,
+    },
+    {
+      id: "wedding",
+      title: "The Wedding",
+      dateTime: "Friday • 29 January 2027 • 7:00 PM onwards",
+      venueName: VENUES["prakash-mandap"].name,
+      address: "Baruneswar Road, Murbil, Jajpur, Odisha – 755027",
+      mapsUrl: resolveVenueMapsUrl(VENUES["prakash-mandap"]),
+    },
+    {
+      id: "reception",
+      title: "Wedding Reception",
+      dateTime: "Sunday • 31 January 2027 • 7:00 PM onwards",
+      venueName: VENUES["sindoor-convention"].name,
+      address:
+        "Plot No. 1122/225, Cuttack–Puri Bypass Road, Near SR Valley, Bhubaneswar, Odisha – 751002",
+      mapsUrl: resolveVenueMapsUrl(VENUES["sindoor-convention"]),
+    },
+  ];
+
   const qrItems = [
     {
       label: "Wedding website",
@@ -752,12 +799,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     {
       label: "Wedding venue",
       icon: <Crown size={13} />,
-      url: VENUES["prakash-mandap"].googleMapsUrl ?? websiteUrl,
+      url: resolveVenueMapsUrl(VENUES["prakash-mandap"], websiteUrl),
     },
     {
       label: "Reception venue",
       icon: <Wine size={13} />,
-      url: VENUES["sindoor-convention"].googleMapsUrl ?? websiteUrl,
+      url: resolveVenueMapsUrl(VENUES["sindoor-convention"], websiteUrl),
     },
   ];
 
@@ -907,8 +954,14 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
             <Button
               variant="outlined"
               size="small"
-              disabled={pdfBusyAction === "share"}
-              startIcon={<Share2 size={14} />}
+              disabled={pdfBusyAction !== null}
+              startIcon={
+                pdfBusyAction === "whatsapp" ? (
+                  <CircularProgress size={14} color="inherit" />
+                ) : (
+                  <Share2 size={14} />
+                )
+              }
               onClick={() => void handleSharePdf("whatsapp")}
               sx={{
                 width: { xs: "100%", sm: "auto" },
@@ -921,7 +974,27 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                 },
               }}
             >
-              Share on WhatsApp
+              {pdfBusyAction === "whatsapp"
+                ? "Preparing PDF..."
+                : "Share on WhatsApp"}
+            </Button>
+            <Button
+              variant="outlined"
+              size="small"
+              startIcon={<MapPin size={14} />}
+              onClick={() => setLocationDialogOpen(true)}
+              sx={{
+                width: { xs: "100%", sm: "auto" },
+                color: "#FFF8ED",
+                borderColor: "rgba(232, 217, 188, 0.5)",
+                bgcolor: "rgba(31, 42, 34, 0.45)",
+                "&:hover": {
+                  borderColor: "#E8D9BC",
+                  bgcolor: "rgba(31, 42, 34, 0.7)",
+                },
+              }}
+            >
+              Share Location
             </Button>
             <Button
               variant="outlined"
@@ -2383,37 +2456,45 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               onClick: () => void handleCopyLink(),
             },
             {
-              label: "WhatsApp",
-              icon: (
-                <Box
-                  component="svg"
-                  viewBox="0 0 24 24"
-                  sx={{ width: 18, height: 18 }}
-                  fill="currentColor"
-                >
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
-                </Box>
-              ),
+              label: pdfBusyAction === "whatsapp" ? "Sharing" : "WhatsApp",
+              disabled: pdfBusyAction !== null,
+              icon:
+                pdfBusyAction === "whatsapp" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <Box
+                    component="svg"
+                    viewBox="0 0 24 24"
+                    sx={{ width: 18, height: 18 }}
+                    fill="currentColor"
+                  >
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
+                  </Box>
+                ),
               onClick: () => void handleSharePdf("whatsapp"),
             },
             {
-              label: "Insta",
-              icon: (
-                <Box
-                  component="svg"
-                  viewBox="0 0 24 24"
-                  sx={{ width: 18, height: 18 }}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </Box>
-              ),
+              label: pdfBusyAction === "instagram" ? "Sharing" : "Insta",
+              disabled: pdfBusyAction !== null,
+              icon:
+                pdfBusyAction === "instagram" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <Box
+                    component="svg"
+                    viewBox="0 0 24 24"
+                    sx={{ width: 18, height: 18 }}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </Box>
+                ),
               onClick: () => void handleSharePdf("instagram"),
             },
             {
@@ -2459,26 +2540,37 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               to: ROUTES.home,
             },
             {
-              label: "Facebook",
-              icon: (
-                <Box
-                  component="svg"
-                  viewBox="0 0 24 24"
-                  sx={{ width: 18, height: 18 }}
-                  fill="currentColor"
-                >
-                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                </Box>
-              ),
+              label: pdfBusyAction === "facebook" ? "Sharing" : "Facebook",
+              disabled: pdfBusyAction !== null,
+              icon:
+                pdfBusyAction === "facebook" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <Box
+                    component="svg"
+                    viewBox="0 0 24 24"
+                    sx={{ width: 18, height: 18 }}
+                    fill="currentColor"
+                  >
+                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                  </Box>
+                ),
               onClick: () => void handleSharePdf("facebook"),
             },
             {
-              label: "Message",
-              icon: <MessageSquare size={18} />,
+              label: pdfBusyAction === "sms" ? "Sharing" : "Message",
+              disabled: pdfBusyAction !== null,
+              icon:
+                pdfBusyAction === "sms" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <MessageSquare size={18} />
+                ),
               onClick: () => void handleSharePdf("sms"),
             },
             {
               label: pdfBusyAction === "download" ? "Saving" : "Download",
+              disabled: pdfBusyAction !== null,
               icon:
                 pdfBusyAction === "download" ? (
                   <CircularProgress size={16} color="inherit" />
@@ -2492,6 +2584,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               key={action.label}
               variant="text"
               aria-label={action.label}
+              disabled={"disabled" in action ? Boolean(action.disabled) : false}
               {...(action.component
                 ? { component: action.component, to: action.to }
                 : {})}
@@ -2535,6 +2628,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
           ))}
         </Box>
       </Box>
+      <ShareLocationDialog
+        open={locationDialogOpen}
+        onClose={() => setLocationDialogOpen(false)}
+        coupleHeading={side === "bride" ? "Ankita & Rahul" : "Rahul & Ankita"}
+        venues={shareVenueOptions}
+      />
     </Box>
   );
 };
