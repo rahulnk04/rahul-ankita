@@ -1,11 +1,13 @@
 import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { Box } from "@mui/material";
+import { Box, IconButton, Stack, Tooltip } from "@mui/material";
+import { Send } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import { StickyNavbar } from "../../components/navigation/StickyNavbar";
-import { useAudio } from "../../experience/audio/AudioProvider";
 import { InvitationOpening } from "../invitation-opening/InvitationOpening";
 import { MusicControl } from "../music/MusicControl";
 import { QuickLinksFab } from "./components/QuickLinksFab";
+import { ShareWebsiteDialog } from "./components/ShareWebsiteDialog";
+import { useAudio } from "../../experience/audio/AudioProvider";
 import { CoupleSection } from "./sections/CoupleSection";
 import { HeroSection } from "./sections/HeroSection";
 
@@ -70,6 +72,7 @@ export const HomePage: React.FC = () => {
   const [showOpening, setShowOpening] = useState<boolean>(
     shouldShowOpeningInitially,
   );
+  const [shareDialogOpen, setShareDialogOpen] = useState(false);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -178,8 +181,9 @@ export const HomePage: React.FC = () => {
         {/* Floating Quick Links (Insta, Countdown, Venues) */}
         <QuickLinksFab />
 
-        {/* Floating Soundtrack Control */}
-        <Box
+        {/* Floating Share & Soundtrack Controls */}
+        <Stack
+          spacing={1.25}
           sx={{
             position: "fixed",
             bottom: {
@@ -188,10 +192,39 @@ export const HomePage: React.FC = () => {
             },
             right: { xs: 16, md: 24 },
             zIndex: 1100,
+            alignItems: "center",
           }}
         >
+          <Tooltip title="Share Wedding Website" arrow placement="left">
+            <IconButton
+              aria-label="Share Wedding Website"
+              onClick={() => setShareDialogOpen(true)}
+              sx={{
+                width: 44,
+                height: 44,
+                bgcolor: "rgba(248, 245, 239, 0.92)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                color: "primary.dark",
+                border: "1px solid rgba(170, 122, 50, 0.45)",
+                boxShadow: "0 10px 26px rgba(31, 42, 34, 0.16)",
+                transition: "transform 180ms ease, background-color 180ms ease",
+                "&:hover": {
+                  bgcolor: "#FFFDF9",
+                  transform: "translateY(-1px)",
+                },
+              }}
+            >
+              <Send size={18} style={{ transform: "translate(-1px, 1px)" }} />
+            </IconButton>
+          </Tooltip>
           <MusicControl floating />
-        </Box>
+        </Stack>
+
+        <ShareWebsiteDialog
+          open={shareDialogOpen}
+          onClose={() => setShareDialogOpen(false)}
+        />
       </Box>
     </Box>
   );

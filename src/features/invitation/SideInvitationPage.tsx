@@ -6,7 +6,9 @@ import {
   CircularProgress,
   Container,
   Grid,
+  IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { motion } from "motion/react";
@@ -26,6 +28,7 @@ import {
   MessageSquare,
   Navigation,
   Printer,
+  Send,
   Share2,
   Sparkles,
   Sun,
@@ -48,6 +51,7 @@ import { useCountdown } from "../../hooks/useCountdown";
 import { useRouteSeo } from "../../hooks/useRouteSeo";
 import { BotanicalDivider } from "../home/components/BotanicalDivider";
 import { QuickLinksFab } from "../home/components/QuickLinksFab";
+import { ShareWebsiteDialog } from "../home/components/ShareWebsiteDialog";
 import { MusicControl } from "../music/MusicControl";
 import { LuxuryVideoPlayer } from "./LuxuryVideoPlayer";
 import {
@@ -464,6 +468,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const [locationDialogOpen, setLocationDialogOpen] = useState(false);
+  const [websiteShareOpen, setWebsiteShareOpen] = useState(false);
   const [pdfBusyAction, setPdfBusyAction] = useState<
     "download" | "whatsapp" | "instagram" | "facebook" | "sms" | null
   >(null);
@@ -562,9 +567,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
       : `${SITE_ORIGIN}${config.route}`;
 
   const pdfUrl = resolvePdfUrl(config.pdfPath);
-  const shareFullText = `${config.whatsappIntro}\n\nDownload Invitation PDF: ${pdfUrl}\nView Invitation: ${websiteUrl}`;
+  const shareFullText = `ॐ नमो भगवते वासुदेवाय\nଓଁ ନମୋ ଭଗବତେ ବାସୁଦେବାୟ\nOm Namo Bhagavate Vasudevaya\n\n${config.whatsappIntro}\n\nView Invitation: ${websiteUrl}\nWedding Story Website: ${publicSiteUrl}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareFullText)}`;
-  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pdfUrl)}&quote=${encodeURIComponent(shareFullText)}`;
+  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(websiteUrl)}&quote=${encodeURIComponent(shareFullText)}`;
   const smsUrl = `sms:?&body=${encodeURIComponent(shareFullText)}`;
 
   const getShareablePdfFile = async (): Promise<File | null> => {
@@ -617,7 +622,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   };
 
   const videoUrl = config.videoPath ? resolveVideoUrl(config.videoPath) : null;
-  const videoShareText = `${config.whatsappIntro}\n\nWatch & Play Wedding Video Invite: ${videoUrl ?? websiteUrl}\nInvitation Page: ${websiteUrl}`;
+  const videoShareText = `ॐ नमो भगवते वासुदेवाय\nଓଁ ନମୋ ଭଗବତେ ବାସୁଦେବାୟ\nOm Namo Bhagavate Vasudevaya\n\n${config.whatsappIntro}\n\nWedding Story Website: ${publicSiteUrl}`;
 
   const getPlayableVideoFile = async (): Promise<File | null> => {
     if (!videoUrl || !config.videoFileName) return null;
@@ -691,7 +696,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
       );
     } else if (platform === "facebook") {
       window.open(
-        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(videoUrl)}&quote=${encodeURIComponent(videoShareText)}`,
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(publicSiteUrl)}&quote=${encodeURIComponent(videoShareText)}`,
         "_blank",
         "noopener,noreferrer",
       );
@@ -2409,7 +2414,8 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
       <Box sx={{ "@media print": { display: "none" } }}>
         <QuickLinksFab />
 
-        <Box
+        <Stack
+          spacing={1.25}
           sx={{
             position: "fixed",
             bottom: {
@@ -2418,10 +2424,34 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
             },
             right: { xs: 16, md: 24 },
             zIndex: 1100,
+            alignItems: "center",
           }}
         >
+          <Tooltip title="Share Personal Invite" arrow placement="left">
+            <IconButton
+              aria-label="Share Personal Invite"
+              onClick={() => setWebsiteShareOpen(true)}
+              sx={{
+                width: 44,
+                height: 44,
+                bgcolor: "rgba(248, 245, 239, 0.92)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                color: "primary.dark",
+                border: "1px solid rgba(170, 122, 50, 0.45)",
+                boxShadow: "0 10px 26px rgba(31, 42, 34, 0.16)",
+                transition: "transform 180ms ease, background-color 180ms ease",
+                "&:hover": {
+                  bgcolor: "#FFFDF9",
+                  transform: "translateY(-1px)",
+                },
+              }}
+            >
+              <Send size={18} style={{ transform: "translate(-1px, 1px)" }} />
+            </IconButton>
+          </Tooltip>
           <MusicControl floating />
-        </Box>
+        </Stack>
 
         {/* Floating Frosted-Glass Action Pill Bar */}
         <Box
@@ -2632,7 +2662,14 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
         open={locationDialogOpen}
         onClose={() => setLocationDialogOpen(false)}
         coupleHeading={side === "bride" ? "Ankita & Rahul" : "Rahul & Ankita"}
+        weddingStoryUrl={publicSiteUrl}
         venues={shareVenueOptions}
+      />
+      <ShareWebsiteDialog
+        open={websiteShareOpen}
+        onClose={() => setWebsiteShareOpen(false)}
+        lockedSide={side}
+        inviteUrl={websiteUrl}
       />
     </Box>
   );

@@ -18,6 +18,7 @@ interface MemberGroupProps {
   members: Array<{
     id: string;
     name: string;
+    ext?: string;
     relationship: string;
     photoUrl?: string;
     notes?: string;
@@ -88,7 +89,7 @@ const MemberPortraitGroup: React.FC<MemberGroupProps> = ({
                 yOffset={16}
               >
                 <FamilyMemberCard
-                  name={member.name}
+                  name={[member.ext, member.name].filter(Boolean).join(" ")}
                   relationship={member.relationship}
                   photoUrl={member.photoUrl}
                   notes={member.notes}

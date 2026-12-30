@@ -28,6 +28,7 @@ export interface ShareLocationDialogProps {
   open: boolean;
   onClose: () => void;
   coupleHeading: string;
+  weddingStoryUrl: string;
   venues: ShareVenueOption[];
 }
 
@@ -77,6 +78,7 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
   open,
   onClose,
   coupleHeading,
+  weddingStoryUrl,
   venues,
 }) => {
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
@@ -104,8 +106,8 @@ export const ShareLocationDialog: React.FC<ShareLocationDialogProps> = ({
       (v) =>
         `*${v.title}*\n${v.dateTime}\n${v.venueName}\n${v.address}\nGoogle Maps: ${v.mapsUrl}`,
     );
-    return `${coupleHeading} — Wedding Venue Locations\n\n${blocks.join("\n\n")}`;
-  }, [coupleHeading, selectedVenues]);
+    return `ॐ नमो भगवते वासुदेवाय\nଓଁ ନମୋ ଭଗବତେ ବାସୁଦେବାୟ\nOm Namo Bhagavate Vasudevaya\n\n${coupleHeading} — Wedding Venue Locations\n\n${blocks.join("\n\n")}\n\nWedding Story & Details: ${weddingStoryUrl}`;
+  }, [coupleHeading, selectedVenues, weddingStoryUrl]);
 
   useEffect(() => {
     if (!open || selectedVenues.length === 0) {

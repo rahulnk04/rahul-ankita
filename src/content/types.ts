@@ -58,6 +58,7 @@ export interface CoupleStoryMilestone {
 export interface FamilyMember {
   id: string;
   name: string;
+  ext?: string;
   relationship: string;
   status?: "late" | "living";
   photoUrl?: string;
