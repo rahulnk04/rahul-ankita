@@ -914,128 +914,220 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
             "@media print": { display: "none" },
           }}
         >
-          <Button
-            component={RouterLink}
-            to={ROUTES.home}
-            variant="text"
-            startIcon={<ArrowLeft size={16} />}
-            sx={{
-              width: { xs: "100%", sm: "auto" },
-              color: "#FFF8ED",
-              "&:hover": { bgcolor: "rgba(255, 248, 237, 0.1)" },
-            }}
-          >
-            Back to Wedding Celebration
-          </Button>
-
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={1}
-            useFlexGap
-            sx={{
-              width: { xs: "100%", sm: "auto" },
-              flexWrap: "wrap",
-              justifyContent: "center",
-            }}
+            sx={{ width: { xs: "100%", sm: "auto" }, alignItems: "center" }}
           >
             <Button
-              variant="outlined"
-              size="small"
-              startIcon={copied ? <Check size={14} /> : <Copy size={14} />}
-              onClick={() => void handleCopyLink()}
+              component={RouterLink}
+              to={ROUTES.home}
+              variant="text"
+              startIcon={<ArrowLeft size={16} />}
               sx={{
                 width: { xs: "100%", sm: "auto" },
                 color: "#FFF8ED",
-                borderColor: "rgba(232, 217, 188, 0.5)",
-                bgcolor: "rgba(31, 42, 34, 0.45)",
-                "&:hover": {
-                  borderColor: "#E8D9BC",
-                  bgcolor: "rgba(31, 42, 34, 0.7)",
-                },
+                "&:hover": { bgcolor: "rgba(255, 248, 237, 0.1)" },
               }}
             >
-              {copied ? "Link Copied" : "Copy Invite Link"}
+              Back to Wedding Celebration
             </Button>
-            <Button
-              variant="outlined"
-              size="small"
-              disabled={pdfBusyAction !== null}
-              startIcon={
-                pdfBusyAction === "whatsapp" ? (
-                  <CircularProgress size={14} color="inherit" />
-                ) : (
-                  <Share2 size={14} />
-                )
-              }
-              onClick={() => void handleSharePdf("whatsapp")}
+
+            <Box
+              role="group"
+              aria-label="Switch invitation side"
               sx={{
-                width: { xs: "100%", sm: "auto" },
-                color: "#FFF8ED",
-                borderColor: "rgba(232, 217, 188, 0.5)",
-                bgcolor: "rgba(31, 42, 34, 0.45)",
-                "&:hover": {
-                  borderColor: "#E8D9BC",
-                  bgcolor: "rgba(31, 42, 34, 0.7)",
-                },
+                display: "inline-flex",
+                p: 0.4,
+                borderRadius: "999px",
+                bgcolor: "rgba(20, 29, 23, 0.65)",
+                border: "1px solid rgba(232, 217, 188, 0.35)",
+                backdropFilter: "blur(10px)",
               }}
             >
-              {pdfBusyAction === "whatsapp"
-                ? "Preparing PDF..."
-                : "Share on WhatsApp"}
-            </Button>
-            <Button
-              variant="outlined"
-              size="small"
-              startIcon={<MapPin size={14} />}
-              onClick={() => setLocationDialogOpen(true)}
-              sx={{
-                width: { xs: "100%", sm: "auto" },
-                color: "#FFF8ED",
-                borderColor: "rgba(232, 217, 188, 0.5)",
-                bgcolor: "rgba(31, 42, 34, 0.45)",
-                "&:hover": {
-                  borderColor: "#E8D9BC",
-                  bgcolor: "rgba(31, 42, 34, 0.7)",
-                },
-              }}
-            >
-              Share Location
-            </Button>
-            <Button
-              variant="outlined"
-              size="small"
-              startIcon={<Printer size={14} />}
-              onClick={() => window.print()}
-              sx={{
-                width: { xs: "100%", sm: "auto" },
-                color: "#FFF8ED",
-                borderColor: "rgba(232, 217, 188, 0.5)",
-                bgcolor: "rgba(31, 42, 34, 0.45)",
-                "&:hover": {
-                  borderColor: "#E8D9BC",
-                  bgcolor: "rgba(31, 42, 34, 0.7)",
-                },
-              }}
-            >
-              Print
-            </Button>
-            <Button
-              variant="contained"
-              color="primary"
-              size="small"
-              disabled={pdfBusyAction === "download"}
-              startIcon={
-                pdfBusyAction === "download" ? (
-                  <CircularProgress size={14} color="inherit" />
-                ) : (
-                  <Download size={14} />
-                )
-              }
-              onClick={() => void handleDownloadPdf()}
-              sx={{ width: { xs: "100%", sm: "auto" } }}
-            >
-              {pdfBusyAction === "download" ? "Downloading..." : "Download PDF"}
-            </Button>
+              <Button
+                component={RouterLink}
+                to={ROUTES.inviteGroom}
+                size="small"
+                sx={{
+                  px: 1.75,
+                  py: 0.4,
+                  minHeight: 28,
+                  borderRadius: "999px",
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.04em",
+                  color: side === "groom" ? "#162019" : "#FFF8ED",
+                  bgcolor: side === "groom" ? "#E8D9BC" : "transparent",
+                  "&:hover": {
+                    bgcolor:
+                      side === "groom"
+                        ? "#F5E3BC"
+                        : "rgba(255, 248, 237, 0.1)",
+                  },
+                }}
+              >
+                Groom&apos;s Side
+              </Button>
+              <Button
+                component={RouterLink}
+                to={ROUTES.inviteBride}
+                size="small"
+                sx={{
+                  px: 1.75,
+                  py: 0.4,
+                  minHeight: 28,
+                  borderRadius: "999px",
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.04em",
+                  color: side === "bride" ? "#162019" : "#FFF8ED",
+                  bgcolor: side === "bride" ? "#E8D9BC" : "transparent",
+                  "&:hover": {
+                    bgcolor:
+                      side === "bride"
+                        ? "#F5E3BC"
+                        : "rgba(255, 248, 237, 0.1)",
+                  },
+                }}
+              >
+                Bride&apos;s Side
+              </Button>
+            </Box>
+          </Stack>
+
+          <Stack
+            direction="row"
+            spacing={0.85}
+            sx={{
+              width: { xs: "100%", sm: "auto" },
+              justifyContent: { xs: "center", sm: "flex-end" },
+              alignItems: "center",
+            }}
+          >
+            <Tooltip title={copied ? "Link Copied" : "Copy Invite Link"} arrow>
+              <IconButton
+                size="small"
+                aria-label="Copy Invite Link"
+                onClick={() => void handleCopyLink()}
+                sx={{
+                  width: 36,
+                  height: 36,
+                  color: copied ? "#F5E3BC" : "#FFF8ED",
+                  border: "1px solid rgba(232, 217, 188, 0.5)",
+                  bgcolor: "rgba(31, 42, 34, 0.45)",
+                  "&:hover": {
+                    borderColor: "#E8D9BC",
+                    bgcolor: "rgba(31, 42, 34, 0.75)",
+                  },
+                }}
+              >
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+              </IconButton>
+            </Tooltip>
+
+            <Tooltip title="Share PDF on WhatsApp" arrow>
+              <span>
+                <IconButton
+                  size="small"
+                  aria-label="Share PDF on WhatsApp"
+                  disabled={pdfBusyAction !== null}
+                  onClick={() => void handleSharePdf("whatsapp")}
+                  sx={{
+                    width: 36,
+                    height: 36,
+                    color: "#FFF8ED",
+                    border: "1px solid rgba(232, 217, 188, 0.5)",
+                    bgcolor: "rgba(31, 42, 34, 0.45)",
+                    "&:hover": {
+                      borderColor: "#E8D9BC",
+                      bgcolor: "rgba(31, 42, 34, 0.75)",
+                    },
+                  }}
+                >
+                  {pdfBusyAction === "whatsapp" ? (
+                    <CircularProgress size={16} color="inherit" />
+                  ) : (
+                    <Box
+                      component="svg"
+                      viewBox="0 0 24 24"
+                      sx={{ width: 17, height: 17 }}
+                      fill="currentColor"
+                    >
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
+                    </Box>
+                  )}
+                </IconButton>
+              </span>
+            </Tooltip>
+
+            <Tooltip title="Share Venue Locations" arrow>
+              <IconButton
+                size="small"
+                aria-label="Share Venue Locations"
+                onClick={() => setLocationDialogOpen(true)}
+                sx={{
+                  width: 36,
+                  height: 36,
+                  color: "#FFF8ED",
+                  border: "1px solid rgba(232, 217, 188, 0.5)",
+                  bgcolor: "rgba(31, 42, 34, 0.45)",
+                  "&:hover": {
+                    borderColor: "#E8D9BC",
+                    bgcolor: "rgba(31, 42, 34, 0.75)",
+                  },
+                }}
+              >
+                <MapPin size={16} />
+              </IconButton>
+            </Tooltip>
+
+            <Tooltip title="Print Invitation" arrow>
+              <IconButton
+                size="small"
+                aria-label="Print Invitation"
+                onClick={() => window.print()}
+                sx={{
+                  width: 36,
+                  height: 36,
+                  color: "#FFF8ED",
+                  border: "1px solid rgba(232, 217, 188, 0.5)",
+                  bgcolor: "rgba(31, 42, 34, 0.45)",
+                  "&:hover": {
+                    borderColor: "#E8D9BC",
+                    bgcolor: "rgba(31, 42, 34, 0.75)",
+                  },
+                }}
+              >
+                <Printer size={16} />
+              </IconButton>
+            </Tooltip>
+
+            <Tooltip title="Download Invitation PDF" arrow>
+              <span>
+                <IconButton
+                  size="small"
+                  aria-label="Download Invitation PDF"
+                  disabled={pdfBusyAction === "download"}
+                  onClick={() => void handleDownloadPdf()}
+                  sx={{
+                    width: 36,
+                    height: 36,
+                    color: "#FFFDF9",
+                    bgcolor: "primary.main",
+                    "&:hover": {
+                      bgcolor: "primary.dark",
+                    },
+                  }}
+                >
+                  {pdfBusyAction === "download" ? (
+                    <CircularProgress size={16} color="inherit" />
+                  ) : (
+                    <Download size={16} />
+                  )}
+                </IconButton>
+              </span>
+            </Tooltip>
           </Stack>
         </Stack>
 
@@ -2504,28 +2596,9 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               onClick: () => void handleSharePdf("whatsapp"),
             },
             {
-              label: pdfBusyAction === "instagram" ? "Sharing" : "Insta",
-              disabled: pdfBusyAction !== null,
-              icon:
-                pdfBusyAction === "instagram" ? (
-                  <CircularProgress size={16} color="inherit" />
-                ) : (
-                  <Box
-                    component="svg"
-                    viewBox="0 0 24 24"
-                    sx={{ width: 18, height: 18 }}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </Box>
-                ),
-              onClick: () => void handleSharePdf("instagram"),
+              label: "Location",
+              icon: <MapPin size={18} />,
+              onClick: () => setLocationDialogOpen(true),
             },
             {
               label: "Home",
@@ -2570,33 +2643,15 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               to: ROUTES.home,
             },
             {
-              label: pdfBusyAction === "facebook" ? "Sharing" : "Facebook",
-              disabled: pdfBusyAction !== null,
-              icon:
-                pdfBusyAction === "facebook" ? (
-                  <CircularProgress size={16} color="inherit" />
-                ) : (
-                  <Box
-                    component="svg"
-                    viewBox="0 0 24 24"
-                    sx={{ width: 18, height: 18 }}
-                    fill="currentColor"
-                  >
-                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                  </Box>
-                ),
-              onClick: () => void handleSharePdf("facebook"),
+              label: side === "groom" ? "Bride" : "Groom",
+              icon: <Crown size={18} />,
+              component: RouterLink as React.ElementType,
+              to: side === "groom" ? ROUTES.inviteBride : ROUTES.inviteGroom,
             },
             {
-              label: pdfBusyAction === "sms" ? "Sharing" : "Message",
-              disabled: pdfBusyAction !== null,
-              icon:
-                pdfBusyAction === "sms" ? (
-                  <CircularProgress size={16} color="inherit" />
-                ) : (
-                  <MessageSquare size={18} />
-                ),
-              onClick: () => void handleSharePdf("sms"),
+              label: "Print",
+              icon: <Printer size={18} />,
+              onClick: () => window.print(),
             },
             {
               label: pdfBusyAction === "download" ? "Saving" : "Download",
