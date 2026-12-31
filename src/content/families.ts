@@ -177,6 +177,10 @@ export const GROOM_FAMILY: FamilyDirectory = {
     "Srimati Mamana",
     "Sri Arab",
   ],
+  otherCousinPhotos: {
+    "Srimati Mamana": "/images/families/groom/cousin-mamana.webp",
+    "Sri Arab": "/images/families/groom/cousin-arab.webp",
+  },
   cousinsChildren: [
     { id: "gf-kid-1", name: "Sushree", relationship: "Daughter of Cousins" },
     { id: "gf-kid-2", name: "Sarika", relationship: "Daughter of Cousins" },
@@ -199,6 +203,9 @@ export const GROOM_FAMILY: FamilyDirectory = {
     "Sri Karunakar",
     "Kessia 2",
   ],
+  otherExtendedFamilyPhotos: {
+    "Sri Jajati Keshari": "/images/families/groom/extended-jajati-keshari.webp",
+  },
   pendingItems: [
     "Additional groom-side relatives — Pending",
     "Additional cousin details — Pending",

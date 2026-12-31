@@ -93,6 +93,7 @@ export interface FamilyDirectory {
   otherCousinPhotos?: Record<string, string>;
   cousinsChildren?: FamilyMember[];
   otherExtendedFamily?: string[];
+  otherExtendedFamilyPhotos?: Record<string, string>;
   pets?: PetMember[];
   pendingItems: string[];
 }

@@ -312,6 +312,7 @@ const FamilySideBlock: React.FC<FamilySideBlockProps> = ({
                     id: `${directory.side}-extended-${idx}`,
                     name,
                     relationship: "Extended Family",
+                    photoUrl: directory.otherExtendedFamilyPhotos?.[name],
                   }))}
                   compact
                   columns={{ xs: 6, sm: 3, md: 2 }}
