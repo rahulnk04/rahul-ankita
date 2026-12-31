@@ -200,40 +200,560 @@ const LaurelMonogram: React.FC<{ monogram: string }> = ({ monogram }) => (
   </Box>
 );
 
+const PeacockFeatherCornerSvg: React.FC<{
+  position: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+}> = ({ position }) => {
+  const isTop = position.startsWith("top");
+  const isLeft = position.endsWith("left");
+  const rotation =
+    position === "top-right"
+      ? "rotate(0deg)"
+      : position === "top-left"
+        ? "scaleX(-1)"
+        : position === "bottom-left"
+          ? "rotate(180deg)"
+          : "scaleY(-1)";
+  return (
+    <Box
+      component="svg"
+      viewBox="0 0 90 90"
+      aria-hidden="true"
+      sx={{
+        position: "absolute",
+        top: isTop ? 10 : "auto",
+        bottom: !isTop ? 10 : "auto",
+        left: isLeft ? 10 : "auto",
+        right: !isLeft ? 10 : "auto",
+        width: { xs: 56, sm: 76 },
+        height: { xs: 56, sm: 76 },
+        transform: rotation,
+        opacity: 0.72,
+        pointerEvents: "none",
+      }}
+    >
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {/* Feather Quill Stem */}
+        <path
+          d="M78 12 Q52 34, 24 68"
+          stroke="#AA7A32"
+          strokeWidth="1.25"
+        />
+        {/* Delicate Emerald & Gold Barbs */}
+        {[
+          "M68 18 Q56 14, 48 20",
+          "M62 24 Q48 20, 40 28",
+          "M56 30 Q42 28, 34 37",
+          "M50 37 Q36 37, 29 46",
+          "M69 20 Q74 32, 66 40",
+          "M63 26 Q68 39, 59 47",
+          "M57 33 Q61 46, 51 54",
+          "M51 40 Q54 53, 44 61",
+        ].map((d, idx) => (
+          <path
+            key={idx}
+            d={d}
+            stroke={idx % 2 === 0 ? "#2E6F5E" : "#AA7A32"}
+            strokeWidth="0.9"
+            opacity="0.7"
+          />
+        ))}
+        {/* Peacock Feather Eye (Mor Pankh) */}
+        <ellipse
+          cx="60"
+          cy="26"
+          rx="11"
+          ry="14"
+          transform="rotate(42 60 26)"
+          fill="#2E6F5E"
+          fillOpacity="0.22"
+          stroke="#2E6F5E"
+          strokeWidth="1"
+        />
+        <ellipse
+          cx="60"
+          cy="26"
+          rx="7.5"
+          ry="10"
+          transform="rotate(42 60 26)"
+          fill="#C99B55"
+          fillOpacity="0.35"
+          stroke="#AA7A32"
+          strokeWidth="0.9"
+        />
+        <ellipse
+          cx="60"
+          cy="26"
+          rx="4.2"
+          ry="5.8"
+          transform="rotate(42 60 26)"
+          fill="#1B4D7A"
+          fillOpacity="0.78"
+        />
+        <circle cx="61" cy="25" r="1.4" fill="#FFF8ED" opacity="0.9" />
+      </g>
+    </Box>
+  );
+};
+
+const KrishnaBansuriSvg: React.FC = () => (
+  <Box
+    component="svg"
+    viewBox="0 0 280 54"
+    aria-hidden="true"
+    sx={{
+      width: { xs: 210, sm: 260 },
+      height: { xs: 42, sm: 50 },
+      my: 0.25,
+    }}
+  >
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      {/* Flowing Silk Tassel / Ribbon from Bansuri */}
+      <path
+        d="M52 31 Q38 42, 24 38 Q16 36, 12 43"
+        stroke="#C97B63"
+        strokeWidth="1.2"
+        opacity="0.75"
+      />
+      <path
+        d="M52 32 Q42 46, 32 47"
+        stroke="#AA7A32"
+        strokeWidth="1.1"
+        opacity="0.7"
+      />
+      <circle cx="12" cy="43" r="1.8" fill="#E5A93B" />
+      <circle cx="32" cy="47" r="1.6" fill="#C97B63" />
+
+      {/* Bamboo Bansuri (Flute) Body */}
+      <g transform="rotate(-5 140 27)">
+        <rect
+          x="36"
+          y="23"
+          width="208"
+          height="8.5"
+          rx="4.2"
+          fill="#E8C684"
+          fillOpacity="0.45"
+          stroke="#9E6E24"
+          strokeWidth="1.25"
+        />
+        {/* Golden Decorative Rings */}
+        {[46, 78, 198, 232].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1="23"
+            x2={x}
+            y2="31.5"
+            stroke="#8E6222"
+            strokeWidth="1.5"
+          />
+        ))}
+        {/* Flute Finger Holes */}
+        {[106, 121, 136, 151, 166, 181].map((cx) => (
+          <circle key={cx} cx={cx} cy="27.2" r="1.7" fill="#4C3024" opacity="0.82" />
+        ))}
+        {/* Blow Hole */}
+        <circle cx="62" cy="27.2" r="2.1" fill="#4C3024" opacity="0.85" />
+      </g>
+
+      {/* Mor Pankh (Peacock Feather) Tucked into the Bansuri */}
+      <g transform="translate(178, 4) rotate(12)">
+        <path d="M4 28 Q24 18, 44 10" stroke="#AA7A32" strokeWidth="1.1" />
+        {[
+          "M14 23 Q22 13, 30 10",
+          "M22 20 Q30 10, 38 7",
+          "M16 24 Q28 28, 36 22",
+          "M24 20 Q36 24, 44 18",
+        ].map((d, i) => (
+          <path
+            key={i}
+            d={d}
+            stroke={i % 2 === 0 ? "#2E6F5E" : "#AA7A32"}
+            strokeWidth="0.9"
+            opacity="0.78"
+          />
+        ))}
+        <ellipse
+          cx="41"
+          cy="11"
+          rx="9"
+          ry="6.5"
+          transform="rotate(-18 41 11)"
+          fill="#2E6F5E"
+          fillOpacity="0.28"
+          stroke="#2E6F5E"
+          strokeWidth="0.9"
+        />
+        <ellipse
+          cx="41"
+          cy="11"
+          rx="6"
+          ry="4.2"
+          transform="rotate(-18 41 11)"
+          fill="#D2A65A"
+          fillOpacity="0.45"
+        />
+        <ellipse
+          cx="41"
+          cy="11"
+          rx="3.4"
+          ry="2.5"
+          transform="rotate(-18 41 11)"
+          fill="#1B4D7A"
+          fillOpacity="0.85"
+        />
+        <circle cx="42" cy="10.5" r="1" fill="#FFF8ED" />
+      </g>
+    </g>
+  </Box>
+);
+
 const ChandelierSwagSvg: React.FC = () => (
   <Box
     component="svg"
-    viewBox="0 0 220 56"
+    viewBox="0 0 360 76"
     aria-hidden="true"
     sx={{
-      width: { xs: 170, sm: 210 },
-      height: 50,
+      width: { xs: 250, sm: 330 },
+      height: { xs: 54, sm: 68 },
       color: "primary.main",
-      mb: 0.5,
+      mb: 0.25,
     }}
   >
     <g
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.2"
+      strokeWidth="1.15"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {/* Draped Curtains */}
-      <path d="M10 8 Q55 34 95 16" opacity="0.65" />
-      <path d="M210 8 Q165 34 125 16" opacity="0.65" />
-      {/* Chandelier */}
-      <path d="M110 2 L110 14" />
-      <path d="M84 26 C94 18, 126 18, 136 26" />
-      <path d="M72 33 C88 24, 132 24, 148 33" />
-      <path d="M84 26 L84 19 M110 20 L110 13 M136 26 L136 19" />
-      <circle cx="84" cy="17" r="1.6" fill="currentColor" />
-      <circle cx="110" cy="11" r="1.8" fill="currentColor" />
-      <circle cx="136" cy="17" r="1.6" fill="currentColor" />
-      <path d="M94 34 L94 42 M110 34 L110 47 M126 34 L126 42" opacity="0.7" />
-      <circle cx="94" cy="44" r="1.2" fill="currentColor" opacity="0.7" />
-      <circle cx="110" cy="49" r="1.5" fill="currentColor" opacity="0.7" />
-      <circle cx="126" cy="44" r="1.2" fill="currentColor" opacity="0.7" />
+      {/* Draped Silk Swags */}
+      <path d="M12 10 Q75 46 144 16" opacity="0.65" />
+      <path d="M12 14 Q75 50 144 20" opacity="0.32" />
+      <path d="M348 10 Q285 46 216 16" opacity="0.65" />
+      <path d="M348 14 Q285 50 216 20" opacity="0.32" />
+
+      {/* Hanging Floral & Pearl Toran Strands */}
+      {[42, 68, 96, 264, 292, 318].map((x, idx) => {
+        const drop = idx % 2 === 0 ? 22 : 16;
+        const startY = idx === 0 || idx === 5 ? 24 : idx === 1 || idx === 4 ? 30 : 28;
+        return (
+          <g key={x} opacity="0.72">
+            <line x1={x} y1={startY} x2={x} y2={startY + drop} />
+            <circle cx={x} cy={startY + drop + 3} r="2.2" fill="#E8B89A" />
+          </g>
+        );
+      })}
+
+      {/* Left & Right Floral Rosettes with Sage Leaves */}
+      {[
+        { cx: 18, cy: 11, flip: 1 },
+        { cx: 342, cy: 11, flip: -1 },
+      ].map((pos) => (
+        <g
+          key={pos.cx}
+          transform={`translate(${pos.cx}, ${pos.cy}) scale(${pos.flip}, 1)`}
+        >
+          <path
+            d="M4 2 C11 -2, 16 1, 18 5 C12 7, 7 6, 4 2 Z"
+            fill="#82906D"
+            fillOpacity="0.45"
+            stroke="#6F7D5B"
+            strokeWidth="0.9"
+          />
+          <path
+            d="M2 6 C4 14, 9 17, 14 16 C12 10, 7 7, 2 6 Z"
+            fill="#82906D"
+            fillOpacity="0.45"
+            stroke="#6F7D5B"
+            strokeWidth="0.9"
+          />
+          <circle cx="0" cy="0" r="5" fill="#F2C8AC" stroke="currentColor" />
+          <circle cx="0" cy="0" r="1.8" fill="currentColor" />
+        </g>
+      ))}
+
+      {/* Ornate Central Chandelier */}
+      <path d="M180 4 L180 18" />
+      <circle cx="180" cy="4" r="2" fill="currentColor" />
+      <path d="M148 31 C160 20, 200 20, 212 31" />
+      <path d="M134 39 C154 27, 206 27, 226 39" />
+      <path d="M148 31 L148 22 M164 25 L164 17 M180 23 L180 14 M196 25 L196 17 M212 31 L212 22" />
+      {[148, 164, 180, 196, 212].map((cx, idx) => (
+        <ellipse
+          key={cx}
+          cx={cx}
+          cy={idx === 2 ? 11 : idx === 1 || idx === 3 ? 14 : 19}
+          rx="1.6"
+          ry="2.6"
+          fill="#E5A93B"
+          stroke="currentColor"
+          strokeWidth="0.7"
+        />
+      ))}
+      <path d="M158 41 L158 51 M180 41 L180 57 M202 41 L202 51" opacity="0.75" />
+      <circle cx="158" cy="54" r="1.5" fill="currentColor" opacity="0.75" />
+      <circle cx="180" cy="60" r="2" fill="currentColor" opacity="0.85" />
+      <circle cx="202" cy="54" r="1.5" fill="currentColor" opacity="0.75" />
+    </g>
+  </Box>
+);
+
+const FeaturedCornerSvg: React.FC<{
+  corner: "tl" | "tr" | "bl" | "br";
+}> = ({ corner }) => {
+  const sx = corner === "tr" || corner === "br" ? -1 : 1;
+  const sy = corner === "bl" || corner === "br" ? -1 : 1;
+  return (
+    <Box
+      component="svg"
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      sx={{
+        position: "absolute",
+        width: { xs: 42, sm: 54 },
+        height: { xs: 42, sm: 54 },
+        top: corner.startsWith("t") ? 8 : "auto",
+        bottom: corner.startsWith("b") ? 8 : "auto",
+        left: corner.endsWith("l") ? 8 : "auto",
+        right: corner.endsWith("r") ? 8 : "auto",
+        transform: `scale(${sx}, ${sy})`,
+        color: "primary.main",
+        opacity: 0.72,
+        pointerEvents: "none",
+      }}
+    >
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 44 C5 22, 22 5, 44 4" opacity="0.6" />
+        <path
+          d="M14 14 C22 10, 29 12, 32 18 C25 20, 18 19, 14 14 Z"
+          fill="#82906D"
+          fillOpacity="0.35"
+          stroke="#6F7D5B"
+        />
+        <path
+          d="M13 15 C9 23, 11 30, 17 33 C19 26, 18 19, 13 15 Z"
+          fill="#82906D"
+          fillOpacity="0.35"
+          stroke="#6F7D5B"
+        />
+        <circle cx="12" cy="12" r="4.5" fill="#F2C8AC" />
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+        <circle cx="38" cy="9" r="1.4" fill="currentColor" opacity="0.65" />
+        <circle cx="9" cy="38" r="1.4" fill="currentColor" opacity="0.65" />
+      </g>
+    </Box>
+  );
+};
+
+const FeaturedMandalaWatermarkSvg: React.FC = () => (
+  <Box
+    component="svg"
+    viewBox="0 0 240 240"
+    aria-hidden="true"
+    sx={{
+      position: "absolute",
+      top: "52%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: { xs: 210, sm: 270 },
+      height: { xs: 210, sm: 270 },
+      color: "primary.main",
+      opacity: 0.075,
+      pointerEvents: "none",
+    }}
+  >
+    <g fill="none" stroke="currentColor" strokeWidth="1">
+      <circle cx="120" cy="120" r="108" strokeDasharray="3 5" />
+      <circle cx="120" cy="120" r="96" />
+      <circle cx="120" cy="120" r="68" />
+      <circle cx="120" cy="120" r="34" />
+      {Array.from({ length: 16 }).map((_, i) => {
+        const angle = (i * 360) / 16;
+        return (
+          <g key={i} transform={`rotate(${angle} 120 120)`}>
+            <path d="M120 24 C128 42, 128 58, 120 72 C112 58, 112 42, 120 24 Z" />
+            <path d="M120 76 C125 88, 125 98, 120 108 C115 98, 115 88, 120 76 Z" />
+            <circle cx="120" cy="15" r="2.2" fill="currentColor" />
+          </g>
+        );
+      })}
+    </g>
+  </Box>
+);
+
+const FeaturedSideGarlandSvg: React.FC<{ side: "left" | "right" }> = ({
+  side,
+}) => (
+  <Box
+    component="svg"
+    viewBox="0 0 44 190"
+    aria-hidden="true"
+    sx={{
+      position: "absolute",
+      top: "50%",
+      left: side === "left" ? { xs: 4, sm: 12 } : "auto",
+      right: side === "right" ? { xs: 4, sm: 12 } : "auto",
+      transform: `translateY(-50%) scaleX(${side === "right" ? -1 : 1})`,
+      width: { xs: 26, sm: 38 },
+      height: { xs: 130, sm: 175 },
+      color: "primary.main",
+      opacity: { xs: 0.42, sm: 0.65 },
+      pointerEvents: "none",
+    }}
+  >
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.05"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Vertical Vine Stem */}
+      <path d="M14 8 C20 45, 10 85, 18 125 C22 148, 14 168, 14 182" opacity="0.65" />
+      {/* Hanging Temple Bell & Blossoms */}
+      {[28, 66, 106, 146].map((y, idx) => (
+        <g key={y}>
+          <path
+            d={`M15 ${y} C24 ${y - 6}, 30 ${y - 3}, 33 ${y + 3} C26 ${y + 5}, 20 ${y + 4}, 15 ${y} Z`}
+            fill="#82906D"
+            fillOpacity="0.35"
+            stroke="#6F7D5B"
+          />
+          <circle
+            cx={idx % 2 === 0 ? 11 : 21}
+            cy={y + 14}
+            r="4"
+            fill="#F2C8AC"
+          />
+          <circle
+            cx={idx % 2 === 0 ? 11 : 21}
+            cy={y + 14}
+            r="1.3"
+            fill="currentColor"
+          />
+        </g>
+      ))}
+      {/* Bottom Auspicious Kalash / Bell Finial */}
+      <path d="M10 176 L18 176 L20 183 L8 183 Z" fill="#C99B55" fillOpacity="0.45" />
+      <circle cx="14" cy="186" r="1.8" fill="currentColor" />
+    </g>
+  </Box>
+);
+
+const FeaturedArchCanopySvg: React.FC = () => (
+  <Box
+    component="svg"
+    viewBox="0 0 420 56"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    sx={{
+      position: "absolute",
+      top: 6,
+      left: "50%",
+      transform: "translateX(-50%)",
+      width: "92%",
+      height: { xs: 38, sm: 50 },
+      color: "primary.main",
+      opacity: 0.42,
+      pointerEvents: "none",
+    }}
+  >
+    <g fill="none" stroke="currentColor" strokeWidth="1">
+      <path d="M8 46 Q42 8, 84 28 Q126 4, 168 24 Q210 2, 252 24 Q294 4, 336 28 Q378 8, 412 46" />
+      <path
+        d="M16 50 Q48 16, 86 33 Q126 11, 168 29 Q210 9, 252 29 Q294 11, 334 33 Q372 16, 404 50"
+        strokeDasharray="2.5 4"
+        opacity="0.7"
+      />
+      {[84, 168, 210, 252, 336].map((cx, i) => (
+        <circle
+          key={cx}
+          cx={cx}
+          cy={i === 2 ? 12 : i === 1 || i === 3 ? 25 : 29}
+          r="2"
+          fill="#E8B89A"
+        />
+      ))}
+    </g>
+  </Box>
+);
+
+const FeaturedKalashFooterSvg: React.FC = () => (
+  <Box
+    component="svg"
+    viewBox="0 0 320 42"
+    aria-hidden="true"
+    sx={{
+      width: { xs: 220, sm: 290 },
+      height: 36,
+      color: "primary.main",
+      mt: 0.5,
+      opacity: 0.85,
+    }}
+  >
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.05"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Flanking Paisley & Dotted Flourishes */}
+      <path d="M12 24 C42 24, 62 14, 88 24 C106 31, 122 26, 134 24" opacity="0.55" />
+      <path d="M308 24 C278 24, 258 14, 232 24 C214 31, 198 26, 186 24" opacity="0.55" />
+      <circle cx="52" cy="19" r="2" fill="#E8B89A" />
+      <circle cx="268" cy="19" r="2" fill="#E8B89A" />
+      <circle cx="106" cy="24" r="1.5" fill="currentColor" opacity="0.6" />
+      <circle cx="214" cy="24" r="1.5" fill="currentColor" opacity="0.6" />
+
+      {/* Center Auspicious Kalash with Mango Leaves & Coconut */}
+      <path d="M150 18 C144 12, 141 9, 145 7 C149 8, 152 12, 154 17" fill="#82906D" fillOpacity="0.4" stroke="#6F7D5B" />
+      <path d="M170 18 C176 12, 179 9, 175 7 C171 8, 168 12, 166 17" fill="#82906D" fillOpacity="0.4" stroke="#6F7D5B" />
+      <path d="M160 15 C158 9, 160 5, 160 4 C160 5, 162 9, 160 15" fill="#82906D" fillOpacity="0.4" stroke="#6F7D5B" />
+      {/* Coconut */}
+      <circle cx="160" cy="14" r="4.5" fill="#C99B55" fillOpacity="0.35" />
+      {/* Kalash Pot */}
+      <path d="M152 19 L168 19 L165 22 C171 25, 171 34, 164 36 L156 36 C149 34, 149 25, 155 22 Z" fill="#E8C3A7" fillOpacity="0.45" />
+      <path d="M154 36 L166 36 L168 39 L152 39 Z" fill="#C99B55" fillOpacity="0.4" />
+      {/* Sacred Tilak Dot */}
+      <circle cx="160" cy="28" r="1.6" fill="currentColor" />
+    </g>
+  </Box>
+);
+
+const DiyaDividerSvg: React.FC = () => (
+  <Box
+    component="svg"
+    viewBox="0 0 260 22"
+    aria-hidden="true"
+    sx={{ width: { xs: 200, sm: 240 }, height: 20, color: "primary.main" }}
+  >
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <line x1="8" y1="13" x2="94" y2="13" opacity="0.5" />
+      <line x1="166" y1="13" x2="252" y2="13" opacity="0.5" />
+      {/* Left Diya */}
+      <path d="M102 13 C106 18, 116 18, 120 13 Z" fill="#C99B55" fillOpacity="0.35" />
+      <path d="M111 4 C113 7, 113 10, 111 12 C109 10, 109 7, 111 4 Z" fill="#E5A93B" />
+      {/* Center Lotus */}
+      <path d="M130 7 C133 11, 133 15, 130 17 C127 15, 127 11, 130 7 Z" fill="#E8B89A" fillOpacity="0.65" />
+      <path d="M130 16 C125 14, 123 11, 125 9 C127 10, 129 13, 130 16 Z" opacity="0.7" />
+      <path d="M130 16 C135 14, 137 11, 135 9 C133 10, 131 13, 130 16 Z" opacity="0.7" />
+      {/* Right Diya */}
+      <path d="M140 13 C144 18, 154 18, 158 13 Z" fill="#C99B55" fillOpacity="0.35" />
+      <path d="M149 4 C151 7, 151 10, 149 12 C147 10, 147 7, 149 4 Z" fill="#E5A93B" />
     </g>
   </Box>
 );
@@ -321,6 +841,126 @@ const StationerySheet: React.FC<{
       <CornerGarland position="top-right" />
       <CornerGarland position="bottom-left" />
       <CornerGarland position="bottom-right" />
+      <PeacockFeatherCornerSvg position="top-left" />
+      <PeacockFeatherCornerSvg position="top-right" />
+      <PeacockFeatherCornerSvg position="bottom-left" />
+      <PeacockFeatherCornerSvg position="bottom-right" />
+      {/* Subtle Background Bansuri & Mor Pankh Accents in Free Margin Space */}
+      {[
+        { top: "14%", left: { xs: -14, sm: 6 }, rotate: "-32deg", opacity: 0.34, scale: 0.88 },
+        { top: "38%", right: { xs: -14, sm: 6 }, rotate: "28deg", opacity: 0.32, scale: 0.92 },
+        { top: "58%", left: { xs: -14, sm: 6 }, rotate: "-145deg", opacity: 0.3, scale: 0.86 },
+        { top: "76%", right: { xs: -14, sm: 6 }, rotate: "142deg", opacity: 0.34, scale: 0.9 },
+      ].map((f, idx) => (
+        <Box
+          key={idx}
+          aria-hidden="true"
+          sx={{
+            position: "absolute",
+            top: f.top,
+            left: f.left,
+            right: f.right,
+            transform: `rotate(${f.rotate}) scale(${f.scale})`,
+            opacity: f.opacity,
+            pointerEvents: "none",
+            zIndex: 0,
+            width: { xs: 52, sm: 72 },
+            height: { xs: 52, sm: 72 },
+          }}
+        >
+          <Box
+            component="svg"
+            viewBox="0 0 90 90"
+            sx={{ width: "100%", height: "100%" }}
+          >
+            <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path
+                d="M78 12 Q52 34, 24 68"
+                stroke="#AA7A32"
+                strokeWidth="1.25"
+              />
+              {[
+                "M68 18 Q56 14, 48 20",
+                "M62 24 Q48 20, 40 28",
+                "M56 30 Q42 28, 34 37",
+                "M50 37 Q36 37, 29 46",
+                "M69 20 Q74 32, 66 40",
+                "M63 26 Q68 39, 59 47",
+                "M57 33 Q61 46, 51 54",
+                "M51 40 Q54 53, 44 61",
+              ].map((d, bi) => (
+                <path
+                  key={bi}
+                  d={d}
+                  stroke={bi % 2 === 0 ? "#2E6F5E" : "#AA7A32"}
+                  strokeWidth="0.9"
+                  opacity="0.7"
+                />
+              ))}
+              <ellipse
+                cx="60"
+                cy="26"
+                rx="11"
+                ry="14"
+                transform="rotate(42 60 26)"
+                fill="#2E6F5E"
+                fillOpacity="0.22"
+                stroke="#2E6F5E"
+                strokeWidth="1"
+              />
+              <ellipse
+                cx="60"
+                cy="26"
+                rx="7.5"
+                ry="10"
+                transform="rotate(42 60 26)"
+                fill="#C99B55"
+                fillOpacity="0.35"
+                stroke="#AA7A32"
+                strokeWidth="0.9"
+              />
+              <ellipse
+                cx="60"
+                cy="26"
+                rx="4.2"
+                ry="5.8"
+                transform="rotate(42 60 26)"
+                fill="#1B4D7A"
+                fillOpacity="0.78"
+              />
+              <circle cx="61" cy="25" r="1.4" fill="#FFF8ED" opacity="0.9" />
+            </g>
+          </Box>
+        </Box>
+      ))}
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          top: "26%",
+          left: { xs: -38, sm: -22 },
+          transform: "rotate(-68deg)",
+          opacity: 0.22,
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      >
+        <KrishnaBansuriSvg />
+      </Box>
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          bottom: "24%",
+          right: { xs: -38, sm: -22 },
+          transform: "rotate(112deg)",
+          opacity: 0.22,
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      >
+        <KrishnaBansuriSvg />
+      </Box>
       <Box sx={{ position: "relative", zIndex: 1 }}>{children}</Box>
     </Box>
   </motion.div>
@@ -470,7 +1110,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   const [locationDialogOpen, setLocationDialogOpen] = useState(false);
   const [websiteShareOpen, setWebsiteShareOpen] = useState(false);
   const [pdfBusyAction, setPdfBusyAction] = useState<
-    "download" | "whatsapp" | "instagram" | "facebook" | "sms" | null
+    "download" | "whatsapp" | "instagram" | "facebook" | "sms" | "native" | null
   >(null);
   const [videoBusyAction, setVideoBusyAction] = useState<string | null>(null);
   const cachedPdfFileRef = useRef<File | null>(null);
@@ -715,7 +1355,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   };
 
   const handleSharePdf = async (
-    channel: "whatsapp" | "instagram" | "facebook" | "sms",
+    channel: "whatsapp" | "instagram" | "facebook" | "sms" | "native",
   ) => {
     if (
       typeof navigator !== "undefined" &&
@@ -736,6 +1376,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
           });
           return;
         }
+        await navigator.share({
+          title: config.pageTitle,
+          text: shareFullText,
+          url: pdfUrl,
+        });
+        return;
       } catch {
         // User cancelled or share sheet unavailable
         return;
@@ -745,7 +1391,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
     }
 
     if (typeof window === "undefined") return;
-    if (channel === "whatsapp")
+    if (channel === "whatsapp" || channel === "native")
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     else if (channel === "facebook")
       window.open(facebookUrl, "_blank", "noopener,noreferrer");
@@ -841,6 +1487,361 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
       "Sindoor Convention & Residency, Plot No. 1122/225, Cuttack–Puri Bypass Road, Bhubaneswar, Odisha – 751002",
     details: "Grand evening wedding reception.",
   });
+
+  const weddingEvent = {
+    title: "WEDDING",
+    icon: <Crown size={15} color="#8E6222" />,
+    heroDate: "29 JANUARY 2027",
+    dateLine: "Friday · 29 January 2027",
+    timeLine: "7:00 PM onwards",
+    featuredDateTime: "Friday · 7:00 PM onwards",
+    venueName: "Prakash Mandap and Conference Hall",
+    venueAddress: "Baruneswar Road, Murbil, Jajpur, Odisha – 755027",
+    attire: "Attire: Traditional Ethnic & Silk",
+    imageUrl: "/images/events/wedding-ceremony.webp",
+    imageAlt: "Wedding Ceremony",
+    mapsUrl: resolveVenueMapsUrl(VENUES["prakash-mandap"]),
+    calUrl: weddingCalUrl,
+  };
+
+  const receptionEvent = {
+    title: "RECEPTION",
+    icon: <Wine size={15} color="#8E6222" />,
+    heroDate: "31 JANUARY 2027",
+    dateLine: "Sunday · 31 January 2027",
+    timeLine: "7:00 PM onwards",
+    featuredDateTime: "Sunday · 7:00 PM onwards",
+    venueName: "Sindoor Convention & Residency",
+    venueAddress:
+      "Plot No. 1122/225, Cuttack–Puri Bypass Road, Near SR Valley, Bhubaneswar, Odisha – 751002",
+    attire: "Attire: Evening Ethnic & Festive Gala",
+    imageUrl: "/images/events/reception.webp",
+    imageAlt: "Wedding Reception",
+    mapsUrl: resolveVenueMapsUrl(VENUES["sindoor-convention"]),
+    calUrl: receptionCalUrl,
+  };
+
+  const renderSecondaryEvent = (ev: typeof weddingEvent) => (
+    <Grid
+      container
+      spacing={3}
+      sx={{ alignItems: "center", width: "100%" }}
+    >
+      <Grid size={{ xs: 12, sm: 5 }}>
+        <Box
+          sx={{
+            p: 0.75,
+            borderRadius: "12px",
+            bgcolor: "#FFFDF9",
+            border: "1px solid rgba(170, 122, 50, 0.35)",
+            boxShadow: "0 10px 26px rgba(41, 37, 31, 0.08)",
+          }}
+        >
+          <Box
+            component="img"
+            src={resolveAssetUrl(ev.imageUrl)}
+            alt={ev.imageAlt}
+            sx={{
+              width: "100%",
+              borderRadius: "8px",
+              display: "block",
+              aspectRatio: "16 / 10",
+              objectFit: "cover",
+            }}
+          />
+        </Box>
+      </Grid>
+      <Grid size={{ xs: 12, sm: 7 }}>
+        <Stack
+          spacing={0.9}
+          sx={{
+            pl: { sm: 2 },
+            borderLeft: { sm: "1px solid rgba(170, 122, 50, 0.35)" },
+          }}
+        >
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <LeafPair />
+            {ev.icon}
+            <Typography
+              sx={{
+                fontFamily: '"Cormorant Garamond", Georgia, serif',
+                fontWeight: 600,
+                fontSize: "1.18rem",
+                letterSpacing: "0.2em",
+                color: "primary.dark",
+              }}
+            >
+              {ev.title}
+            </Typography>
+            <LeafPair flip />
+          </Stack>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <Calendar size={15} color="#8E6222" />
+            <Typography
+              sx={{
+                fontFamily: '"Cormorant Garamond", Georgia, serif',
+                fontSize: "1.08rem",
+                fontWeight: 600,
+              }}
+            >
+              {ev.dateLine}
+            </Typography>
+          </Stack>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <Clock size={15} color="#8E6222" />
+            <Typography
+              sx={{
+                fontFamily: '"Cormorant Garamond", Georgia, serif',
+                fontSize: "1.05rem",
+              }}
+            >
+              {ev.timeLine}
+            </Typography>
+          </Stack>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: "flex-start" }}
+          >
+            <MapPin
+              size={15}
+              color="#8E6222"
+              style={{ marginTop: 4, flexShrink: 0 }}
+            />
+            <Box>
+              <Typography
+                sx={{
+                  fontFamily: '"Cormorant Garamond", Georgia, serif',
+                  fontWeight: 700,
+                  fontSize: "1.1rem",
+                }}
+              >
+                {ev.venueName}
+              </Typography>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{
+                  fontFamily: '"Cormorant Garamond", Georgia, serif',
+                  fontSize: "0.98rem",
+                }}
+              >
+                {ev.venueAddress}
+              </Typography>
+            </Box>
+          </Stack>
+          <Chip
+            icon={<Sparkles size={12} />}
+            label={ev.attire}
+            size="small"
+            sx={{
+              alignSelf: "flex-start",
+              bgcolor: "champagne.light",
+              color: "primary.dark",
+              border: "1px solid rgba(170, 122, 50, 0.3)",
+              fontSize: "0.72rem",
+            }}
+          />
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={1}
+            useFlexGap
+            sx={{
+              pt: 0.5,
+              width: { xs: "100%", sm: "auto" },
+              flexWrap: "wrap",
+              "@media print": { display: "none" },
+            }}
+          >
+            <Button
+              component="a"
+              href={ev.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="small"
+              variant="outlined"
+              color="primary"
+              startIcon={<Navigation size={12} />}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
+            >
+              Get Directions
+            </Button>
+            <Button
+              component="a"
+              href={ev.calUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="small"
+              variant="text"
+              color="primary"
+              startIcon={<CalendarPlus size={12} />}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
+            >
+              Add to Calendar
+            </Button>
+          </Stack>
+        </Stack>
+      </Grid>
+    </Grid>
+  );
+
+  const renderFeaturedEvent = (ev: typeof weddingEvent) => (
+    <Box
+      sx={{
+        position: "relative",
+        width: "100%",
+        borderRadius: "14px",
+        p: { xs: 2.5, sm: 3.5 },
+        bgcolor: "rgba(255, 253, 249, 0.72)",
+        border: "1px solid rgba(170, 122, 50, 0.5)",
+        boxShadow:
+          "inset 0 0 0 5px rgba(252, 248, 239, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.22)",
+        textAlign: "center",
+        overflow: "hidden",
+      }}
+    >
+      <FeaturedArchCanopySvg />
+      <FeaturedMandalaWatermarkSvg />
+      <FeaturedSideGarlandSvg side="left" />
+      <FeaturedSideGarlandSvg side="right" />
+      <FeaturedCornerSvg corner="tl" />
+      <FeaturedCornerSvg corner="tr" />
+      <FeaturedCornerSvg corner="bl" />
+      <FeaturedCornerSvg corner="br" />
+      <Stack
+        spacing={1.15}
+        sx={{ position: "relative", zIndex: 1, alignItems: "center" }}
+      >
+        <ChandelierSwagSvg />
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+          <LeafPair />
+          {ev.icon}
+          <Typography
+            sx={{
+              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontWeight: 600,
+              fontSize: { xs: "1.1rem", md: "1.25rem" },
+              letterSpacing: "0.26em",
+              color: "primary.dark",
+            }}
+          >
+            {ev.title}
+          </Typography>
+          <LeafPair flip />
+        </Stack>
+
+        <Typography
+          sx={{
+            fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontWeight: 600,
+            fontSize: { xs: "1.85rem", sm: "2.4rem" },
+            letterSpacing: "0.08em",
+            color: "primary.dark",
+            lineHeight: 1.1,
+          }}
+        >
+          {ev.heroDate}
+        </Typography>
+
+        <DiyaDividerSvg />
+
+        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+          <Clock size={15} color="#8E6222" />
+          <Typography
+            sx={{
+              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontStyle: "italic",
+              fontSize: { xs: "1.15rem", md: "1.25rem" },
+            }}
+          >
+            {ev.featuredDateTime}
+          </Typography>
+        </Stack>
+
+        <Stack
+          direction="row"
+          spacing={0.65}
+          sx={{ alignItems: "center", pt: 0.5 }}
+        >
+          <MapPin size={16} color="#8E6222" />
+          <Typography
+            sx={{
+              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontWeight: 700,
+              fontSize: { xs: "1.18rem", md: "1.3rem" },
+            }}
+          >
+            {ev.venueName}
+          </Typography>
+        </Stack>
+        <Typography
+          sx={{
+            fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontSize: "1rem",
+            color: "text.secondary",
+            maxWidth: 460,
+          }}
+        >
+          {ev.venueAddress}
+        </Typography>
+
+        <Chip
+          icon={<Sparkles size={12} />}
+          label={ev.attire}
+          size="small"
+          sx={{
+            mt: 0.5,
+            bgcolor: "champagne.light",
+            color: "primary.dark",
+            border: "1px solid rgba(170, 122, 50, 0.3)",
+            fontSize: "0.72rem",
+          }}
+        />
+
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={1}
+          useFlexGap
+          sx={{
+            pt: 0.75,
+            width: { xs: "100%", sm: "auto" },
+            flexWrap: "wrap",
+            justifyContent: "center",
+            "@media print": { display: "none" },
+          }}
+        >
+          <Button
+            component="a"
+            href={ev.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="small"
+            variant="contained"
+            color="primary"
+            startIcon={<Navigation size={12} />}
+            sx={{ width: { xs: "100%", sm: "auto" } }}
+          >
+            Get Directions
+          </Button>
+          <Button
+            component="a"
+            href={ev.calUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="small"
+            variant="outlined"
+            color="primary"
+            startIcon={<CalendarPlus size={12} />}
+            sx={{ width: { xs: "100%", sm: "auto" } }}
+          >
+            Add to Calendar
+          </Button>
+        </Stack>
+
+        <FeaturedKalashFooterSvg />
+      </Stack>
+    </Box>
+  );
 
   const countdownUnits = [
     { label: "Days", value: countdown.days },
@@ -2032,339 +3033,17 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
 
               <BotanicalDivider tone="gold" />
 
-              {/* Wedding */}
-              <Grid
-                container
-                spacing={3}
-                sx={{ alignItems: "center", width: "100%" }}
-              >
-                <Grid size={{ xs: 12, sm: 5 }}>
-                  <Box
-                    sx={{
-                      p: 0.75,
-                      borderRadius: "12px",
-                      bgcolor: "#FFFDF9",
-                      border: "1px solid rgba(170, 122, 50, 0.35)",
-                      boxShadow: "0 10px 26px rgba(41, 37, 31, 0.08)",
-                    }}
-                  >
-                    <Box
-                      component="img"
-                      src={resolveAssetUrl(
-                        "/images/events/wedding-ceremony.webp",
-                      )}
-                      alt="Wedding Ceremony"
-                      sx={{
-                        width: "100%",
-                        borderRadius: "8px",
-                        display: "block",
-                        aspectRatio: "16 / 10",
-                        objectFit: "cover",
-                      }}
-                    />
-                  </Box>
-                </Grid>
-                <Grid size={{ xs: 12, sm: 7 }}>
-                  <Stack
-                    spacing={0.9}
-                    sx={{
-                      pl: { sm: 2 },
-                      borderLeft: { sm: "1px solid rgba(170, 122, 50, 0.35)" },
-                    }}
-                  >
-                    <Stack
-                      direction="row"
-                      spacing={1}
-                      sx={{ alignItems: "center" }}
-                    >
-                      <LeafPair />
-                      <Crown size={15} color="#8E6222" />
-                      <Typography
-                        sx={{
-                          fontFamily: '"Cormorant Garamond", Georgia, serif',
-                          fontWeight: 600,
-                          fontSize: "1.18rem",
-                          letterSpacing: "0.2em",
-                          color: "primary.dark",
-                        }}
-                      >
-                        WEDDING
-                      </Typography>
-                      <LeafPair flip />
-                    </Stack>
-                    <Stack
-                      direction="row"
-                      spacing={1}
-                      sx={{ alignItems: "center" }}
-                    >
-                      <Calendar size={15} color="#8E6222" />
-                      <Typography
-                        sx={{
-                          fontFamily: '"Cormorant Garamond", Georgia, serif',
-                          fontSize: "1.08rem",
-                          fontWeight: 600,
-                        }}
-                      >
-                        Friday · 29 January 2027
-                      </Typography>
-                    </Stack>
-                    <Stack
-                      direction="row"
-                      spacing={1}
-                      sx={{ alignItems: "center" }}
-                    >
-                      <Clock size={15} color="#8E6222" />
-                      <Typography
-                        sx={{
-                          fontFamily: '"Cormorant Garamond", Georgia, serif',
-                          fontSize: "1.05rem",
-                        }}
-                      >
-                        7:00 PM onwards
-                      </Typography>
-                    </Stack>
-                    <Stack
-                      direction="row"
-                      spacing={1}
-                      sx={{ alignItems: "flex-start" }}
-                    >
-                      <MapPin
-                        size={15}
-                        color="#8E6222"
-                        style={{ marginTop: 4, flexShrink: 0 }}
-                      />
-                      <Box>
-                        <Typography
-                          sx={{
-                            fontFamily: '"Cormorant Garamond", Georgia, serif',
-                            fontWeight: 700,
-                            fontSize: "1.1rem",
-                          }}
-                        >
-                          Prakash Mandap and Conference Hall
-                        </Typography>
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                          sx={{
-                            fontFamily: '"Cormorant Garamond", Georgia, serif',
-                            fontSize: "0.98rem",
-                          }}
-                        >
-                          Baruneswar Road, Murbil, Jajpur, Odisha – 755027
-                        </Typography>
-                      </Box>
-                    </Stack>
-                    <Chip
-                      icon={<Sparkles size={12} />}
-                      label="Attire: Traditional Ethnic & Silk"
-                      size="small"
-                      sx={{
-                        alignSelf: "flex-start",
-                        bgcolor: "champagne.light",
-                        color: "primary.dark",
-                        border: "1px solid rgba(170, 122, 50, 0.3)",
-                        fontSize: "0.72rem",
-                      }}
-                    />
-                    <Stack
-                      direction={{ xs: "column", sm: "row" }}
-                      spacing={1}
-                      useFlexGap
-                      sx={{
-                        pt: 0.5,
-                        width: { xs: "100%", sm: "auto" },
-                        flexWrap: "wrap",
-                        "@media print": { display: "none" },
-                      }}
-                    >
-                      <Button
-                        component="a"
-                        href={VENUES["prakash-mandap"].googleMapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        size="small"
-                        variant="outlined"
-                        color="primary"
-                        startIcon={<Navigation size={12} />}
-                        sx={{ width: { xs: "100%", sm: "auto" } }}
-                      >
-                        Get Directions
-                      </Button>
-                      <Button
-                        component="a"
-                        href={weddingCalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        size="small"
-                        variant="text"
-                        color="primary"
-                        startIcon={<CalendarPlus size={12} />}
-                        sx={{ width: { xs: "100%", sm: "auto" } }}
-                      >
-                        Add to Calendar
-                      </Button>
-                    </Stack>
-                  </Stack>
-                </Grid>
-              </Grid>
+              {/* Wedding (29 Jan 2027) — highlighted on Bride side */}
+              {side === "bride"
+                ? renderFeaturedEvent(weddingEvent)
+                : renderSecondaryEvent(weddingEvent)}
 
-              {/* Featured Reception Box */}
-              <Box
-                sx={{
-                  width: "100%",
-                  borderRadius: "14px",
-                  p: { xs: 2.5, sm: 3.5 },
-                  bgcolor: "rgba(255, 253, 249, 0.72)",
-                  border: "1px solid rgba(170, 122, 50, 0.5)",
-                  boxShadow:
-                    "inset 0 0 0 5px rgba(252, 248, 239, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.22)",
-                  textAlign: "center",
-                }}
-              >
-                <Stack spacing={1.15} sx={{ alignItems: "center" }}>
-                  <ChandelierSwagSvg />
-                  <Stack
-                    direction="row"
-                    spacing={1.25}
-                    sx={{ alignItems: "center" }}
-                  >
-                    <LeafPair />
-                    <Wine size={16} color="#8E6222" />
-                    <Typography
-                      sx={{
-                        fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontWeight: 600,
-                        fontSize: { xs: "1.1rem", md: "1.25rem" },
-                        letterSpacing: "0.26em",
-                        color: "primary.dark",
-                      }}
-                    >
-                      RECEPTION
-                    </Typography>
-                    <LeafPair flip />
-                  </Stack>
+              {side === "bride" ? <BotanicalDivider tone="gold" /> : null}
 
-                  <Typography
-                    sx={{
-                      fontFamily: '"Cormorant Garamond", Georgia, serif',
-                      fontWeight: 600,
-                      fontSize: { xs: "1.85rem", sm: "2.4rem" },
-                      letterSpacing: "0.08em",
-                      color: "primary.dark",
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    31 JANUARY 2027
-                  </Typography>
-
-                  <Box
-                    sx={{
-                      width: "60%",
-                      height: "1px",
-                      bgcolor: "rgba(170, 122, 50, 0.45)",
-                    }}
-                  />
-
-                  <Stack
-                    direction="row"
-                    spacing={0.75}
-                    sx={{ alignItems: "center" }}
-                  >
-                    <Clock size={15} color="#8E6222" />
-                    <Typography
-                      sx={{
-                        fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontStyle: "italic",
-                        fontSize: { xs: "1.15rem", md: "1.25rem" },
-                      }}
-                    >
-                      Sunday · 7:00 PM onwards
-                    </Typography>
-                  </Stack>
-
-                  <Stack
-                    direction="row"
-                    spacing={0.65}
-                    sx={{ alignItems: "center", pt: 0.5 }}
-                  >
-                    <MapPin size={16} color="#8E6222" />
-                    <Typography
-                      sx={{
-                        fontFamily: '"Cormorant Garamond", Georgia, serif',
-                        fontWeight: 700,
-                        fontSize: { xs: "1.18rem", md: "1.3rem" },
-                      }}
-                    >
-                      Sindoor Convention &amp; Residency
-                    </Typography>
-                  </Stack>
-                  <Typography
-                    sx={{
-                      fontFamily: '"Cormorant Garamond", Georgia, serif',
-                      fontSize: "1rem",
-                      color: "text.secondary",
-                      maxWidth: 460,
-                    }}
-                  >
-                    Plot No. 1122/225, Cuttack–Puri Bypass Road, Near SR Valley,
-                    Bhubaneswar, Odisha – 751002
-                  </Typography>
-
-                  <Chip
-                    icon={<Sparkles size={12} />}
-                    label="Attire: Evening Ethnic & Festive Gala"
-                    size="small"
-                    sx={{
-                      mt: 0.5,
-                      bgcolor: "champagne.light",
-                      color: "primary.dark",
-                      border: "1px solid rgba(170, 122, 50, 0.3)",
-                      fontSize: "0.72rem",
-                    }}
-                  />
-
-                  <Stack
-                    direction={{ xs: "column", sm: "row" }}
-                    spacing={1}
-                    useFlexGap
-                    sx={{
-                      pt: 0.75,
-                      width: { xs: "100%", sm: "auto" },
-                      flexWrap: "wrap",
-                      justifyContent: "center",
-                      "@media print": { display: "none" },
-                    }}
-                  >
-                    <Button
-                      component="a"
-                      href={VENUES["sindoor-convention"].googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="small"
-                      variant="contained"
-                      color="primary"
-                      startIcon={<Navigation size={12} />}
-                      sx={{ width: { xs: "100%", sm: "auto" } }}
-                    >
-                      Get Directions
-                    </Button>
-                    <Button
-                      component="a"
-                      href={receptionCalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="small"
-                      variant="outlined"
-                      color="primary"
-                      startIcon={<CalendarPlus size={12} />}
-                      sx={{ width: { xs: "100%", sm: "auto" } }}
-                    >
-                      Add to Calendar
-                    </Button>
-                  </Stack>
-                </Stack>
-              </Box>
+              {/* Reception (31 Jan 2027) — highlighted on Groom side */}
+              {side === "bride"
+                ? renderSecondaryEvent(receptionEvent)
+                : renderFeaturedEvent(receptionEvent)}
 
               {/* Venue Navigation QR Strip */}
               <Stack spacing={2} sx={{ width: "100%", alignItems: "center" }}>
@@ -2648,9 +3327,18 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               to: side === "groom" ? ROUTES.inviteBride : ROUTES.inviteGroom,
             },
             {
-              label: "Print",
-              icon: <Printer size={18} />,
-              onClick: () => window.print(),
+              label: pdfBusyAction === "native" ? "Sharing" : "Share",
+              disabled: pdfBusyAction !== null,
+              icon:
+                pdfBusyAction === "native" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <Send
+                    size={18}
+                    style={{ transform: "translate(-1px, 1px)" }}
+                  />
+                ),
+              onClick: () => void handleSharePdf("native"),
             },
             {
               label: pdfBusyAction === "download" ? "Saving" : "Download",
