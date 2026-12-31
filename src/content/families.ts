@@ -205,6 +205,10 @@ export const GROOM_FAMILY: FamilyDirectory = {
   ],
   otherExtendedFamilyPhotos: {
     "Sri Jajati Keshari": "/images/families/groom/extended-jajati-keshari.webp",
+    "Srimati Anita": "/images/families/groom/extended-anita.webp",
+    "Sri Bijay": "/images/families/groom/extended-bijay.webp",
+    "Sri Raj Kishore Dash":
+      "/images/families/groom/extended-raj-kishore-dash.webp",
   },
   pendingItems: [
     "Additional groom-side relatives — Pending",
