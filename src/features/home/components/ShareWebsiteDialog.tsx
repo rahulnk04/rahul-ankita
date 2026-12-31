@@ -173,6 +173,11 @@ export const ShareWebsiteDialog: React.FC<ShareWebsiteDialogProps> = ({
       VENUES["sindoor-convention"].googleMapsUrl ??
       `https://www.google.com/maps?q=${VENUES["sindoor-convention"].coordinates?.lat},${VENUES["sindoor-convention"].coordinates?.lng}`;
 
+    const inviteLine =
+      inviteUrl !== SITE_ORIGIN
+        ? `\nView your ${effectiveSide}-side invitation here: ${inviteUrl}\n`
+        : "";
+
     return `ॐ नमो भगवते वासुदेवाय
 ଓଁ ନମୋ ଭଗବତେ ବାସୁଦେବାୟ
 Om Namo Bhagavate Vasudevaya
@@ -181,19 +186,19 @@ ${greeting}
 
 ${activeSender.openingLine}
 
+Wedding Website & Story: ${SITE_ORIGIN}
+${inviteLine}
 • Wedding: Friday, 29 Jan 2027 (7:00 PM onwards) — Prakash Mandap & Conference Hall, Jajpur
   Location: ${weddingMapUrl}
-  
+
 • Reception: Sunday, 31 Jan 2027 (7:00 PM onwards) — Sindoor Convention & Residency, Bhubaneswar
   Location: ${receptionMapUrl}
-
-View the invite & venue details here: ${inviteUrl}
 
 Hope to celebrate with you and your family!
 
 Warm regards,
 ${activeSender.signature}`;
-  }, [guestName, activeSender, inviteUrl]);
+  }, [guestName, activeSender, inviteUrl, effectiveSide]);
 
   const handleCopy = async () => {
     try {
@@ -216,7 +221,6 @@ ${activeSender.signature}`;
         .share({
           title: "Rahul & Ankita — Wedding Invitation",
           text: shareMessage,
-          url: inviteUrl,
         })
         .catch(() => {
           // User cancelled share sheet
