@@ -92,6 +92,7 @@ export const GROOM_FAMILY: FamilyDirectory = {
       ext: "Late Sri",
       relationship: "Maternal Grandfather",
       status: "late",
+      photoUrl: "/images/families/groom/grandparent-bharat-chandra.webp",
     },
     {
       id: "gf-gp-2",
@@ -99,6 +100,7 @@ export const GROOM_FAMILY: FamilyDirectory = {
       ext: "Late Srimati",
       relationship: "Maternal Grandmother",
       status: "late",
+      photoUrl: "/images/families/groom/grandparent-parbati.webp",
     },
     {
       id: "gf-gp-3",
@@ -297,6 +299,18 @@ export const BRIDE_FAMILY: FamilyDirectory = {
       ext: "Srimati",
       relationship: "Aunt",
       photoUrl: "/images/families/bride/aunt-sorojini.webp",
+    },
+    {
+      id: "bf-ua-6",
+      name: "Narottam Behera",
+      ext: "Sri",
+      relationship: "Uncle",
+    },
+    {
+      id: "bf-ua-7",
+      name: "Eliza Patnaik",
+      ext: "Srimati",
+      relationship: "Aunt",
     },
   ],
   otherCousins: [

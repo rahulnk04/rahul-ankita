@@ -131,7 +131,7 @@ const InvitationShell: React.FC<InvitationShellProps> = ({
               startIcon={<ArrowLeft size={15} />}
               sx={{ mt: 1, width: { xs: "100%", sm: "auto" } }}
             >
-              Back to Wedding Celebration
+              Back to Story
             </Button>
           </Stack>
         </Box>

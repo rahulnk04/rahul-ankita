@@ -200,7 +200,12 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
       {/* Member Name & Relationship */}
       <Stack
         spacing={compact ? 0.2 : 0.35}
-        sx={{ pt: compact ? 1 : 1.5, px: 0.5, alignItems: "center" }}
+        sx={{
+          pt: compact ? 1 : 1.5,
+          px: 0.5,
+          alignItems: "center",
+          textShadow: "0 2px 10px rgba(0, 0, 0, 0.65)",
+        }}
       >
         <Typography
           variant={prominent ? "h5" : "h6"}
@@ -213,7 +218,7 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
               : compact
                 ? { xs: "0.96rem", md: "1.02rem" }
                 : { xs: "1.08rem", md: "1.18rem" },
-            color: "text.primary",
+            color: "#FFFDF9",
             lineHeight: 1.2,
           }}
         >
@@ -223,7 +228,8 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
         <Typography
           variant="overline"
           sx={{
-            color: "primary.dark",
+            color: "#F5E3BC",
+            fontWeight: 600,
             fontSize: prominent ? "0.68rem" : compact ? "0.56rem" : "0.62rem",
             letterSpacing: compact ? "0.12em" : "0.16em",
             lineHeight: 1.35,
@@ -236,7 +242,7 @@ export const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
           <Typography
             variant="caption"
             sx={{
-              color: "text.secondary",
+              color: "rgba(255, 248, 237, 0.85)",
               fontStyle: "italic",
               fontSize: "0.76rem",
               lineHeight: 1.35,

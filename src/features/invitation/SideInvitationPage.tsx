@@ -233,11 +233,7 @@ const PeacockFeatherCornerSvg: React.FC<{
     >
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         {/* Feather Quill Stem */}
-        <path
-          d="M78 12 Q52 34, 24 68"
-          stroke="#AA7A32"
-          strokeWidth="1.25"
-        />
+        <path d="M78 12 Q52 34, 24 68" stroke="#AA7A32" strokeWidth="1.25" />
         {/* Delicate Emerald & Gold Barbs */}
         {[
           "M68 18 Q56 14, 48 20",
@@ -350,7 +346,14 @@ const KrishnaBansuriSvg: React.FC = () => (
         ))}
         {/* Flute Finger Holes */}
         {[106, 121, 136, 151, 166, 181].map((cx) => (
-          <circle key={cx} cx={cx} cy="27.2" r="1.7" fill="#4C3024" opacity="0.82" />
+          <circle
+            key={cx}
+            cx={cx}
+            cy="27.2"
+            r="1.7"
+            fill="#4C3024"
+            opacity="0.82"
+          />
         ))}
         {/* Blow Hole */}
         <circle cx="62" cy="27.2" r="2.1" fill="#4C3024" opacity="0.85" />
@@ -436,7 +439,8 @@ const ChandelierSwagSvg: React.FC = () => (
       {/* Hanging Floral & Pearl Toran Strands */}
       {[42, 68, 96, 264, 292, 318].map((x, idx) => {
         const drop = idx % 2 === 0 ? 22 : 16;
-        const startY = idx === 0 || idx === 5 ? 24 : idx === 1 || idx === 4 ? 30 : 28;
+        const startY =
+          idx === 0 || idx === 5 ? 24 : idx === 1 || idx === 4 ? 30 : 28;
         return (
           <g key={x} opacity="0.72">
             <line x1={x} y1={startY} x2={x} y2={startY + drop} />
@@ -491,7 +495,10 @@ const ChandelierSwagSvg: React.FC = () => (
           strokeWidth="0.7"
         />
       ))}
-      <path d="M158 41 L158 51 M180 41 L180 57 M202 41 L202 51" opacity="0.75" />
+      <path
+        d="M158 41 L158 51 M180 41 L180 57 M202 41 L202 51"
+        opacity="0.75"
+      />
       <circle cx="158" cy="54" r="1.5" fill="currentColor" opacity="0.75" />
       <circle cx="180" cy="60" r="2" fill="currentColor" opacity="0.85" />
       <circle cx="202" cy="54" r="1.5" fill="currentColor" opacity="0.75" />
@@ -616,7 +623,10 @@ const FeaturedSideGarlandSvg: React.FC<{ side: "left" | "right" }> = ({
       strokeLinejoin="round"
     >
       {/* Vertical Vine Stem */}
-      <path d="M14 8 C20 45, 10 85, 18 125 C22 148, 14 168, 14 182" opacity="0.65" />
+      <path
+        d="M14 8 C20 45, 10 85, 18 125 C22 148, 14 168, 14 182"
+        opacity="0.65"
+      />
       {/* Hanging Temple Bell & Blossoms */}
       {[28, 66, 106, 146].map((y, idx) => (
         <g key={y}>
@@ -641,7 +651,11 @@ const FeaturedSideGarlandSvg: React.FC<{ side: "left" | "right" }> = ({
         </g>
       ))}
       {/* Bottom Auspicious Kalash / Bell Finial */}
-      <path d="M10 176 L18 176 L20 183 L8 183 Z" fill="#C99B55" fillOpacity="0.45" />
+      <path
+        d="M10 176 L18 176 L20 183 L8 183 Z"
+        fill="#C99B55"
+        fillOpacity="0.45"
+      />
       <circle cx="14" cy="186" r="1.8" fill="currentColor" />
     </g>
   </Box>
@@ -706,22 +720,51 @@ const FeaturedKalashFooterSvg: React.FC = () => (
       strokeLinejoin="round"
     >
       {/* Flanking Paisley & Dotted Flourishes */}
-      <path d="M12 24 C42 24, 62 14, 88 24 C106 31, 122 26, 134 24" opacity="0.55" />
-      <path d="M308 24 C278 24, 258 14, 232 24 C214 31, 198 26, 186 24" opacity="0.55" />
+      <path
+        d="M12 24 C42 24, 62 14, 88 24 C106 31, 122 26, 134 24"
+        opacity="0.55"
+      />
+      <path
+        d="M308 24 C278 24, 258 14, 232 24 C214 31, 198 26, 186 24"
+        opacity="0.55"
+      />
       <circle cx="52" cy="19" r="2" fill="#E8B89A" />
       <circle cx="268" cy="19" r="2" fill="#E8B89A" />
       <circle cx="106" cy="24" r="1.5" fill="currentColor" opacity="0.6" />
       <circle cx="214" cy="24" r="1.5" fill="currentColor" opacity="0.6" />
 
       {/* Center Auspicious Kalash with Mango Leaves & Coconut */}
-      <path d="M150 18 C144 12, 141 9, 145 7 C149 8, 152 12, 154 17" fill="#82906D" fillOpacity="0.4" stroke="#6F7D5B" />
-      <path d="M170 18 C176 12, 179 9, 175 7 C171 8, 168 12, 166 17" fill="#82906D" fillOpacity="0.4" stroke="#6F7D5B" />
-      <path d="M160 15 C158 9, 160 5, 160 4 C160 5, 162 9, 160 15" fill="#82906D" fillOpacity="0.4" stroke="#6F7D5B" />
+      <path
+        d="M150 18 C144 12, 141 9, 145 7 C149 8, 152 12, 154 17"
+        fill="#82906D"
+        fillOpacity="0.4"
+        stroke="#6F7D5B"
+      />
+      <path
+        d="M170 18 C176 12, 179 9, 175 7 C171 8, 168 12, 166 17"
+        fill="#82906D"
+        fillOpacity="0.4"
+        stroke="#6F7D5B"
+      />
+      <path
+        d="M160 15 C158 9, 160 5, 160 4 C160 5, 162 9, 160 15"
+        fill="#82906D"
+        fillOpacity="0.4"
+        stroke="#6F7D5B"
+      />
       {/* Coconut */}
       <circle cx="160" cy="14" r="4.5" fill="#C99B55" fillOpacity="0.35" />
       {/* Kalash Pot */}
-      <path d="M152 19 L168 19 L165 22 C171 25, 171 34, 164 36 L156 36 C149 34, 149 25, 155 22 Z" fill="#E8C3A7" fillOpacity="0.45" />
-      <path d="M154 36 L166 36 L168 39 L152 39 Z" fill="#C99B55" fillOpacity="0.4" />
+      <path
+        d="M152 19 L168 19 L165 22 C171 25, 171 34, 164 36 L156 36 C149 34, 149 25, 155 22 Z"
+        fill="#E8C3A7"
+        fillOpacity="0.45"
+      />
+      <path
+        d="M154 36 L166 36 L168 39 L152 39 Z"
+        fill="#C99B55"
+        fillOpacity="0.4"
+      />
       {/* Sacred Tilak Dot */}
       <circle cx="160" cy="28" r="1.6" fill="currentColor" />
     </g>
@@ -745,15 +788,39 @@ const DiyaDividerSvg: React.FC = () => (
       <line x1="8" y1="13" x2="94" y2="13" opacity="0.5" />
       <line x1="166" y1="13" x2="252" y2="13" opacity="0.5" />
       {/* Left Diya */}
-      <path d="M102 13 C106 18, 116 18, 120 13 Z" fill="#C99B55" fillOpacity="0.35" />
-      <path d="M111 4 C113 7, 113 10, 111 12 C109 10, 109 7, 111 4 Z" fill="#E5A93B" />
+      <path
+        d="M102 13 C106 18, 116 18, 120 13 Z"
+        fill="#C99B55"
+        fillOpacity="0.35"
+      />
+      <path
+        d="M111 4 C113 7, 113 10, 111 12 C109 10, 109 7, 111 4 Z"
+        fill="#E5A93B"
+      />
       {/* Center Lotus */}
-      <path d="M130 7 C133 11, 133 15, 130 17 C127 15, 127 11, 130 7 Z" fill="#E8B89A" fillOpacity="0.65" />
-      <path d="M130 16 C125 14, 123 11, 125 9 C127 10, 129 13, 130 16 Z" opacity="0.7" />
-      <path d="M130 16 C135 14, 137 11, 135 9 C133 10, 131 13, 130 16 Z" opacity="0.7" />
+      <path
+        d="M130 7 C133 11, 133 15, 130 17 C127 15, 127 11, 130 7 Z"
+        fill="#E8B89A"
+        fillOpacity="0.65"
+      />
+      <path
+        d="M130 16 C125 14, 123 11, 125 9 C127 10, 129 13, 130 16 Z"
+        opacity="0.7"
+      />
+      <path
+        d="M130 16 C135 14, 137 11, 135 9 C133 10, 131 13, 130 16 Z"
+        opacity="0.7"
+      />
       {/* Right Diya */}
-      <path d="M140 13 C144 18, 154 18, 158 13 Z" fill="#C99B55" fillOpacity="0.35" />
-      <path d="M149 4 C151 7, 151 10, 149 12 C147 10, 147 7, 149 4 Z" fill="#E5A93B" />
+      <path
+        d="M140 13 C144 18, 154 18, 158 13 Z"
+        fill="#C99B55"
+        fillOpacity="0.35"
+      />
+      <path
+        d="M149 4 C151 7, 151 10, 149 12 C147 10, 147 7, 149 4 Z"
+        fill="#E5A93B"
+      />
     </g>
   </Box>
 );
@@ -847,10 +914,34 @@ const StationerySheet: React.FC<{
       <PeacockFeatherCornerSvg position="bottom-right" />
       {/* Subtle Background Bansuri & Mor Pankh Accents in Free Margin Space */}
       {[
-        { top: "14%", left: { xs: -14, sm: 6 }, rotate: "-32deg", opacity: 0.34, scale: 0.88 },
-        { top: "38%", right: { xs: -14, sm: 6 }, rotate: "28deg", opacity: 0.32, scale: 0.92 },
-        { top: "58%", left: { xs: -14, sm: 6 }, rotate: "-145deg", opacity: 0.3, scale: 0.86 },
-        { top: "76%", right: { xs: -14, sm: 6 }, rotate: "142deg", opacity: 0.34, scale: 0.9 },
+        {
+          top: "14%",
+          left: { xs: -14, sm: 6 },
+          rotate: "-32deg",
+          opacity: 0.34,
+          scale: 0.88,
+        },
+        {
+          top: "38%",
+          right: { xs: -14, sm: 6 },
+          rotate: "28deg",
+          opacity: 0.32,
+          scale: 0.92,
+        },
+        {
+          top: "58%",
+          left: { xs: -14, sm: 6 },
+          rotate: "-145deg",
+          opacity: 0.3,
+          scale: 0.86,
+        },
+        {
+          top: "76%",
+          right: { xs: -14, sm: 6 },
+          rotate: "142deg",
+          opacity: 0.34,
+          scale: 0.9,
+        },
       ].map((f, idx) => (
         <Box
           key={idx}
@@ -1085,6 +1176,7 @@ const SIDE_INVITE_CONFIG: Record<FamilySide, SideInviteConfig> = {
       "Sri Govardhan Behera & Srimati Parbati",
       "Sri Ankit Behera",
       "Sri Susant Kumar & Srimati Rashmita",
+      "Sri Narottam Behera & Srimati Eliza Patnaik",
       "Sri Amar Kumar, Sri Biswanath & Srimati Sorojini",
       "Cousins: Anshuman, Ayushman, Krishna, Itishree, Charchika & Bijay",
     ],
@@ -1522,11 +1614,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   };
 
   const renderSecondaryEvent = (ev: typeof weddingEvent) => (
-    <Grid
-      container
-      spacing={3}
-      sx={{ alignItems: "center", width: "100%" }}
-    >
+    <Grid container spacing={3} sx={{ alignItems: "center", width: "100%" }}>
       <Grid size={{ xs: 12, sm: 5 }}>
         <Box
           sx={{
@@ -1598,11 +1686,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               {ev.timeLine}
             </Typography>
           </Stack>
-          <Stack
-            direction="row"
-            spacing={1}
-            sx={{ alignItems: "flex-start" }}
-          >
+          <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
             <MapPin
               size={15}
               color="#8E6222"
@@ -1934,7 +2018,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                 "&:hover": { bgcolor: "rgba(255, 248, 237, 0.1)" },
               }}
             >
-              Back to Wedding Celebration
+              Back to Story
             </Button>
 
             <Box
@@ -2405,27 +2489,44 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               {/* From the Family of */}
               <Box
                 sx={{
+                  position: "relative",
+                  overflow: "hidden",
                   width: "100%",
-                  p: { xs: 2.5, sm: 3.5 },
+                  p: { xs: 2.5, sm: 3.75 },
                   borderRadius: "14px",
                   background:
-                    "linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(243, 235, 217, 0.62) 100%)",
-                  border: "1px solid rgba(170, 122, 50, 0.45)",
+                    "linear-gradient(180deg, rgba(255, 253, 249, 0.94) 0%, rgba(243, 235, 217, 0.68) 100%)",
+                  border: "1px solid rgba(170, 122, 50, 0.5)",
                   boxShadow:
-                    "0 12px 30px rgba(41, 37, 31, 0.06), inset 0 0 0 5px rgba(255, 253, 249, 0.8), inset 0 0 0 6px rgba(170, 122, 50, 0.2)",
+                    "0 14px 34px rgba(41, 37, 31, 0.08), inset 0 0 0 5px rgba(255, 253, 249, 0.82), inset 0 0 0 6px rgba(170, 122, 50, 0.24)",
                 }}
               >
-                <Stack spacing={1.5} sx={{ alignItems: "center" }}>
+                <FeaturedArchCanopySvg />
+                <FeaturedMandalaWatermarkSvg />
+                <FeaturedSideGarlandSvg side="left" />
+                <FeaturedSideGarlandSvg side="right" />
+                <FeaturedCornerSvg corner="tl" />
+                <FeaturedCornerSvg corner="tr" />
+                <FeaturedCornerSvg corner="bl" />
+                <FeaturedCornerSvg corner="br" />
+                <Stack
+                  spacing={1.5}
+                  sx={{
+                    position: "relative",
+                    zIndex: 1,
+                    alignItems: "center",
+                  }}
+                >
                   <Stack
                     direction="row"
                     spacing={1.5}
-                    sx={{ alignItems: "center" }}
+                    sx={{ alignItems: "center", pt: 0.75 }}
                   >
                     <LeafPair />
                     <Typography
                       sx={{
                         fontFamily: '"Great Vibes", cursive',
-                        fontSize: { xs: "1.85rem", sm: "2.2rem" },
+                        fontSize: { xs: "1.95rem", sm: "2.35rem" },
                         color: "primary.dark",
                         lineHeight: 1.1,
                       }}
@@ -2435,14 +2536,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                     <LeafPair flip />
                   </Stack>
 
-                  <Box
-                    sx={{
-                      width: "55%",
-                      height: "1px",
-                      background:
-                        "linear-gradient(90deg, transparent 0%, rgba(170, 122, 50, 0.5) 50%, transparent 100%)",
-                    }}
-                  />
+                  <DiyaDividerSvg />
 
                   <Stack
                     spacing={0.85}
@@ -2464,12 +2558,13 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                         <Typography
                           key={line}
                           sx={{
-                            fontFamily: '"Cormorant Garamond", Georgia, serif',
-                            fontSize: { xs: "1.14rem", sm: "1.26rem" },
+                            fontFamily:
+                              '"Dancing Script", "Cormorant Garamond", cursive',
+                            fontSize: { xs: "1.22rem", sm: "1.38rem" },
                             fontWeight: 600,
-                            color: "#1F2A22",
-                            lineHeight: 1.35,
-                            letterSpacing: "0.01em",
+                            color: "#3F2418",
+                            lineHeight: 1.42,
+                            letterSpacing: "0.015em",
                           }}
                         >
                           {hasPrefix ? (
@@ -2477,10 +2572,12 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                               <Box
                                 component="span"
                                 sx={{
-                                  fontStyle: "italic",
+                                  fontStyle: "normal",
                                   fontWeight: 700,
+                                  fontSize: { xs: "1.06rem", sm: "1.18rem" },
+                                  letterSpacing: "0.04em",
                                   color: "primary.dark",
-                                  mr: 0.5,
+                                  mr: 0.75,
                                 }}
                               >
                                 {prefix}
@@ -3251,32 +3348,26 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
         >
           {[
             {
+              label: side === "groom" ? "Groom" : "Bride",
+              icon: <Crown size={18} />,
+              component: RouterLink as React.ElementType,
+              to: side === "groom" ? ROUTES.inviteBride : ROUTES.inviteGroom,
+            },
+            {
               label: copied ? "Copied" : "Copy",
               icon: copied ? <Check size={18} /> : <Copy size={18} />,
               onClick: () => void handleCopyLink(),
             },
             {
-              label: pdfBusyAction === "whatsapp" ? "Sharing" : "WhatsApp",
+              label: pdfBusyAction === "download" ? "Saving" : "Download",
               disabled: pdfBusyAction !== null,
               icon:
-                pdfBusyAction === "whatsapp" ? (
+                pdfBusyAction === "download" ? (
                   <CircularProgress size={16} color="inherit" />
                 ) : (
-                  <Box
-                    component="svg"
-                    viewBox="0 0 24 24"
-                    sx={{ width: 18, height: 18 }}
-                    fill="currentColor"
-                  >
-                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
-                  </Box>
+                  <Download size={18} />
                 ),
-              onClick: () => void handleSharePdf("whatsapp"),
-            },
-            {
-              label: "Location",
-              icon: <MapPin size={18} />,
-              onClick: () => setLocationDialogOpen(true),
+              onClick: () => void handleDownloadPdf(),
             },
             {
               label: "Home",
@@ -3321,10 +3412,27 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
               to: ROUTES.home,
             },
             {
-              label: side === "groom" ? "Groom" : "Bride",
-              icon: <Crown size={18} />,
-              component: RouterLink as React.ElementType,
-              to: side === "groom" ? ROUTES.inviteBride : ROUTES.inviteGroom,
+              label: "Location",
+              icon: <MapPin size={18} />,
+              onClick: () => setLocationDialogOpen(true),
+            },
+            {
+              label: pdfBusyAction === "whatsapp" ? "Sharing" : "WhatsApp",
+              disabled: pdfBusyAction !== null,
+              icon:
+                pdfBusyAction === "whatsapp" ? (
+                  <CircularProgress size={16} color="inherit" />
+                ) : (
+                  <Box
+                    component="svg"
+                    viewBox="0 0 24 24"
+                    sx={{ width: 18, height: 18 }}
+                    fill="currentColor"
+                  >
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
+                  </Box>
+                ),
+              onClick: () => void handleSharePdf("whatsapp"),
             },
             {
               label: pdfBusyAction === "native" ? "Sharing" : "Share",
@@ -3339,17 +3447,6 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
                   />
                 ),
               onClick: () => void handleSharePdf("native"),
-            },
-            {
-              label: pdfBusyAction === "download" ? "Saving" : "Download",
-              disabled: pdfBusyAction !== null,
-              icon:
-                pdfBusyAction === "download" ? (
-                  <CircularProgress size={16} color="inherit" />
-                ) : (
-                  <Download size={18} />
-                ),
-              onClick: () => void handleDownloadPdf(),
             },
           ].map((action) => (
             <Button
