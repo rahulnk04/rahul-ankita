@@ -413,15 +413,20 @@ const InstagramPhoneMockup: React.FC<{ profile: PhoneProfileConfig }> = ({
             size="small"
             fullWidth
             sx={{
-              py: 0.5,
+              height: 30,
+              minHeight: 30,
+              py: 0,
               borderRadius: "8px",
+              fontFamily:
+                '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
               textTransform: "none",
-              fontSize: "0.73rem",
-              fontWeight: 700,
-              bgcolor: "#4A5DF9",
+              fontSize: "0.75rem",
+              fontWeight: 600,
+              letterSpacing: 0,
+              bgcolor: "#0095F6",
               color: "#FFFFFF",
               boxShadow: "none",
-              "&:hover": { bgcolor: "#3B4EE8", boxShadow: "none" },
+              "&:hover": { bgcolor: "#1877F2", boxShadow: "none" },
             }}
           >
             Follow
@@ -435,11 +440,16 @@ const InstagramPhoneMockup: React.FC<{ profile: PhoneProfileConfig }> = ({
             size="small"
             fullWidth
             sx={{
-              py: 0.5,
+              height: 30,
+              minHeight: 30,
+              py: 0,
               borderRadius: "8px",
+              fontFamily:
+                '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
               textTransform: "none",
-              fontSize: "0.73rem",
+              fontSize: "0.75rem",
               fontWeight: 600,
+              letterSpacing: 0,
               bgcolor: "#262626",
               color: "#FFFFFF",
               boxShadow: "none",
@@ -457,10 +467,12 @@ const InstagramPhoneMockup: React.FC<{ profile: PhoneProfileConfig }> = ({
             variant="contained"
             size="small"
             sx={{
+              height: 30,
+              minHeight: 30,
               minWidth: 32,
               width: 32,
               px: 0,
-              py: 0.5,
+              py: 0,
               borderRadius: "8px",
               bgcolor: "#262626",
               color: "#FFFFFF",
@@ -560,6 +572,7 @@ const InstagramPhoneMockup: React.FC<{ profile: PhoneProfileConfig }> = ({
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
           gap: "1.5px",
+          pb: 8.5,
           bgcolor: "#000000",
           textDecoration: "none",
         }}
@@ -578,11 +591,11 @@ const InstagramPhoneMockup: React.FC<{ profile: PhoneProfileConfig }> = ({
               component="img"
               src={item.imageUrl}
               alt={`${profile.name} Instagram moment ${idx + 1}`}
-              loading="lazy"
               sx={{
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: "50% 22%",
                 display: "block",
                 transition: "transform 250ms ease",
                 "&:hover": { transform: "scale(1.05)" },

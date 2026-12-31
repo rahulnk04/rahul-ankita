@@ -186,6 +186,7 @@ export const HomePage: React.FC = () => {
           <SocialMemoryPreviewSection />
           <InstagramGallerySection />
           <FamiliesPreviewSection />
+          <FollowUsSection />
           <ClosingInvitationSection onReplayOpening={handleReplayOpening} />
         </Suspense>
 
