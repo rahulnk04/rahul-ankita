@@ -5,12 +5,21 @@ import { AnimatePresence } from "motion/react";
 import { StickyNavbar } from "../../components/navigation/StickyNavbar";
 import { InvitationOpening } from "../invitation-opening/InvitationOpening";
 import { MusicControl } from "../music/MusicControl";
+import {
+  FollowInstagramDialog,
+  InstagramIcon,
+} from "./components/FollowInstagramDialog";
 import { QuickLinksFab } from "./components/QuickLinksFab";
 import { ShareWebsiteDialog } from "./components/ShareWebsiteDialog";
 import { useAudio } from "../../experience/audio/AudioProvider";
 import { CoupleSection } from "./sections/CoupleSection";
 import { HeroSection } from "./sections/HeroSection";
 
+const FollowUsSection = lazy(() =>
+  import("./sections/FollowUsSection").then((m) => ({
+    default: m.FollowUsSection,
+  })),
+);
 const StoryPreviewSection = lazy(() =>
   import("./sections/StoryPreviewSection").then((m) => ({
     default: m.StoryPreviewSection,
@@ -73,6 +82,7 @@ export const HomePage: React.FC = () => {
     shouldShowOpeningInitially,
   );
   const [shareDialogOpen, setShareDialogOpen] = useState(false);
+  const [instagramDialogOpen, setInstagramDialogOpen] = useState(false);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -169,6 +179,7 @@ export const HomePage: React.FC = () => {
         <HeroSection />
         <CoupleSection />
         <Suspense fallback={null}>
+          <FollowUsSection />
           <StoryPreviewSection />
           <VenuesSection />
           <MediaPreviewSection />
@@ -195,6 +206,29 @@ export const HomePage: React.FC = () => {
             alignItems: "center",
           }}
         >
+          <Tooltip title="Follow Us on Instagram" arrow placement="left">
+            <IconButton
+              aria-label="Follow Us on Instagram"
+              onClick={() => setInstagramDialogOpen(true)}
+              sx={{
+                width: 44,
+                height: 44,
+                bgcolor: "rgba(248, 245, 239, 0.92)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                color: "primary.dark",
+                border: "1px solid rgba(170, 122, 50, 0.45)",
+                boxShadow: "0 10px 26px rgba(31, 42, 34, 0.16)",
+                transition: "transform 180ms ease, background-color 180ms ease",
+                "&:hover": {
+                  bgcolor: "#FFFDF9",
+                  transform: "translateY(-1px)",
+                },
+              }}
+            >
+              <InstagramIcon size={18} />
+            </IconButton>
+          </Tooltip>
           <Tooltip title="Share Wedding Website" arrow placement="left">
             <IconButton
               aria-label="Share Wedding Website"
@@ -221,6 +255,10 @@ export const HomePage: React.FC = () => {
           <MusicControl floating />
         </Stack>
 
+        <FollowInstagramDialog
+          open={instagramDialogOpen}
+          onClose={() => setInstagramDialogOpen(false)}
+        />
         <ShareWebsiteDialog
           open={shareDialogOpen}
           onClose={() => setShareDialogOpen(false)}

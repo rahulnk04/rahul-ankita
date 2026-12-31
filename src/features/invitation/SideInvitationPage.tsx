@@ -50,6 +50,10 @@ import { resolvePdfUrl, resolveVideoUrl } from "../../content/media";
 import { useCountdown } from "../../hooks/useCountdown";
 import { useRouteSeo } from "../../hooks/useRouteSeo";
 import { BotanicalDivider } from "../home/components/BotanicalDivider";
+import {
+  FollowInstagramDialog,
+  InstagramIcon,
+} from "../home/components/FollowInstagramDialog";
 import { QuickLinksFab } from "../home/components/QuickLinksFab";
 import { ShareWebsiteDialog } from "../home/components/ShareWebsiteDialog";
 import { MusicControl } from "../music/MusicControl";
@@ -1201,6 +1205,7 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
   const [copied, setCopied] = useState(false);
   const [locationDialogOpen, setLocationDialogOpen] = useState(false);
   const [websiteShareOpen, setWebsiteShareOpen] = useState(false);
+  const [instagramDialogOpen, setInstagramDialogOpen] = useState(false);
   const [pdfBusyAction, setPdfBusyAction] = useState<
     "download" | "whatsapp" | "instagram" | "facebook" | "sms" | "native" | null
   >(null);
@@ -3294,6 +3299,29 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
             alignItems: "center",
           }}
         >
+          <Tooltip title="Follow Us on Instagram" arrow placement="left">
+            <IconButton
+              aria-label="Follow Us on Instagram"
+              onClick={() => setInstagramDialogOpen(true)}
+              sx={{
+                width: 44,
+                height: 44,
+                bgcolor: "rgba(248, 245, 239, 0.92)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                color: "primary.dark",
+                border: "1px solid rgba(170, 122, 50, 0.45)",
+                boxShadow: "0 10px 26px rgba(31, 42, 34, 0.16)",
+                transition: "transform 180ms ease, background-color 180ms ease",
+                "&:hover": {
+                  bgcolor: "#FFFDF9",
+                  transform: "translateY(-1px)",
+                },
+              }}
+            >
+              <InstagramIcon size={18} />
+            </IconButton>
+          </Tooltip>
           <Tooltip title="Share Personal Invite" arrow placement="left">
             <IconButton
               aria-label="Share Personal Invite"
@@ -3503,6 +3531,10 @@ export const SideInvitationPage: React.FC<{ side: FamilySide }> = ({
         coupleHeading={side === "bride" ? "Ankita & Rahul" : "Rahul & Ankita"}
         weddingStoryUrl={publicSiteUrl}
         venues={shareVenueOptions}
+      />
+      <FollowInstagramDialog
+        open={instagramDialogOpen}
+        onClose={() => setInstagramDialogOpen(false)}
       />
       <ShareWebsiteDialog
         open={websiteShareOpen}

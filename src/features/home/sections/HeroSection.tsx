@@ -223,16 +223,33 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
 
                 {/* Couple Instagram Profiles */}
                 <Stack
-                  direction="row"
-                  spacing={2.5}
-                  useFlexGap
+                  spacing={0.5}
                   sx={{
-                    pt: 0.5,
-                    flexWrap: "wrap",
-                    alignItems: "center",
-                    justifyContent: { xs: "center", md: "flex-start" },
+                    pt: 0.75,
+                    alignItems: { xs: "center", md: "flex-start" },
                   }}
                 >
+                  <Typography
+                    sx={{
+                      fontSize: "0.72rem",
+                      letterSpacing: "0.18em",
+                      textTransform: "uppercase",
+                      color: "rgba(248, 245, 239, 0.65)",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Follow us on Instagram
+                  </Typography>
+                  <Stack
+                    direction="row"
+                    spacing={2.5}
+                    useFlexGap
+                    sx={{
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      justifyContent: { xs: "center", md: "flex-start" },
+                    }}
+                  >
                   {[
                     {
                       handle: "@rahulnk04",
@@ -293,6 +310,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                       {profile.handle}
                     </Button>
                   ))}
+                  </Stack>
                 </Stack>
               </Stack>
             </motion.div>
