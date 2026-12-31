@@ -321,6 +321,11 @@ export const BRIDE_FAMILY: FamilyDirectory = {
     "Srimati Charchika",
     "Sri Bijay",
   ],
+  otherCousinPhotos: {
+    "Sri Anshuman": "/images/families/bride/cousin-anshuman.webp",
+    "Sri Ayushman": "/images/families/bride/cousin-ayushman.webp",
+    "Sri Krishna": "/images/families/bride/cousin-krishna.webp",
+  },
   pendingItems: [
     "Additional paternal relatives — Pending",
     "Additional maternal relatives — Pending",

@@ -90,6 +90,7 @@ export interface FamilyDirectory {
   unclesAndAunts?: FamilyMember[];
   directCousinsWithSpouses?: CousinCouple[];
   otherCousins: string[];
+  otherCousinPhotos?: Record<string, string>;
   cousinsChildren?: FamilyMember[];
   otherExtendedFamily?: string[];
   pets?: PetMember[];
