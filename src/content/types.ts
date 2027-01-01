@@ -45,6 +45,7 @@ export interface PersonProfile {
   profession: string;
   bio?: string;
   photoUrl?: string;
+  photoAlt?: string;
 }
 
 export interface CoupleStoryMilestone {

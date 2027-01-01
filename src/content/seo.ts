@@ -37,8 +37,9 @@ export const ROUTE_SEO: Record<
       "Formal Groom's side wedding invitation from Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak for Rahul (Lucky) & Ankita (Pooja), with video invite & venues.",
     canonical: `${SITE_ORIGIN}/invite/groom`,
     ogImage:
-      "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp",
-    ogImageAlt: "Rahul Ranjan Nayak (Lucky) Groom portrait",
+      "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-ankita-behera-groom-forest-portrait.webp",
+    ogImageAlt:
+      "Rahul Ranjan Nayak (Lucky), groom of Ankita Behera (Pooja), smiling in a navy suit forest portrait",
   },
   inviteBride: {
     title: "Bride's Wedding Invitation | Ankita & Rahul",
@@ -46,8 +47,9 @@ export const ROUTE_SEO: Record<
       "Formal Bride's side wedding invitation from Sri Gautam Behera & Srimati Anupama Behera for Ankita (Pooja) & Rahul (Lucky), with ceremony schedule & venues.",
     canonical: `${SITE_ORIGIN}/invite/bride`,
     ogImage:
-      "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp",
-    ogImageAlt: "Ankita Behera (Pooja) Bride portrait",
+      "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-behera-pooja-rahul-ranjan-nayak-bride-forest-portrait.webp",
+    ogImageAlt:
+      "Ankita Behera (Pooja), bride of Rahul Ranjan Nayak (Lucky), smiling in a sunlit forest portrait",
   },
 };
 

@@ -119,9 +119,12 @@ export const CoupleSection: React.FC = () => {
                         component="img"
                         loading="lazy"
                         src={resolveAssetUrl(groom.photoUrl)}
-                        alt={formatCoupleImageAlt(
-                          `${groom.name} (${groom.nickname})`,
-                        )}
+                        alt={
+                          groom.photoAlt ??
+                          formatCoupleImageAlt(
+                            `${groom.name} (${groom.nickname})`,
+                          )
+                        }
                         sx={{
                           width: "100%",
                           aspectRatio: "4 / 5",
@@ -221,9 +224,12 @@ export const CoupleSection: React.FC = () => {
                           component="img"
                           loading="lazy"
                           src={resolveAssetUrl(bride.photoUrl)}
-                          alt={formatCoupleImageAlt(
-                            `${bride.name} (${bride.nickname})`,
-                          )}
+                          alt={
+                            bride.photoAlt ??
+                            formatCoupleImageAlt(
+                              `${bride.name} (${bride.nickname})`,
+                            )
+                          }
                           sx={{
                             width: "100%",
                             aspectRatio: "4 / 5",

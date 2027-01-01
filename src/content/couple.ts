@@ -10,7 +10,9 @@ export const COUPLE_PROFILES: Record<"groom" | "bride", PersonProfile> = {
     profession:
       "Senior Lead Consultant & React/Next.js Engineer — TCS | Optum (UHG), Bhubaneswar",
     photoUrl:
-      "/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp",
+      "/images/couple/rahul-ranjan-nayak-lucky-ankita-behera-groom-forest-portrait.webp",
+    photoAlt:
+      "Rahul Ranjan Nayak (Lucky), groom of Ankita Behera (Pooja), smiling in a navy suit forest portrait ahead of their Odisha wedding",
   },
   bride: {
     id: "ankita",
@@ -21,7 +23,9 @@ export const COUPLE_PROFILES: Record<"groom" | "bride", PersonProfile> = {
     profession:
       "Teacher (Sanskrit, English & Science) — Greenland Public School, Mangalpur, Jajpur",
     photoUrl:
-      "/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp",
+      "/images/couple/ankita-behera-pooja-rahul-ranjan-nayak-bride-forest-portrait.webp",
+    photoAlt:
+      "Ankita Behera (Pooja), bride of Rahul Ranjan Nayak (Lucky), smiling in a sunlit forest portrait ahead of their Odisha wedding",
   },
 };
 

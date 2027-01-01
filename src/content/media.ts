@@ -187,6 +187,123 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     isPending: false,
   },
   {
+    id: "pre-wedding-7",
+    category: "pre-wedding",
+    title: "Bride Portrait — Ankita (Pooja)",
+    thumbnailUrl:
+      "/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp",
+    fullUrl:
+      "/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp",
+    alt: formatCoupleImageAlt(
+      "Ankita Behera (Pooja), bride of Rahul Ranjan Nayak (Lucky), in a pre-wedding portrait",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-8",
+    category: "pre-wedding",
+    title: "Whispers in the Woods",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-forest-letters-pre-wedding.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-forest-letters-pre-wedding.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) embracing in a sunlit forest surrounded by floating love letters",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-9",
+    category: "pre-wedding",
+    title: "Golden Hour in the Woods",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-golden-hour-forest-portrait.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-golden-hour-forest-portrait.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) standing together in a golden-lit forest pre-wedding portrait",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-10",
+    category: "pre-wedding",
+    title: "Side by Side in the Woods",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-evening-forest-couple-portrait.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-evening-forest-couple-portrait.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) in a navy suit and Ankita Behera (Pooja) in a white gown standing side by side in an evening forest portrait",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-11",
+    category: "pre-wedding",
+    title: "Groom Portrait — Rahul (Lucky)",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky), groom of Ankita Behera (Pooja), in a pre-wedding portrait",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-12",
+    category: "pre-wedding",
+    title: "Playful Moments",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-playful-waterfall-pre-wedding.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-playful-waterfall-pre-wedding.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) playfully holding Ankita Behera (Pooja)'s hair as she smiles in a pre-wedding portrait",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-13",
+    category: "pre-wedding",
+    title: "By the Cascading Falls",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-waterfall-embrace-pre-wedding.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-waterfall-embrace-pre-wedding.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) looking into each other's eyes beside a misty waterfall",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-14",
+    category: "pre-wedding",
+    title: "Beneath the Waterfall",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-waterfall-full-frame-pre-wedding.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-waterfall-full-frame-pre-wedding.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) standing on mossy rocks beneath a cascading Odisha waterfall",
+    ),
+    isPending: false,
+  },
+  {
+    id: "pre-wedding-15",
+    category: "pre-wedding",
+    title: "Across the Mossy Rocks",
+    thumbnailUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-waterfall-rocks-pre-wedding.webp",
+    fullUrl:
+      "/images/couple/rahul-ranjan-nayak-ankita-behera-waterfall-rocks-pre-wedding.webp",
+    alt: formatCoupleImageAlt(
+      "Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) standing on mossy rocks in front of a waterfall",
+    ),
+    isPending: false,
+  },
+  {
     id: "engagement-pending",
     category: "engagement",
     title: "Engagement Collection (10 December 2026)",

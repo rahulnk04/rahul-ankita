@@ -158,8 +158,9 @@ const routes = [
         "Formal Groom's side wedding invitation from Sri Rabi Narayan Nayak & Srimati Rashmi Rekha Nayak for Rahul (Lucky) & Ankita (Pooja), with video invite & venues.",
       canonical: `${ORIGIN}/invite/groom`,
       ogImage:
-        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp",
-      ogImageAlt: "Rahul Ranjan Nayak (Lucky) Groom portrait",
+        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-ankita-behera-groom-forest-portrait.webp",
+      ogImageAlt:
+        "Rahul Ranjan Nayak (Lucky), groom of Ankita Behera (Pooja), smiling in a navy suit forest portrait",
       ogVideo:
         "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/vid/groom/Rahul-Ranjan-Nayak-Ankita-Behera-Wedding-Invite-Groom.mp4",
     },
@@ -171,7 +172,7 @@ const routes = [
       description:
         "Official Groom Side wedding invitation video of Rahul Ranjan Nayak (Lucky) and Ankita Behera (Pooja) — 29 January 2027 in Odisha, India.",
       thumbnailUrl: [
-        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-tcs-sapient-uhg-groom.webp",
+        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/rahul-ranjan-nayak-lucky-ankita-behera-groom-forest-portrait.webp",
         "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/rahul-ranjan-nayak-ankita-behera-wedding-og-preview.jpg",
       ],
       uploadDate: "2026-12-28T00:00:00+05:30",
@@ -189,8 +190,9 @@ const routes = [
         "Formal Bride's side wedding invitation from Sri Gautam Behera & Srimati Anupama Behera for Ankita (Pooja) & Rahul (Lucky), with ceremony schedule & venues.",
       canonical: `${ORIGIN}/invite/bride`,
       ogImage:
-        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-behera-pooja-greenland-bride-portrait.webp",
-      ogImageAlt: "Ankita Behera (Pooja) Bride portrait",
+        "https://raw.githubusercontent.com/rahulnk04/rahul-ankita-assets/main/images/couple/ankita-behera-pooja-rahul-ranjan-nayak-bride-forest-portrait.webp",
+      ogImageAlt:
+        "Ankita Behera (Pooja), bride of Rahul Ranjan Nayak (Lucky), smiling in a sunlit forest portrait",
     },
   },
 ];
